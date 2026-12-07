@@ -83,6 +83,12 @@ namespace QuietStatic.Toolkit.Dialogue
         /// <summary>Raised for each node presented by this player's own dialogue session.</summary>
         public event Action<DialogueTree.Node> NodeChanged;
 
+        /// <summary>
+        /// Raised with the source node and accepted option for this player's session,
+        /// after the option's flags are set and before dialogue advances or ends.
+        /// </summary>
+        public event Action<DialogueTree.Node, DialogueTree.Choice> ChoiceAccepted;
+
         internal event Action<DialogueSession, GameObject> SessionStarted;
         internal event Action<DialogueSession> SessionEnded;
 
@@ -167,6 +173,7 @@ namespace QuietStatic.Toolkit.Dialogue
                 observedManager = manager;
                 presentedFirstNode = false;
                 accepted.NodePresented += HandleNodeChanged;
+                accepted.ChoiceAccepted += HandleChoiceAccepted;
                 accepted.Completed += HandleDialogueEnded;
             });
             if (session == null || !session.HasEnteredNode) return false;
@@ -300,12 +307,16 @@ namespace QuietStatic.Toolkit.Dialogue
             NodeChanged?.Invoke(node);
         }
 
+        private void HandleChoiceAccepted(DialogueTree.Node node, DialogueTree.Choice choice) =>
+            ChoiceAccepted?.Invoke(node, choice);
+
         private void DetachSession()
         {
             // An owner remains subscribed while disabled so it still receives completion.
             if (activeSession != null)
             {
                 activeSession.NodePresented -= HandleNodeChanged;
+                activeSession.ChoiceAccepted -= HandleChoiceAccepted;
                 activeSession.Completed -= HandleDialogueEnded;
             }
             activeSession = null;

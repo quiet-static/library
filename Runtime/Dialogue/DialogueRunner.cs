@@ -84,6 +84,7 @@ namespace QuietStatic.Toolkit.Dialogue
         /// Index of the current node inside the active DialogueTree.
         /// </summary>
         private int currentNodeIndex = -1;
+        private (DialogueSession Session, DialogueTree.Node Node) acceptingChoice;
 
         /// <summary>
         /// Starts dialogue automatically when configured to do so.
@@ -166,11 +167,27 @@ namespace QuietStatic.Toolkit.Dialogue
 
             DialogueSession session = ActiveSession;
             DialogueTree.Node node = CurrentNode;
-            DialogueTree.Choice choice = node.choices[choiceIndex];
+            if (acceptingChoice == (session, node)) return;
 
-            SetFlags(choice.flagsToSet);
+            DialogueTree.Choice choice = node.choices[choiceIndex];
+            var previousAcceptance = acceptingChoice;
+            acceptingChoice = (session, node);
+            int nextNodeIndex;
+            try
+            {
+                SetFlags(choice.flagsToSet);
+                if (ActiveSession != session || CurrentNode != node) return;
+
+                nextNodeIndex = choice.nextNodeIndex;
+                session.AcceptChoice(node, choice);
+            }
+            finally
+            {
+                acceptingChoice = previousAcceptance;
+            }
+
             if (ActiveSession == session && CurrentNode == node)
-                GoToOrEnd(choice.nextNodeIndex);
+                GoToOrEnd(nextNodeIndex);
         }
 
         /// <summary>Selects by visible UI index and maps back to authored choice order.</summary>

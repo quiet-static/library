@@ -234,6 +234,131 @@ namespace QuietStatic.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator ChoiceAccepted_ReportsTheOwnedOptionAfterFlagsAndBeforeDestination()
+        {
+            var flags = Track(new GameObject("Flags")).AddComponent<FlagManager>();
+            var choice = new DialogueTree.Choice
+            {
+                text = "Available",
+                nextNodeIndex = 1,
+                flagsToSet = new[] { "accepted" }
+            };
+            var source = new DialogueTree.Node
+            {
+                id = "source",
+                choices = new[]
+                {
+                    new DialogueTree.Choice
+                    {
+                        text = "Hidden",
+                        availabilityRequirement = new FlagRequirement(FlagRequirementMode.All, new[] { "unlock" })
+                    },
+                    choice
+                }
+            };
+            var tree = Track(CreateTree(source,
+                new DialogueTree.Node { id = "destination", flagsToSetOnEnter = new[] { "destination" } }));
+            var managerObject = Track(new GameObject("Dialogue Manager"));
+            var runner = managerObject.AddComponent<DialogueRunner>();
+            var manager = managerObject.AddComponent<DialogueManager>();
+            var player = Track(new GameObject("Owner")).AddComponent<DialogueEventPlayer>();
+            var other = Track(new GameObject("Other")).AddComponent<DialogueEventPlayer>();
+
+            var observed = new List<string>();
+            player.NodeChanged += node => observed.Add(node.id);
+            player.ChoiceAccepted += (node, accepted) =>
+            {
+                Assert.That(node, Is.SameAs(source));
+                Assert.That(player.CurrentNode, Is.SameAs(source));
+                Assert.That(accepted, Is.SameAs(choice));
+                Assert.That(flags.HasFlag("accepted"), Is.True);
+                Assert.That(flags.HasFlag("destination"), Is.False);
+                observed.Add("accepted");
+            };
+
+            Assert.That(player.TryStartDialogue(tree, null, null), Is.True);
+            runner.Choose(0);
+            manager.ChooseDialogueOption(-1);
+            manager.ChooseDialogueOption(1);
+            other.ChooseDialogueOption(0);
+            CollectionAssert.AreEqual(new[] { "source" }, observed);
+
+            manager.ChooseDialogueOption(0);
+            CollectionAssert.AreEqual(new[] { "source", "accepted", "destination" }, observed);
+            Assert.That(flags.HasFlag("destination"), Is.True);
+            player.StopDialogue();
+
+            Assert.That(other.TryStartDialogue(tree, null, null), Is.True);
+            manager.ChooseDialogueOption(0);
+            other.StopDialogue();
+            CollectionAssert.AreEqual(new[] { "source", "accepted", "destination" }, observed);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ChoiceAccepted_FlagCallbackCannotAcceptAnotherOptionFromTheSameNode()
+        {
+            var flags = Track(new GameObject("Flags")).AddComponent<FlagManager>();
+            var choice = new DialogueTree.Choice { text = "Continue", nextNodeIndex = 1, flagsToSet = new[] { "accepted" } };
+            var source = new DialogueTree.Node
+            {
+                id = "source",
+                choices = new[] { choice, new DialogueTree.Choice { text = "Redirect", nextNodeIndex = 2 } }
+            };
+            var destination = new DialogueTree.Node { id = "destination" };
+            var tree = Track(CreateTree(source, destination, new DialogueTree.Node { id = "redirect" }));
+            var managerObject = Track(new GameObject("Dialogue Manager"));
+            managerObject.AddComponent<DialogueRunner>();
+            managerObject.AddComponent<DialogueManager>();
+            var player = Track(new GameObject("Owner")).AddComponent<DialogueEventPlayer>();
+            var acceptedChoices = new List<DialogueTree.Choice>();
+            player.ChoiceAccepted += (_, accepted) => acceptedChoices.Add(accepted);
+            flags.FlagSet += _ => player.ChooseDialogueOption(1);
+
+            Assert.That(player.TryStartDialogue(tree, null, null), Is.True);
+            player.ChooseDialogueOption(0);
+
+            CollectionAssert.AreEqual(new[] { choice }, acceptedChoices);
+            Assert.That(player.CurrentNode, Is.SameAs(destination));
+            player.StopDialogue();
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ChoiceAccepted_CanStopAndReplaceItsSessionWithoutAdvancingReplacement()
+        {
+            var source = new DialogueTree.Node
+            {
+                id = "source",
+                choices = new[] { new DialogueTree.Choice { text = "Continue", nextNodeIndex = 1 } }
+            };
+            var tree = Track(CreateTree(source, new DialogueTree.Node { id = "destination" }));
+            var managerObject = Track(new GameObject("Dialogue Manager"));
+            managerObject.AddComponent<DialogueRunner>();
+            managerObject.AddComponent<DialogueManager>();
+            var player = Track(new GameObject("Owner")).AddComponent<DialogueEventPlayer>();
+            var replacement = Track(new GameObject("Replacement")).AddComponent<DialogueEventPlayer>();
+            int acceptedCount = 0;
+            player.ChoiceAccepted += (_, _) =>
+            {
+                if (++acceptedCount != 1) return;
+                player.ChooseDialogueOption(0);
+                Assert.That(player.CurrentNode, Is.SameAs(source));
+                player.StopDialogue();
+            };
+            player.DialogueEnded += (_, _) => Assert.That(replacement.TryStartDialogue(tree, null, null), Is.True);
+
+            Assert.That(player.TryStartDialogue(tree, null, null), Is.True);
+            player.ChooseDialogueOption(0);
+
+            Assert.That(acceptedCount, Is.EqualTo(1));
+            Assert.That(player.IsRunning, Is.False);
+            Assert.That(replacement.CurrentNode, Is.SameAs(source));
+            replacement.StopDialogue();
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator DialogueReleasesOnlyItsOwnCameraFocus()
         {
             DialogueTree tree = Track(CreateTree(new DialogueTree.Node { id = "start", nextNodeIndex = -1 }));

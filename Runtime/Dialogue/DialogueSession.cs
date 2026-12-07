@@ -11,6 +11,7 @@ namespace QuietStatic.Toolkit.Dialogue
         internal Transform FocusTarget { get; }
         internal bool HasEnteredNode { get; set; }
         internal event Action<DialogueTree.Node> NodePresented;
+        internal event Action<DialogueTree.Node, DialogueTree.Choice> ChoiceAccepted;
         internal event Action<DialogueSession> Completed;
 
         private CameraFocusController focusController;
@@ -34,6 +35,9 @@ namespace QuietStatic.Toolkit.Dialogue
         }
 
         internal void PresentNode(DialogueTree.Node node) => NodePresented?.Invoke(node);
+
+        internal void AcceptChoice(DialogueTree.Node node, DialogueTree.Choice choice) =>
+            ChoiceAccepted?.Invoke(node, choice);
 
         internal void Finish() => Completed?.Invoke(this);
     }
