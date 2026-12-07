@@ -10,20 +10,22 @@ using Batch = QuietStatic.Toolkit.Editor.Interactions.ClutterBatchInteractionAut
 namespace QuietStatic.Toolkit.Editor.Interactions
 {
     /// <summary>Assembles reusable clutter, places prefabs, and previews batch interaction setup.</summary>
-    public sealed class ClutterBuilderWindow : EditorWindow
+    public sealed partial class ClutterBuilderWindow : EditorWindow
     {
-        private static readonly string[] Tabs = { "Build Prefab", "Place and Snap", "Batch Interactions" };
+        private static readonly string[] Tabs = { "Build Prefab", "Place and Snap", "Batch Interactions", "Assets" };
         private static readonly string[] PresetLabels = { "Keep Existing", "Inspect (Flavor Text)", "Pick Up" };
 
         [SerializeField] private int tab;
-        [SerializeField] private string assemblyName = "Clutter Group";
+        [SerializeField] private string assemblyName = "Prop Group";
         [SerializeField] private GameObject assembly;
         [SerializeField] private List<GameObject> buildSources = new();
         [SerializeField] private GameObject placementPrefab;
         [SerializeField] private Transform placementParent;
         [SerializeField] private GameObject meshSurface;
-        [SerializeField] private bool alignToSurface;
+        [SerializeField] private bool alignToSurface = true;
         [SerializeField] private float surfaceOffset;
+        [SerializeField] private Vector3 placementRotation;
+        [SerializeField] private float placementScale = 1f;
         [SerializeField] private GameObject batchRoot;
         [SerializeField] private Batch.Preset preset = Batch.Preset.Flavor;
         [SerializeField] private InteractionUIChannel channel;
@@ -39,11 +41,18 @@ namespace QuietStatic.Toolkit.Editor.Interactions
         private MessageType messageType;
 
         /// <summary>Opens the authoring window from the Content Workspace.</summary>
-        public static void Open() => GetWindow<ClutterBuilderWindow>("Clutter Builder");
+        public static void Open() => GetWindow<ClutterBuilderWindow>(QuietStaticMenuPaths.PropManagementTitle);
 
-        private void OnEnable() => minSize = new Vector2(450f, 340f);
+        private void OnEnable()
+        {
+            titleContent = new GUIContent(QuietStaticMenuPaths.PropManagementTitle);
+            minSize = new Vector2(450f, 340f);
+        }
 
-        private void OnDisable() => ClutterSurfacePlacement.Cancel();
+        private void OnDisable()
+        {
+            if (ClutterSurfacePlacement.IsPlacing) ClutterSurfacePlacement.Cancel();
+        }
 
         private void OnSelectionChange() => Repaint();
 
@@ -58,7 +67,7 @@ namespace QuietStatic.Toolkit.Editor.Interactions
             if (selectedTab != tab) OpenTab(selectedTab);
 
             if (EditorApplication.isPlayingOrWillChangePlaymode)
-                EditorGUILayout.HelpBox("Exit Play Mode to author clutter.", MessageType.Info);
+                EditorGUILayout.HelpBox("Exit Play Mode to author props.", MessageType.Info);
             if (!string.IsNullOrEmpty(message)) EditorGUILayout.HelpBox(message, messageType);
 
             using var scroller = new EditorGUILayout.ScrollViewScope(scroll);
@@ -69,6 +78,7 @@ namespace QuietStatic.Toolkit.Editor.Interactions
                 case 0: DrawBuild(); break;
                 case 1: DrawPlace(); break;
                 case 2: DrawBatch(); break;
+                case 3: DrawAssets(); break;
             }
         }
 
@@ -180,7 +190,7 @@ namespace QuietStatic.Toolkit.Editor.Interactions
 
         private void SaveAssembly()
         {
-            string path = EditorUtility.SaveFilePanelInProject("Save Clutter Prefab", assembly.name, "prefab",
+            string path = EditorUtility.SaveFilePanelInProject("Save Prop Prefab", assembly.name, "prefab",
                 "Choose a new prefab name and folder under Assets.");
             if (string.IsNullOrEmpty(path)) return;
 
@@ -195,17 +205,24 @@ namespace QuietStatic.Toolkit.Editor.Interactions
         private void DrawPlace()
         {
             EditorGUILayout.HelpBox(
-                "Place a prefab with the Scene view preview, or snap selected Hierarchy objects down onto a surface. " +
-                "Assign a Mesh Surface to use that object’s mesh for placement.", MessageType.Info);
+                "Place a prefab or model in the Scene view, or snap selected Hierarchy props onto a surface. " +
+                "New editable prop variants are saved in Assets/Generated/Props.", MessageType.Info);
 
             bool placing = ClutterSurfacePlacement.IsPlacing;
             using (new EditorGUI.DisabledScope(placing))
             {
                 placementPrefab = (GameObject)EditorGUILayout.ObjectField("Prefab", placementPrefab, typeof(GameObject), false);
                 placementParent = (Transform)EditorGUILayout.ObjectField("Placement Parent", placementParent, typeof(Transform), true);
-                meshSurface = (GameObject)EditorGUILayout.ObjectField("Mesh Surface", meshSurface, typeof(GameObject), true);
+                meshSurface = (GameObject)EditorGUI.ObjectField(EditorGUILayout.GetControlRect(),
+                    new GUIContent("Mesh Surface", "Use this object's mesh for placement."), meshSurface, typeof(GameObject), true);
                 alignToSurface = EditorGUILayout.Toggle("Align to Surface", alignToSurface);
                 surfaceOffset = EditorGUILayout.FloatField("Surface Offset", surfaceOffset);
+                placementRotation = ClutterSurfacePlacement.NormalizeRotation(EditorGUILayout.Vector3Field(
+                    new GUIContent("Rotation °", "Degrees relative to the upright or surface-aligned orientation."), placementRotation),
+                    placementRotation);
+                placementScale = ClutterSurfacePlacement.NormalizeScale(EditorGUILayout.DelayedFloatField(
+                    new GUIContent("Prefab Scale", "Uniform multiplier relative to the prefab or model size."), placementScale),
+                    placementScale);
             }
 
             if (placing)
@@ -219,13 +236,32 @@ namespace QuietStatic.Toolkit.Editor.Interactions
             {
                 if (GUILayout.Button("Start Placement"))
                     Run(() => ClutterSurfacePlacement.Begin(placementPrefab, alignToSurface, surfaceOffset,
-                        placementParent, meshSurface));
+                        placementParent, meshSurface, placementScale, placementRotation));
             }
 
             using (new EditorGUI.DisabledScope(!Selection.gameObjects.Any(IsSceneObject)))
             {
                 if (GUILayout.Button("Snap Hierarchy Selection"))
                     Run(() => ClutterSurfacePlacement.SnapSelection(alignToSurface, surfaceOffset, meshSurface));
+            }
+
+            EditorGUILayout.Space();
+            bool picking = ClutterScenePicker.IsActive;
+            using (new EditorGUI.DisabledScope(!picking && !ClutterScenePicker.CanEnable))
+            {
+                if (GUILayout.Button(picking ? "Stop Selecting in Scene" : "Select in Scene"))
+                {
+                    if (picking) ClutterScenePicker.Disable();
+                    else ClutterScenePicker.Enable();
+                }
+            }
+
+            using (new EditorGUI.DisabledScope(!ClutterSurfacePlacement.CanEnableMode || !Selection.gameObjects.Any(IsSceneObject)))
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.PrefixLabel("Resize Selection");
+                if (GUILayout.Button("Smaller")) ClutterSurfacePlacement.ResizeSelection(1f / ClutterSurfacePlacement.ResizeStep);
+                if (GUILayout.Button("Larger")) ClutterSurfacePlacement.ResizeSelection(ClutterSurfacePlacement.ResizeStep);
             }
         }
 
@@ -418,7 +454,7 @@ namespace QuietStatic.Toolkit.Editor.Interactions
 
         private void OpenTab(int index)
         {
-            if (tab == 1 && index != 1) ClutterSurfacePlacement.Cancel();
+            if (tab == 1 && index != 1 && ClutterSurfacePlacement.IsPlacing) ClutterSurfacePlacement.Cancel();
             tab = index;
             scroll = Vector2.zero;
             message = null;

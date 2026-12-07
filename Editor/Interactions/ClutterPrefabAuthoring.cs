@@ -12,8 +12,8 @@ namespace QuietStatic.Toolkit.Editor.Interactions
     /// <summary>Groups props in the scene and saves the group as a reusable prefab.</summary>
     internal static class ClutterPrefabAuthoring
     {
-        private const string AssembleUndo = "Assemble Clutter";
-        private const string AddUndo = "Add Clutter Props";
+        private const string AssembleUndo = "Assemble Props";
+        private const string AddUndo = "Add Props to Assembly";
         private const float PropSpacing = 0.15f;
 
         internal static GameObject CreateAssembly(IEnumerable<GameObject> sources, string name)
@@ -30,7 +30,7 @@ namespace QuietStatic.Toolkit.Editor.Interactions
             Undo.SetCurrentGroupName(AssembleUndo);
             try
             {
-                var group = new GameObject(string.IsNullOrWhiteSpace(name) ? "Clutter Group" : name.Trim());
+                var group = new GameObject(string.IsNullOrWhiteSpace(name) ? "Prop Group" : name.Trim());
                 if (group.scene != scene) SceneManager.MoveGameObjectToScene(group, scene);
                 group.transform.position = FindAssemblyOrigin(sceneProps);
                 Undo.RegisterCreatedObjectUndo(group, AssembleUndo);
@@ -120,7 +120,7 @@ namespace QuietStatic.Toolkit.Editor.Interactions
         {
             if (!scene.IsValid() || !scene.isLoaded || EditorSceneManager.IsPreviewScene(scene) ||
                 PrefabStageUtility.GetCurrentPrefabStage() != null || EditorApplication.isPlayingOrWillChangePlaymode)
-                throw new InvalidOperationException("Assemble and save clutter in a loaded scene in Edit Mode. Exit Prefab Mode first.");
+                throw new InvalidOperationException("Assemble and save props in a loaded scene in Edit Mode. Exit Prefab Mode first.");
         }
 
         private static void ValidateSources(GameObject[] props, Scene scene)
@@ -173,8 +173,9 @@ namespace QuietStatic.Toolkit.Editor.Interactions
                 Undo.SetTransformParent(prop.transform, parent, label);
 
             float cursor = parent.childCount > 0 ? VisualBounds(assembly, parent.worldToLocalMatrix).max.x + PropSpacing : 0f;
-            foreach (GameObject asset in props.Where(EditorUtility.IsPersistent))
+            foreach (GameObject source in props.Where(EditorUtility.IsPersistent))
             {
+                GameObject asset = ClutterPlacementPrefab.GetOrCreate(source);
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(asset, assembly.scene);
                 if (instance == null) throw new InvalidOperationException($"Unity could not instantiate {asset.name}.");
                 Undo.RegisterCreatedObjectUndo(instance, label);

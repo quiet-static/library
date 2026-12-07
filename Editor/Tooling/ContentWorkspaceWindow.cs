@@ -84,7 +84,7 @@ namespace QuietStatic.Toolkit.Editor.Tooling
             });
             AddCommands(toolbar, "Scene Tools", "Open dedicated interaction, cinematic, and scene wiring tools.",
                 ("Interaction Explorer", InteractableExplorerWindow.Open),
-                ("Clutter Builder", ClutterBuilderWindow.Open),
+                (QuietStaticMenuPaths.PropManagementTitle, ClutterBuilderWindow.Open),
                 ("Clutter Interactables", ClutterInteractableWindow.Open),
                 ("Cutscene Explorer", CutsceneExplorerWindow.Open),
                 ("Cinematic Launch Routes", CinematicLaunchOverview.Open),

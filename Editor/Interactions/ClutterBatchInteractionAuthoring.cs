@@ -301,7 +301,7 @@ namespace QuietStatic.Toolkit.Editor.Interactions
         {
             Undo.IncrementCurrentGroup();
             int batchGroup = Undo.GetCurrentGroup();
-            Undo.SetCurrentGroupName("Set Up Clutter Interactions");
+            Undo.SetCurrentGroupName("Set Up Prop Interactions");
             foreach (Row row in rows)
             {
                 Undo.IncrementCurrentGroup();
@@ -397,11 +397,11 @@ namespace QuietStatic.Toolkit.Editor.Interactions
                 var child = new GameObject("Interaction Collider") { layer = interactionLayer };
                 if (child.scene != owner.scene) SceneManager.MoveGameObjectToScene(child, owner.scene);
                 child.transform.SetParent(owner.transform, false);
-                if (useUndo) Undo.RegisterCreatedObjectUndo(child, "Create Clutter Interaction Collider");
+                if (useUndo) Undo.RegisterCreatedObjectUndo(child, "Create Prop Interaction Collider");
                 return child;
             }
 
-            if (useUndo) Undo.RecordObject(owner, "Set Clutter Interaction Layer");
+            if (useUndo) Undo.RecordObject(owner, "Set Prop Interaction Layer");
             owner.layer = interactionLayer;
             PrefabUtility.RecordPrefabInstancePropertyModifications(owner);
             return owner;

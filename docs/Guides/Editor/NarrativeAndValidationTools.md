@@ -113,17 +113,24 @@ are checked against each target's controller. Startup modes are matched by name
 on each NPC. Locomotion settings skip motors with existing animation callbacks
 to the same Animator. Expand the component on a row for individual edits.
 
-## Clutter Builder
+## Prop Management
 
-Open **Tools > Quiet Static > Workspace > Scene Tools > Clutter Builder**.
+Open **Tools > Quiet Static > Prop Management**. It is also available from the
+Workspace's **Scene Tools** menu.
 
-1. In **Build Prefab**, drop Hierarchy props or Project prefabs and models into the
+1. In **Assets**, choose a **Search Folder** or enter a **Folder Path** under
+   `Assets` or `Packages`. The default is the Quiet Static Asset Library when
+   installed and `Assets` otherwise. Open folder rows to browse the library, and
+   use **Up** or **Root** to go back. Search finds prefabs and models by name or
+   path in the current folder and its subfolders. Choose **Place** to start
+   placing an asset or **Queue** to add it to **Build Prefab**.
+2. In **Build Prefab**, drop Hierarchy props or Project prefabs and models into the
    queue. You can also select objects and choose **Queue Selection**. **Create
    Assembly** groups scene props at their existing world poses and lays out assets
    as linked instances. Arrange the children with Unity's transform tools. Choose
    **Save as Prefab** to write a new asset under `Assets` and keep the staging group
    available for editing.
-2. In **Batch Interactions**, add the assembly root for a group inspection or add
+3. In **Batch Interactions**, add the assembly root for a group inspection or add
    individual props from the scene or an editable project prefab. Choose **Inspect
    (Flavor Text)** or **Pick Up**, edit the rows, and **Preview Setup** before applying.
    Flavor text uses the selected Interaction UI Channel when a prop needs one.
@@ -131,14 +138,51 @@ Open **Tools > Quiet Static > Workspace > Scene Tools > Clutter Builder**.
    gameplay targets and conflicting hierarchies appear as skipped. Scene changes
    share one Undo action. Project prefab edits save to the asset and affect its
    instances. Use a project-owned prefab or variant for package and model sources.
-3. In **Place and Snap**, choose the prefab and **Start Placement**, then hover over
-   a surface in the Scene view. Use **Q** or **E** to rotate, click to place, or press
-   **Escape** to cancel. The group stays upright by default. Turn on **Align to
-   Surface** to follow a slope. Assign **Mesh Surface** to use rendered geometry
-   such as a mattress when the collider does not represent the intended support.
-   The preview flags uneven or missing support at sampled points and preserves the
-   layout of the group. **Snap Hierarchy Selection** seats existing objects using
-   the same placement rules.
+4. In **Place and Snap**, choose the prefab, set **Prefab Scale**, and enter
+   **Rotation** angles in degrees for X, Y, and Z. Choose **Start Placement**,
+   then click a surface in the Scene view to place one copy. **Align to Surface**
+   starts checked so the preview follows the surface angle. Assign **Mesh
+   Surface** to use rendered geometry such as a mattress when its collider
+   differs from the visible surface.
+   **Snap Hierarchy Selection** seats existing objects using the same
+   placement rules. **Resize Selection** preserves the base height as objects
+   grow or shrink.
+
+The first placement of an imported model, a regular project prefab, or a package
+prefab creates a game-owned prefab variant under `Assets/Generated/Props`. Later
+placements of the same source reuse that variant. Project prefab variants can be
+placed directly. Package variants inherit their meshes, materials, and textures
+from the package asset. Variants of models imported under `Assets` get editable
+material and texture copies beside the variant.
+Undo removes the scene instance and keeps the variant available for reuse.
+
+### Prop Placement Mode
+
+Enable **Tools > Quiet Static > Prop Placement Mode**, or start from an asset
+in **Prop Management > Assets**. Select a prefab or model and hover over a
+surface. Each click places a linked instance and leaves the preview ready for the
+next placement. Undo removes one placement at a time. Drag the panel's title bar
+to move it within the Scene view.
+
+- Set **Rotation** in X, Y, and Z degrees, or choose an axis and press **Q** or
+  **E** for a 90° turn. Hold **Shift** for 15° turns. The default axis is **Y**.
+  The turn axes stay fixed to the placement frame as you rotate the prop. **Y**
+  turns around the frame's up axis and **Z** turns around its forward axis.
+- Press right bracket `]` to grow the preview and left bracket `[` to shrink it
+  in 1.1× steps. The **Larger** and **Smaller** buttons do the same. Enter an
+  exact multiplier in **Scale ×**.
+- Press **K** to lock or unlock the surface under the cursor. **Align to Surface**
+  starts checked and aligns the placement frame to the surface. Clear it to use
+  an upright placement frame.
+- Press **Esc** to exit or toggle the mode off from the menu.
+
+### Prop Selection Mode
+
+Enable **Tools > Quiet Static > Prop Selection Mode** and hover over props to
+outline the current target. Press **Page Down** or **Page Up** to cycle through
+objects under the cursor, then click to select the outlined target. Press right
+bracket `]` to grow the selection and left bracket `[` to shrink it in 1.1× steps
+with Undo. Drag the panel's title bar to move it. Press **Esc** to exit.
 
 ## Clutter Interactables
 

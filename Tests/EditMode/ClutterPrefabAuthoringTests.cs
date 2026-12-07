@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using NUnit.Framework;
 using QuietStatic.Toolkit.Dialogue;
 using QuietStatic.Toolkit.Editor.Interactions;
@@ -14,18 +15,27 @@ namespace QuietStatic.Tests.EditMode
     {
         private Scene scene;
         private string folder;
+        private string propPrefix;
+        private string assemblyPath;
 
         [SetUp]
         public void SetUp()
         {
             scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            folder = AssetDatabase.GUIDToAssetPath(AssetDatabase.CreateFolder("Assets", $"__ClutterTest_{Guid.NewGuid():N}"));
+            propPrefix = $"ClutterTest_{Guid.NewGuid():N}";
+            folder = AssetDatabase.GUIDToAssetPath(AssetDatabase.CreateFolder("Assets", $"__{propPrefix}"));
+            assemblyPath = $"{folder}/Bedside Clutter.prefab";
         }
 
         [TearDown]
         public void TearDown()
         {
             if (scene.IsValid()) EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            if (File.Exists(assemblyPath)) AssetDatabase.DeleteAsset(assemblyPath);
+            if (AssetDatabase.IsValidFolder(ClutterPlacementPrefab.OutputFolder))
+                foreach (string propFolder in AssetDatabase.GetSubFolders(ClutterPlacementPrefab.OutputFolder))
+                    if (Path.GetFileName(propFolder).StartsWith(propPrefix, StringComparison.Ordinal))
+                        AssetDatabase.DeleteAsset(propFolder);
             if (!string.IsNullOrEmpty(folder)) AssetDatabase.DeleteAsset(folder);
         }
 
@@ -69,17 +79,21 @@ namespace QuietStatic.Tests.EditMode
             GameObject group = ClutterPrefabAuthoring.CreateAssembly(new[] { book, mug }, "Bedside Clutter");
             ClutterPrefabAuthoring.AddProps(group, new[] { paper });
 
-            string path = $"{folder}/Bedside Clutter.prefab";
-            GameObject prefab = ClutterPrefabAuthoring.SavePrefab(group, path);
+            GameObject prefab = ClutterPrefabAuthoring.SavePrefab(group, assemblyPath);
 
             Assert.That(prefab.transform.childCount, Is.EqualTo(3));
-            Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(prefab.transform.GetChild(0).gameObject),
-                Is.EqualTo(AssetDatabase.GetAssetPath(book)));
-            Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(prefab.transform.GetChild(2).gameObject),
-                Is.EqualTo(AssetDatabase.GetAssetPath(paper)));
+            var originals = new[] { book, mug, paper };
+            for (int index = 0; index < originals.Length; index++)
+            {
+                GameObject child = prefab.transform.GetChild(index).gameObject;
+                string variantPath = PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(child);
+                GameObject variant = AssetDatabase.LoadAssetAtPath<GameObject>(variantPath);
+                Assert.That(PrefabUtility.GetPrefabAssetType(variant), Is.EqualTo(PrefabAssetType.Variant));
+                Assert.That(PrefabUtility.GetCorrespondingObjectFromSource(variant), Is.EqualTo(originals[index]));
+            }
             Assert.That(PrefabUtility.IsPartOfPrefabInstance(group), Is.False);
             Assert.That(group.transform.childCount, Is.EqualTo(3));
-            Assert.Throws<InvalidOperationException>(() => ClutterPrefabAuthoring.SavePrefab(group, path));
+            Assert.Throws<InvalidOperationException>(() => ClutterPrefabAuthoring.SavePrefab(group, assemblyPath));
         }
 
         [Test]
@@ -101,7 +115,7 @@ namespace QuietStatic.Tests.EditMode
         {
             GameObject prop = GameObject.CreatePrimitive(primitive);
             prop.name = name;
-            try { return PrefabUtility.SaveAsPrefabAsset(prop, $"{folder}/{name}.prefab"); }
+            try { return PrefabUtility.SaveAsPrefabAsset(prop, $"{folder}/{propPrefix}_{name}.prefab"); }
             finally { Object.DestroyImmediate(prop); }
         }
     }

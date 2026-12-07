@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.Collections;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 namespace QuietStatic.Toolkit.Editor.Interactions
@@ -92,7 +93,8 @@ namespace QuietStatic.Toolkit.Editor.Interactions
 
         internal bool TryPlace(
             ClutterPlacementSurface surface, ClutterPlacementSurface.Hit hit, Quaternion heading,
-            bool alignToSurface, float offset, out Pose pose, out string warning)
+            bool alignToSurface, float offset, out Pose pose, out string warning, float scale = 1f,
+            Quaternion? rotationOffset = null)
         {
             pose = default;
             warning = string.Empty;
@@ -104,7 +106,8 @@ namespace QuietStatic.Toolkit.Editor.Interactions
                 return false;
             }
 
-            Quaternion rotation = Level(heading, up);
+            Quaternion placementRotation = rotationOffset ?? Quaternion.identity;
+            Quaternion rotation = Level(heading, up) * placementRotation;
             Vector3 relativeNormal = Quaternion.Inverse(rotation) * hit.Normal;
             float minimum = float.PositiveInfinity;
             Vector3 contact = default;
@@ -116,11 +119,14 @@ namespace QuietStatic.Toolkit.Editor.Interactions
                 contact = point;
             }
 
-            Vector3 pivot = hit.Point - rotation * Anchor + up * (offset - minimum / alignment);
-            float probeHeight = Mathf.Max(0.25f, Height + Mathf.Abs(offset));
+            Vector3 pivot = hit.Point - rotation * (Anchor * scale) + up * (offset - minimum * scale / alignment);
+            bool tilted = (placementRotation * Vector3.up - Vector3.up).sqrMagnitude > 0.00000001f;
+            float probeSpan = tilted ? bounds.size.magnitude / alignment : Height;
+            float probeHeight = Mathf.Max(0.25f, probeSpan * scale + Mathf.Abs(offset));
             int supported = 0;
-            float lowest = float.PositiveInfinity;
-            float highest = float.NegativeInfinity;
+            float highestShift = float.NegativeInfinity;
+            float lowestSurface = float.PositiveInfinity;
+            float highestSurface = float.NegativeInfinity;
             foreach (Vector3 point in footprint) MeasureSupport(point);
             bool extraContact = !footprint.Contains(contact);
             if (extraContact) MeasureSupport(contact);
@@ -128,12 +134,12 @@ namespace QuietStatic.Toolkit.Editor.Interactions
             if (supported < footprint.Count + (extraContact ? 1 : 0))
             {
                 warning = "Some parts of the group extend beyond the surface.";
-                if (supported > 0) pivot += up * Mathf.Max(0f, highest);
+                if (supported > 0) pivot += up * Mathf.Max(0f, highestShift);
             }
             else if (supported > 0)
             {
-                pivot += up * highest;
-                if (highest - lowest > 0.025f) warning = "The group has uneven support on this surface.";
+                pivot += up * highestShift;
+                if (highestSurface - lowestSurface > 0.025f) warning = "The group has uneven support on this surface.";
             }
 
             pose = new Pose(pivot, rotation);
@@ -141,15 +147,28 @@ namespace QuietStatic.Toolkit.Editor.Interactions
 
             void MeasureSupport(Vector3 point)
             {
-                Vector3 support = pivot + rotation * point;
+                Vector3 support = pivot + rotation * (point * scale);
                 var probe = new Ray(support + up * probeHeight, -up);
-                if (!surface.Raycast(probe, 2f * probeHeight, out var below, hit.Collider)) return;
+                float distanceToSurface = tilted ? Vector3.Dot(hit.Normal, support - hit.Point) / alignment : offset;
+                if (!surface.RaycastSupport(probe, 2f * probeHeight, probeHeight + distanceToSurface, hit, out var below))
+                    return;
 
                 float shift = Vector3.Dot(below.Point - support, up) + offset;
-                lowest = Mathf.Min(lowest, shift);
-                highest = Mathf.Max(highest, shift);
+                // Deliberate tilt changes the probe heights even over a flat surface.
+                float surfaceHeight = tilted ? Vector3.Dot(hit.Normal, below.Point - hit.Point) / alignment : shift;
+                highestShift = Mathf.Max(highestShift, shift);
+                lowestSurface = Mathf.Min(lowestSurface, surfaceHeight);
+                highestSurface = Mathf.Max(highestSurface, surfaceHeight);
                 supported++;
             }
+        }
+
+        /// <summary>Turns the prop about a fixed axis of the upright or surface-aligned placement frame.</summary>
+        internal static Quaternion TurnAroundPlacementAxis(Quaternion rotation, int axis, float degrees)
+        {
+            Vector3 direction = Vector3.zero;
+            direction[axis] = 1f;
+            return (Quaternion.AngleAxis(degrees, direction) * rotation).normalized;
         }
 
         private static Quaternion Level(Quaternion heading, Vector3 up)
@@ -179,31 +198,45 @@ namespace QuietStatic.Toolkit.Editor.Interactions
             internal readonly Vector3 Point;
             internal readonly Vector3 Normal;
             internal readonly Collider Collider;
+            internal readonly MeshFilter Filter;
+            internal GameObject SurfaceObject =>
+                Filter != null ? Filter.gameObject : Collider != null ? Collider.gameObject : null;
 
-            internal Hit(Vector3 point, Vector3 normal, Collider collider = null)
+            internal Hit(Vector3 point, Vector3 normal, Collider collider = null, MeshFilter filter = null)
             {
                 Point = point;
                 Normal = normal;
                 Collider = collider;
+                Filter = filter;
             }
         }
 
-        private sealed class SurfaceMesh
+        private readonly struct SurfaceMesh
         {
-            internal readonly Transform Transform;
-            internal readonly Bounds Bounds;
-            internal readonly Vector3[] Vertices;
-            internal readonly List<int> Triangles = new();
+            internal readonly MeshFilter Filter;
+            internal readonly MeshRenderer Renderer;
 
-            internal SurfaceMesh(MeshFilter filter)
+            internal SurfaceMesh(MeshFilter filter, MeshRenderer renderer)
             {
-                Mesh mesh = filter.sharedMesh;
-                Transform = filter.transform;
-                Bounds = mesh.bounds;
+                Filter = filter;
+                Renderer = renderer;
+            }
+        }
+
+        private sealed class MeshGeometry
+        {
+            private readonly Bounds bounds;
+            private readonly Vector3[] vertices;
+            private readonly List<int> triangles = new();
+            internal bool HasTriangles => triangles.Count != 0;
+
+            internal MeshGeometry(Mesh mesh)
+            {
+                bounds = mesh.bounds;
                 using var snapshot = MeshUtility.AcquireReadOnlyMeshData(mesh);
                 Mesh.MeshData data = snapshot[0];
-                Vertices = ClutterPlacementGeometry.ReadVertices(data);
-                if (Vertices.Length == 0) return;
+                vertices = ClutterPlacementGeometry.ReadVertices(data);
+                if (vertices.Length == 0) return;
 
                 for (int index = 0; index < data.subMeshCount; index++)
                 {
@@ -211,32 +244,36 @@ namespace QuietStatic.Toolkit.Editor.Interactions
                     if (submesh.topology != MeshTopology.Triangles) continue;
                     using var indices = new NativeArray<int>(submesh.indexCount, Allocator.Temp);
                     data.GetIndices(indices, index);
-                    foreach (int vertex in indices) Triangles.Add(vertex);
+                    foreach (int vertex in indices) triangles.Add(vertex);
                 }
             }
 
-            internal bool Raycast(Ray ray, ref float nearest, out Hit hit)
+            internal bool Raycast(
+                MeshFilter filter, Ray ray, ref float nearest, out Hit hit, float? preferredDistance = null)
             {
                 hit = default;
-                if (Transform == null || !Transform.gameObject.activeInHierarchy) return false;
-
-                Matrix4x4 inverse = Transform.worldToLocalMatrix;
+                Matrix4x4 inverse = filter.transform.worldToLocalMatrix;
                 Vector3 origin = inverse.MultiplyPoint3x4(ray.origin);
                 Vector3 direction = inverse.MultiplyVector(ray.direction);
-                if (!Bounds.IntersectRay(new Ray(origin, direction))) return false;
+                if (!bounds.IntersectRay(new Ray(origin, direction))) return false;
 
-                float hitDistance = nearest;
+                float hitDistance = 0f;
+                float best = float.PositiveInfinity;
                 Vector3 normal = Vector3.zero;
-                for (int index = 0; index + 2 < Triangles.Count; index += 3)
+                for (int index = 0; index + 2 < triangles.Count; index += 3)
                 {
-                    Vector3 a = Vertices[Triangles[index]];
-                    Vector3 edgeA = Vertices[Triangles[index + 1]] - a;
-                    Vector3 edgeB = Vertices[Triangles[index + 2]] - a;
-                    if (Intersect(origin, direction, a, edgeA, edgeB, out float distance) && distance < hitDistance)
-                    {
-                        hitDistance = distance;
-                        normal = Vector3.Cross(edgeA, edgeB);
-                    }
+                    Vector3 a = vertices[triangles[index]];
+                    Vector3 edgeA = vertices[triangles[index + 1]] - a;
+                    Vector3 edgeB = vertices[triangles[index + 2]] - a;
+                    if (!Intersect(origin, direction, a, edgeA, edgeB, out float distance) || distance >= nearest)
+                        continue;
+
+                    float score = preferredDistance.HasValue ? Mathf.Abs(distance - preferredDistance.Value) : distance;
+                    if (score >= best) continue;
+
+                    best = score;
+                    hitDistance = distance;
+                    normal = Vector3.Cross(edgeA, edgeB);
                 }
 
                 normal = inverse.transpose.MultiplyVector(normal);
@@ -247,7 +284,7 @@ namespace QuietStatic.Toolkit.Editor.Interactions
                 normal /= Mathf.Sqrt(normalLengthSquared);
                 if (Vector3.Dot(ray.direction, normal) > 0f) normal = -normal;
                 nearest = hitDistance;
-                hit = new Hit(ray.GetPoint(nearest), normal);
+                hit = new Hit(ray.GetPoint(nearest), normal, filter: filter);
                 return true;
             }
 
@@ -276,68 +313,181 @@ namespace QuietStatic.Toolkit.Editor.Interactions
 
         private readonly Scene scene;
         private readonly Transform[] excluded;
+        private readonly bool automaticMeshes;
+        private readonly bool hasExplicitSurface;
+        private readonly GameObject explicitSurface;
         private readonly List<SurfaceMesh> meshes;
+        private readonly Dictionary<Mesh, MeshGeometry> geometryByMesh = new();
+        private readonly Dictionary<Transform, List<SurfaceMesh>> meshesByCollider = new();
         private RaycastHit[] raycastHits = new RaycastHit[32];
+        private bool refreshMeshes;
 
-        internal bool IsValid => meshes == null || meshes.Count != 0;
+        internal bool IsValid => automaticMeshes
+            ? scene.IsValid() && scene.isLoaded &&
+                (!hasExplicitSurface || (explicitSurface != null && explicitSurface.scene == scene))
+            : meshes == null || meshes.Count != 0;
 
-        internal ClutterPlacementSurface(Scene scene, GameObject explicitSurface, Transform[] excluded)
+        internal ClutterPlacementSurface(
+            Scene scene, GameObject explicitSurface, Transform[] excluded, bool automaticMeshes = false)
         {
             this.scene = scene;
             this.excluded = excluded;
-            if (explicitSurface == null) return;
+            this.automaticMeshes = automaticMeshes;
+            this.explicitSurface = explicitSurface;
+            hasExplicitSurface = explicitSurface != null;
+            if (!automaticMeshes && !hasExplicitSurface) return;
 
             meshes = new List<SurfaceMesh>();
+            if (automaticMeshes)
+            {
+                refreshMeshes = true;
+                return;
+            }
+
             if (explicitSurface.scene != scene) return;
             foreach (MeshFilter filter in explicitSurface.GetComponentsInChildren<MeshFilter>())
             {
                 if (filter.sharedMesh == null || IsExcluded(filter.transform) ||
                     !filter.TryGetComponent(out MeshRenderer renderer) || !renderer.enabled) continue;
-                var mesh = new SurfaceMesh(filter);
-                if (mesh.Triangles.Count != 0) meshes.Add(mesh);
+                if (GetGeometry(filter.sharedMesh).HasTriangles) meshes.Add(new SurfaceMesh(filter, renderer));
             }
         }
 
-        internal bool Raycast(Ray ray, float distance, out Hit hit, Collider support = null)
+        /// <summary>Rebuilds the scene candidates on the next cast while retaining shared mesh snapshots.</summary>
+        internal void RefreshAutomaticMeshes(bool meshAssetsChanged = false)
+        {
+            if (!automaticMeshes) return;
+            refreshMeshes = true;
+            if (meshAssetsChanged) geometryByMesh.Clear();
+        }
+
+        internal bool Raycast(Ray ray, float distance, out Hit hit)
         {
             hit = default;
+            if (!IsValid) return false;
+
+            int visibleLayers = ~0;
+            if (automaticMeshes)
+            {
+                visibleLayers = Tools.visibleLayers;
+                if (refreshMeshes) BuildAutomaticMeshes();
+            }
+
             bool found = false;
             if (meshes != null)
             {
                 foreach (SurfaceMesh mesh in meshes)
                 {
-                    if (!mesh.Raycast(ray, ref distance, out Hit candidate)) continue;
+                    if (mesh.Filter == null || !mesh.Filter.gameObject.activeInHierarchy) continue;
+                    if (automaticMeshes && (!IsRendering(mesh.Renderer) ||
+                        !mesh.Renderer.bounds.IntersectRay(ray, out float entry) || entry >= distance ||
+                        !CanTarget(mesh.Renderer.gameObject, visibleLayers))) continue;
+                    Mesh asset = mesh.Filter.sharedMesh;
+                    if (asset == null || !GetGeometry(asset).Raycast(mesh.Filter, ray, ref distance, out Hit candidate))
+                        continue;
+
                     hit = candidate;
                     found = true;
                 }
 
-                return found;
+                if (!automaticMeshes) return found;
             }
 
-            if (support != null)
+            return RaycastColliders(ray, distance, visibleLayers & Physics.DefaultRaycastLayers, ref hit) || found;
+        }
+
+        internal bool RaycastSupport(Ray ray, float distance, float preferredDistance, Hit support, out Hit hit)
+        {
+            hit = default;
+            if (automaticMeshes && support.Filter != null)
             {
-                if (!support.Raycast(ray, out RaycastHit below, distance)) return false;
-                hit = new Hit(below.point, below.normal, support);
-                return true;
+                // On meshes containing several shelves, sample near the chosen level.
+                Mesh asset = support.Filter.sharedMesh;
+                return asset != null &&
+                    GetGeometry(asset).Raycast(support.Filter, ray, ref distance, out hit, preferredDistance);
             }
 
+            if (support.Collider == null) return Raycast(ray, distance, out hit);
+            if (!support.Collider.Raycast(ray, out RaycastHit below, distance)) return false;
+            hit = new Hit(below.point, below.normal, support.Collider);
+            return true;
+        }
+
+        private void BuildAutomaticMeshes()
+        {
+            refreshMeshes = false;
+            meshes.Clear();
+            meshesByCollider.Clear();
+
+            var filters = new List<MeshFilter>();
+            if (hasExplicitSurface)
+            {
+                AddMeshes(explicitSurface);
+                return;
+            }
+
+            foreach (GameObject root in scene.GetRootGameObjects()) AddMeshes(root);
+
+            void AddMeshes(GameObject root)
+            {
+                root.GetComponentsInChildren(true, filters);
+                foreach (MeshFilter filter in filters)
+                {
+                    if (IsExcluded(filter.transform) || !filter.TryGetComponent(out MeshRenderer renderer)) continue;
+                    var mesh = new SurfaceMesh(filter, renderer);
+                    meshes.Add(mesh);
+
+                    // Render geometry supersedes a broad collider on the same object or its parent.
+                    for (Transform current = filter.transform; current != null; current = current.parent)
+                    {
+                        if (!current.TryGetComponent<Collider>(out _)) continue;
+                        if (!meshesByCollider.TryGetValue(current, out List<SurfaceMesh> children))
+                        {
+                            children = new List<SurfaceMesh>();
+                            meshesByCollider.Add(current, children);
+                        }
+
+                        children.Add(mesh);
+                    }
+                }
+            }
+        }
+
+        private MeshGeometry GetGeometry(Mesh asset)
+        {
+            if (geometryByMesh.TryGetValue(asset, out MeshGeometry geometry)) return geometry;
+            geometry = new MeshGeometry(asset);
+            geometryByMesh.Add(asset, geometry);
+            return geometry;
+        }
+
+        private bool RaycastColliders(Ray ray, float distance, int layerMask, ref Hit hit)
+        {
             PhysicsScene physics = scene.GetPhysicsScene();
             if (!physics.IsValid()) return false;
 
-            int count = CastScene(physics, ray, distance);
+            int count = CastScene(physics, ray, distance, layerMask);
             while (count == raycastHits.Length && raycastHits.Length < 1024)
             {
                 Array.Resize(ref raycastHits, raycastHits.Length * 2);
-                count = CastScene(physics, ray, distance);
+                count = CastScene(physics, ray, distance, layerMask);
             }
 
+            bool found = false;
             for (int index = 0; index < count; index++)
             {
                 RaycastHit candidate = raycastHits[index];
-                if (candidate.collider == null || candidate.collider.gameObject.scene != scene ||
-                    IsExcluded(candidate.collider.transform) || candidate.distance >= distance ||
-                    SceneVisibilityManager.instance.IsHidden(candidate.collider.gameObject)) continue;
-                hit = new Hit(candidate.point, candidate.normal, candidate.collider);
+                Collider collider = candidate.collider;
+                if (collider == null || candidate.distance >= distance) continue;
+                if (automaticMeshes)
+                {
+                    if (!CanTarget(collider.gameObject, layerMask) || HasRenderGeometry(collider.transform))
+                        continue;
+                }
+                else if (collider.gameObject.scene != scene || IsExcluded(collider.transform) ||
+                         SceneVisibilityManager.instance.IsHidden(collider.gameObject)) continue;
+
+                hit = new Hit(candidate.point, candidate.normal, collider);
                 distance = candidate.distance;
                 found = true;
             }
@@ -345,9 +495,41 @@ namespace QuietStatic.Toolkit.Editor.Interactions
             return found;
         }
 
-        private int CastScene(PhysicsScene physics, Ray ray, float distance) =>
-            physics.Raycast(ray.origin, ray.direction, raycastHits, distance, Physics.DefaultRaycastLayers,
-                QueryTriggerInteraction.Ignore);
+        private int CastScene(PhysicsScene physics, Ray ray, float distance, int layerMask) =>
+            physics.Raycast(ray.origin, ray.direction, raycastHits, distance, layerMask, QueryTriggerInteraction.Ignore);
+
+        private bool HasRenderGeometry(Transform collider)
+        {
+            if (!meshesByCollider.TryGetValue(collider, out List<SurfaceMesh> children)) return false;
+            foreach (SurfaceMesh child in children)
+            {
+                if (child.Filter == null || !child.Filter.gameObject.activeInHierarchy || !IsRendering(child.Renderer))
+                    continue;
+
+                Mesh asset = child.Filter.sharedMesh;
+                if (asset == null) continue;
+                for (int index = 0; index < asset.subMeshCount; index++)
+                    if (asset.GetTopology(index) == MeshTopology.Triangles && asset.GetIndexCount(index) >= 3) return true;
+            }
+
+            return false;
+        }
+
+        private static bool IsRendering(MeshRenderer renderer) =>
+            renderer != null && renderer.enabled && !renderer.forceRenderingOff &&
+            renderer.shadowCastingMode != ShadowCastingMode.ShadowsOnly;
+
+        private bool CanTarget(GameObject target, int layerMask)
+        {
+            if (target.scene != scene || !target.activeInHierarchy || (layerMask & (1 << target.layer)) == 0 ||
+                IsExcluded(target.transform)) return false;
+
+            if (hasExplicitSurface && target != explicitSurface && !target.transform.IsChildOf(explicitSurface.transform))
+                return false;
+
+            SceneVisibilityManager visibility = SceneVisibilityManager.instance;
+            return !visibility.IsHidden(target) && !visibility.IsPickingDisabled(target, false);
+        }
 
         private bool IsExcluded(Transform item)
         {
