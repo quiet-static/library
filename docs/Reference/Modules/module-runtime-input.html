@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Input</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Input.InputBlockHandle'><code>QuietStatic.Toolkit.Input.InputBlockHandle</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L220'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 220</a></figcaption><pre><code>presentationInput?.Dispose();</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.GameInputManager'><code>QuietStatic.GameInputManager</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 199</a></figcaption><pre><code>inputManager.SetMovementInput(move, look, sprint);</code></pre></figure></section>
 <section class='guide' id='guide-runtime-input-readme-md'><h1 id='guide-runtime-input-readme-md-input'>Input</h1>
 <p><code>PlayerInputReader</code> adapts Unity's Input System into the shared gameplay state used
 by player components.</p>
@@ -122,7 +122,56 @@ destruction path.</p>
 Action map for minigame actions so disabling the player action map cannot interfere
 with prompts.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<details data-entry id='api-QuietStatic.GameInputManager'><summary><code>GameInputManager</code> <span class='source'>QuietStatic.GameInputManager</span></summary><div class='entry'>
+<code class='signature'>public class GameInputManager : ToolkitSingleton&lt;GameInputManager&gt;, IMoveInputSource, ILookInputSource</code>
+<p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Runtime/Input/GameInputManager.cs, line 20</a> · <a href='#api-QuietStatic.GameInputManager'>Permalink</a></p>
+<p class='comment'>Stores the latest captured input state for global access. This class does not read from Unity&#39;s Input System directly. Instead, input reader components update this manager every frame. Responsibilities: - Store gameplay movement input - Store gameplay look input - Store gameplay action button states This should live in the persistent System scene.</p>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-33-8'><code class='signature'>public Vector2 Move { get; private set; }</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 33</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-33-8'>Permalink</a></p>
+<p class='comment'>Move direction in forward/backward and left/right.</p>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-38-8'><code class='signature'>public Vector2 Look { get; private set; }</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 38</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-38-8'>Permalink</a></p>
+<p class='comment'>Look direction in up/down and left/right.</p>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-43-8'><code class='signature'>public bool Sprint { get; private set; }</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 43</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-43-8'>Permalink</a></p>
+<p class='comment'>Whether sprint is currently being held.</p>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-46-8'><code class='signature'>public bool InteractHeld { get; private set; }</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 46</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-46-8'>Permalink</a></p>
+<p class='comment'>Whether interact is currently held.</p>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-91-8'><code class='signature'>public void SetMovementInput(Vector2 move, Vector2 look, bool sprint)</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 91</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-91-8'>Permalink</a></p>
+<p class='comment'>Updates movement-related input values.</p>
+<p class='comment'><strong>move</strong> Current movement input.</p>
+<p class='comment'><strong>look</strong> Current look input.</p>
+<p class='comment'><strong>sprint</strong> Whether sprint is currently held.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 199</a></figcaption><pre><code>inputManager.SetMovementInput(move, look, sprint);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-99-8'><code class='signature'>public void SetInteractHeld(bool interactHeld)</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 99</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-99-8'>Permalink</a></p>
+<p class='comment'>Updates the continuous state of the interaction action.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 212</a></figcaption><pre><code>inputManager.SetInteractHeld(interactAction.IsPressed());</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-107-8'><code class='signature'>public void QueueJump()</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 107</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-107-8'>Permalink</a></p>
+<p class='comment'>Queues a jump input so movement code can consume it once.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 203</a></figcaption><pre><code>inputManager.QueueJump();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-118-8'><code class='signature'>public bool ConsumeJump()</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 118</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-118-8'>Permalink</a></p>
+<p class='comment'>Returns whether jump was queued, then clears the queued jump.</p>
+<p class='comment'><strong>Returns</strong> True if jump was queued. Otherwise, false.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.ConsumeJump();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-131-8'><code class='signature'>public void QueueInteract()</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 131</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-131-8'>Permalink</a></p>
+<p class='comment'>Queues an interact input so interaction code can consume it once. The input only remains valid briefly. This prevents an old interact press from firing later when the player walks into an interactable radius.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 216</a></figcaption><pre><code>inputManager.QueueInteract();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-142-8'><code class='signature'>public bool ConsumeInteract()</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 142</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-142-8'>Permalink</a></p>
+<p class='comment'>Returns whether interact was queued and still valid, then clears it. If the interact input is too old, this clears it and returns false.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.ConsumeInteract();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-176-8'><code class='signature'>public void ClearGameplayInput()</code><p class='source'><a href='../../../Runtime/Input/GameInputManager.cs'>Source, line 176</a> · <a href='#api-QuietStatic.GameInputManager-Runtime-Input-GameInputManager-cs-176-8'>Permalink</a></p>
+<p class='comment'>Clears all continuous gameplay input. Useful when switching away from gameplay input so the player does not keep moving from stale input values.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 144</a></figcaption><pre><code>inputManager?.ClearGameplayInput();</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Input.ILookInputSource'><summary><code>ILookInputSource</code> <span class='source'>QuietStatic.Input.ILookInputSource</span></summary><div class='entry'>
 <code class='signature'>public interface ILookInputSource</code>
 <p class='source'><a href='../../../Runtime/Input/ILookInputSource.cs'>Runtime/Input/ILookInputSource.cs, line 18</a> · <a href='#api-QuietStatic.Input.ILookInputSource'>Permalink</a></p>
@@ -184,7 +233,7 @@ with prompts.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Input.InputBlockHandle-Runtime-Input-InputBlockGroups-cs-35-8'><code class='signature'>public void Dispose()</code><p class='source'><a href='../../../Runtime/Input/InputBlockGroups.cs'>Source, line 35</a> · <a href='#api-QuietStatic.Toolkit.Input.InputBlockHandle-Runtime-Input-InputBlockGroups-cs-35-8'>Permalink</a></p>
 <p class='comment'>Releases this claim. Repeated calls are safe.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L220'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 220</a></figcaption><pre><code>presentationInput?.Dispose();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InputModeManagerTests.cs'>Tests/EditMode/InputModeManagerTests.cs, line 48</a></figcaption><pre><code>claim.Dispose();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Input.InputContextClaim'><summary><code>InputContextClaim</code> <span class='source'>QuietStatic.Toolkit.Input.InputContextClaim</span></summary><div class='entry'>
@@ -201,6 +250,79 @@ with prompts.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Input.InputContextClaim-Runtime-Input-InputContextClaim-cs-50-8'><code class='signature'>public void Release()</code><p class='source'><a href='../../../Runtime/Input/InputContextClaim.cs'>Source, line 50</a> · <a href='#api-QuietStatic.Toolkit.Input.InputContextClaim-Runtime-Input-InputContextClaim-cs-50-8'>Permalink</a></p>
 <p class='comment'>Releases this component&#39;s block. Suitable for UnityEvents.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Release();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.InputModeManager'><summary><code>InputModeManager</code> <span class='source'>QuietStatic.InputModeManager</span></summary><div class='entry'>
+<code class='signature'>public class InputModeManager : ToolkitSingleton&lt;InputModeManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Runtime/Input/InputModeManager.cs, line 21</a> · <a href='#api-QuietStatic.InputModeManager'>Permalink</a></p>
+<p class='comment'>Enables or disables registered input-related components based on the current game state.</p>
+<p class='comment'><strong>Remarks</strong> Input behaviours register themselves at runtime, which makes this manager safe to use with additive scenes. For example, a player input reader can register when the Player scene loads and unregister when that scene unloads. The manager follows the active game-state source as supporting scenes load and unload. This manager does not read input itself. It only controls whether registered input readers or other input-handling behaviours are enabled.</p>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-87-8'><code class='signature'>public string CurrentMode { get; private set; }</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 87</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-87-8'>Permalink</a></p>
+<p class='comment'>Gets the currently active input mode.</p>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-90-8'><code class='signature'>public InputBlockGroups BlockedGroups { get; private set; }</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 90</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-90-8'>Permalink</a></p>
+<p class='comment'>Combined input groups currently suppressed by temporary owners.</p>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-93-8'><code class='signature'>public int ActiveBlockCount { get; }</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 93</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-93-8'>Permalink</a></p>
+<p class='comment'>Number of independently owned blocks currently active.</p>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-143-8'><code class='signature'>public void RegisterGameplayInput(Behaviour inputBehaviour)</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 143</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-143-8'>Permalink</a></p>
+<p class='comment'>Registers an input behaviour that should be active during gameplay.</p>
+<p class='comment'><strong>inputBehaviour</strong> Behaviour to register.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InputModeManagerTests.cs'>Tests/EditMode/InputModeManagerTests.cs, line 25</a></figcaption><pre><code>manager.RegisterGameplayInput(input);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-153-8'><code class='signature'>public void RegisterUIInput(Behaviour inputBehaviour)</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 153</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-153-8'>Permalink</a></p>
+<p class='comment'>Registers an input behaviour that should be active during UI states.</p>
+<p class='comment'><strong>inputBehaviour</strong> Behaviour to register.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RegisterUIInput(inputBehaviour);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-163-8'><code class='signature'>public void RegisterCutsceneInput(Behaviour inputBehaviour)</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 163</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-163-8'>Permalink</a></p>
+<p class='comment'>Registers an input behaviour that should be active during cutscene states.</p>
+<p class='comment'><strong>inputBehaviour</strong> Behaviour to register.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RegisterCutsceneInput(inputBehaviour);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-173-8'><code class='signature'>public void UnregisterInput(Behaviour inputBehaviour)</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 173</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-173-8'>Permalink</a></p>
+<p class='comment'>Removes an input behaviour from every registered input group.</p>
+<p class='comment'><strong>inputBehaviour</strong> Behaviour to unregister.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 151</a></figcaption><pre><code>InputModeManager.Instance.UnregisterInput(this);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-188-8'><code class='signature'>public void RefreshForCurrentState()</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 188</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-188-8'>Permalink</a></p>
+<p class='comment'>Refreshes which input group is active using the current global game state.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RefreshForCurrentState();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-202-8'><code class='signature'>public void EnableGameplayInput()</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 202</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-202-8'>Permalink</a></p>
+<p class='comment'>Enables gameplay input and disables UI and cutscene input.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InputModeManagerTests.cs'>Tests/EditMode/InputModeManagerTests.cs, line 26</a></figcaption><pre><code>manager.EnableGameplayInput();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-211-8'><code class='signature'>public void EnableUIInput()</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 211</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-211-8'>Permalink</a></p>
+<p class='comment'>Enables UI input and disables gameplay and cutscene input.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InputModeManagerTests.cs'>Tests/EditMode/InputModeManagerTests.cs, line 92</a></figcaption><pre><code>manager.EnableUIInput();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-220-8'><code class='signature'>public void EnableCutsceneInput()</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 220</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-220-8'>Permalink</a></p>
+<p class='comment'>Enables cutscene input and disables gameplay and UI input.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.EnableCutsceneInput();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-229-8'><code class='signature'>public void DisableAllInput()</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 229</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-229-8'>Permalink</a></p>
+<p class='comment'>Disables every registered input behaviour.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.DisableAllInput();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-240-8'><code class='signature'>public InputBlockHandle AcquireInputBlock( InputBlockGroups groups, string ownerName = null)</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 240</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-240-8'>Permalink</a></p>
+<p class='comment'>Acquires a temporary block for one or more input groups.</p>
+<p class='comment'><strong>groups</strong> Groups suppressed until the returned handle is disposed.</p>
+<p class='comment'><strong>ownerName</strong> Optional diagnostic name for the claimant.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InputModeManagerTests.cs'>Tests/EditMode/InputModeManagerTests.cs, lines 41–43</a></figcaption><pre><code>InputBlockHandle claim = manager.AcquireInputBlock(
+    InputBlockGroups.Gameplay,
+    &quot;Test&quot;);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-257-8'><code class='signature'>public bool IsInputBlocked(InputBlockGroups groups)</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 257</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-257-8'>Permalink</a></p>
+<p class='comment'>Returns whether any temporary owner blocks the supplied groups.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InputModeManagerTests.cs'>Tests/EditMode/InputModeManagerTests.cs, line 46</a></figcaption><pre><code>Assert.That(manager.IsInputBlocked(InputBlockGroups.Gameplay), Is.True);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-263-8'><code class='signature'>public IReadOnlyList&lt;string&gt; GetInputBlockOwners(InputBlockGroups groups)</code><p class='source'><a href='../../../Runtime/Input/InputModeManager.cs'>Source, line 263</a> · <a href='#api-QuietStatic.InputModeManager-Runtime-Input-InputModeManager-cs-263-8'>Permalink</a></p>
+<p class='comment'>Returns diagnostic names for owners blocking the supplied groups.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InputModeManagerTests.cs'>Tests/EditMode/InputModeManagerTests.cs, lines 62–64</a></figcaption><pre><code>Assert.That(
+    manager.GetInputBlockOwners(InputBlockGroups.Gameplay),
+    Is.EquivalentTo(new[] { &quot;First&quot;, &quot;Second&quot; }));</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Input.PlayerInputReader'><summary><code>PlayerInputReader</code> <span class='source'>QuietStatic.Toolkit.Input.PlayerInputReader</span></summary><div class='entry'>

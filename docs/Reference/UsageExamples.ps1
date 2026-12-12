@@ -10,24 +10,7 @@ function Find-UsageExamples($types, $options, $package) {
         }
     }
 
-    $stolen = Join-Path (Split-Path $package) 'stolen'
     $inputs = @()
-    if (Test-Path -LiteralPath (Join-Path $stolen '.git')) {
-        $revision = git -C $stolen rev-parse HEAD
-        if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the Stolen revision.' }
-        $dirty = @(git -C $stolen -c core.safecrlf=false diff --name-only HEAD -- 'Assets/*.cs')
-        $inputs += @(git -C $stolen ls-files -- 'Assets/*.cs' |
-            Where-Object { $_ -notin $dirty -and (Test-Path -LiteralPath (Join-Path $stolen $_)) } |
-            Sort-Object { $_ -notlike 'Assets/Stolen/Scripts/Runtime/*' } |
-            ForEach-Object {
-                @{
-                    Path = Join-Path $stolen $_
-                    Label = "Stolen · $_"
-                    Link = "https://github.com/quiet-static/stolen/blob/$revision/$_"
-                }
-            })
-    }
-
     foreach ($directory in 'Samples~','Tests','Runtime','Editor') {
         $root = Join-Path $package $directory
         if (!(Test-Path -LiteralPath $root)) { continue }

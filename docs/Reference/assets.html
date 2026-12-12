@@ -181,7 +181,7 @@ without rebuilding control logic.</p>
 </section></details>
 <article class='asset' data-entry id='asset-Runtime-Characters-Prefabs-FirstPersonPlayer-prefab'><h3>FirstPersonPlayer</h3><p>Prefab</p>
 <p>First-person player prefab. Pair it with the first-person camera rig.</p>
-<p>QS scripts <a href='Modules/module-runtime-cameras.html#api-QuietStatic.Toolkit.Cameras.CameraController'><code>CameraController</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.CameraManager'><code>CameraManager</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.GameInputManager'><code>GameInputManager</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.InputModeManager'><code>InputModeManager</code></a>, <a href='Modules/module-runtime-interactions.html#api-QuietStatic.Toolkit.Interactions.Interactor'><code>Interactor</code></a>, <a href='Modules/module-runtime-characters.html#api-QuietStatic.Toolkit.Characters.Player.MovementStateController'><code>MovementStateController</code></a>, <a href='Modules/module-runtime-audio.html#api-QuietStatic.Toolkit.Audio.PlayerFootsteps'><code>PlayerFootsteps</code></a></p>
+<p>QS scripts <a href='Modules/module-runtime-cameras.html#api-QuietStatic.Toolkit.Cameras.CameraController'><code>CameraController</code></a>, <a href='Modules/module-runtime-cameras.html#api-QuietStatic.CameraManager'><code>CameraManager</code></a>, <a href='Modules/module-runtime-input.html#api-QuietStatic.GameInputManager'><code>GameInputManager</code></a>, <a href='Modules/module-runtime-input.html#api-QuietStatic.InputModeManager'><code>InputModeManager</code></a>, <a href='Modules/module-runtime-interactions.html#api-QuietStatic.Toolkit.Interactions.Interactor'><code>Interactor</code></a>, <a href='Modules/module-runtime-characters.html#api-QuietStatic.Toolkit.Characters.Player.MovementStateController'><code>MovementStateController</code></a>, <a href='Modules/module-runtime-audio.html#api-QuietStatic.Toolkit.Audio.PlayerFootsteps'><code>PlayerFootsteps</code></a></p>
 <p class='source'><a href='../../Runtime/Characters/Prefabs/FirstPersonPlayer.prefab'>Runtime/Characters/Prefabs/FirstPersonPlayer.prefab</a> · <a href='#asset-Runtime-Characters-Prefabs-FirstPersonPlayer-prefab'>Permalink</a></p></article>
 <article class='asset' data-entry id='asset-Runtime-Characters-Prefabs-Player-prefab'><h3>Player</h3><p>Prefab</p>
 <p>Third-person player prefab. Pair it with the third-person camera rig.</p>
@@ -251,7 +251,7 @@ prompt, progress-meter, and message methods remain suitable for UnityEvents.</p>
 clutter. It listens to the neighboring <code>Interactable</code> and publishes its text through
 <code>InteractionUIChannel</code> after a successful inspection. It contains no dialogue flow,
 flags, objective state, or progression behavior.</p>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Workspace</strong> and choose <strong>Clutter</strong> to set up selected
+<p>Open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> and choose <strong>Scene Tools &gt; Clutter Interactables</strong> to set up selected
 scene objects. The tool adds or repairs the interaction target, highlighter, trigger
 collider, interaction layer, UI channel, and flavor component without duplicating
 components. Prompts and flavor text can then be edited in that tool or in the
@@ -473,7 +473,9 @@ support cooldowns, activation limits, probability, and <code>ResetTrigger()</cod
 <section class='catalog' id='assets-runtime-managers'><h2>Managers</h2>
 <details class='guide'><summary>Managers setup guide</summary><section class='guide' id='guide-runtime-managers-readme-md'><h1 id='guide-runtime-managers-readme-md-managers'>Managers</h1>
 <p>Managers coordinate persistent, shared systems. Each manager is focused on one
-concern and most derive from <code>ToolkitSingleton&lt;T&gt;</code>.</p>
+concern and most derive from <code>ToolkitSingleton&lt;T&gt;</code> in <code>Runtime/Core</code>. Manager
+source files live with their owning systems. This folder contains prefab compositions
+that bring several systems together.</p>
 <p>Use the provided prefabs:</p>
 <pre><code class="language-text">SystemManagers
 |-- SettingsManager
@@ -525,18 +527,18 @@ belong to consuming projects. Save persistence requires explicit game integratio
 </section></details>
 <article class='asset' data-entry id='asset-Runtime-Managers-Prefabs-AudioManagers-prefab'><h3>AudioManagers</h3><p>Prefab</p>
 <p>Shared audio services for the persistent Systems scene.</p>
-<p>QS scripts <a href='Modules/module-runtime-managers.html#api-QuietStatic.MusicManager'><code>MusicManager</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.SfxManager'><code>SfxManager</code></a></p>
+<p>QS scripts <a href='Modules/module-runtime-audio.html#api-QuietStatic.MusicManager'><code>MusicManager</code></a>, <a href='Modules/module-runtime-audio.html#api-QuietStatic.SfxManager'><code>SfxManager</code></a></p>
 <p class='source'><a href='../../Runtime/Managers/Prefabs/AudioManagers.prefab'>Runtime/Managers/Prefabs/AudioManagers.prefab</a> · <a href='#asset-Runtime-Managers-Prefabs-AudioManagers-prefab'>Permalink</a></p></article>
 <article class='asset' data-entry id='asset-Runtime-Managers-Prefabs-GameplayManagers-prefab'><h3>GameplayManagers</h3><p>Prefab</p>
 <p>Shared gameplay state and progression services. Assign the databases and channels for your project.</p>
-<p>QS scripts <a href='Modules/module-runtime-managers.html#api-QuietStatic.CutsceneManager'><code>CutsceneManager</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.Toolkit.Dialogue.DialogueManager'><code>DialogueManager</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.Toolkit.Flags.FlagManager'><code>FlagManager</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.Toolkit.State.GameStateManager'><code>GameStateManager</code></a>, <a href='Modules/module-runtime-objectives.html#api-QuietStatic.Toolkit.Objectives.ObjectiveManager'><code>ObjectiveManager</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.SpawnManager'><code>SpawnManager</code></a></p>
+<p>QS scripts <a href='Modules/module-runtime-cinematics.html#api-QuietStatic.CutsceneManager'><code>CutsceneManager</code></a>, <a href='Modules/module-runtime-dialogue.html#api-QuietStatic.Toolkit.Dialogue.DialogueManager'><code>DialogueManager</code></a>, <a href='Modules/module-runtime-flags.html#api-QuietStatic.Toolkit.Flags.FlagManager'><code>FlagManager</code></a>, <a href='Modules/module-runtime-state.html#api-QuietStatic.Toolkit.State.GameStateManager'><code>GameStateManager</code></a>, <a href='Modules/module-runtime-objectives.html#api-QuietStatic.Toolkit.Objectives.ObjectiveManager'><code>ObjectiveManager</code></a>, <a href='Modules/module-runtime-spawning.html#api-QuietStatic.SpawnManager'><code>SpawnManager</code></a></p>
 <p class='source'><a href='../../Runtime/Managers/Prefabs/GameplayManagers.prefab'>Runtime/Managers/Prefabs/GameplayManagers.prefab</a> · <a href='#asset-Runtime-Managers-Prefabs-GameplayManagers-prefab'>Permalink</a></p></article>
 <article class='asset' data-entry id='asset-Runtime-Managers-Prefabs-SystemManagers-prefab'><h3>SystemManagers</h3><p>Prefab</p>
 <p>Persistent settings and pause services for the Systems scene.</p>
-<p>QS scripts <a href='Modules/module-runtime-managers.html#api-QuietStatic.PauseManager'><code>PauseManager</code></a>, <a href='Modules/module-runtime-saving.html#api-QuietStatic.Toolkit.Saving.SaveManager'><code>SaveManager</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.SettingsManager'><code>SettingsManager</code></a></p>
+<p>QS scripts <a href='Modules/module-runtime-pause.html#api-QuietStatic.PauseManager'><code>PauseManager</code></a>, <a href='Modules/module-runtime-saving.html#api-QuietStatic.Toolkit.Saving.SaveManager'><code>SaveManager</code></a>, <a href='Modules/module-runtime-settings.html#api-QuietStatic.SettingsManager'><code>SettingsManager</code></a></p>
 <p class='source'><a href='../../Runtime/Managers/Prefabs/SystemManagers.prefab'>Runtime/Managers/Prefabs/SystemManagers.prefab</a> · <a href='#asset-Runtime-Managers-Prefabs-SystemManagers-prefab'>Permalink</a></p></article>
 <article class='asset' data-entry id='asset-Runtime-Managers-Prefabs-UIManagers-prefab'><h3>UIManagers</h3><p>Prefab</p>
-<p>QS scripts <a href='Modules/module-runtime-managers.html#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager'><code>DialogueUIManager</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.InteractionUIManager'><code>InteractionUIManager</code></a>, <a href='Modules/module-runtime-cinematics.html#api-QuietStatic.Toolkit.Cinematics.ScreenFader'><code>ScreenFader</code></a></p>
+<p>QS scripts <a href='Modules/module-runtime-dialogue.html#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager'><code>DialogueUIManager</code></a>, <a href='Modules/module-runtime-interactions.html#api-QuietStatic.InteractionUIManager'><code>InteractionUIManager</code></a>, <a href='Modules/module-runtime-cinematics.html#api-QuietStatic.Toolkit.Cinematics.ScreenFader'><code>ScreenFader</code></a></p>
 <p class='source'><a href='../../Runtime/Managers/Prefabs/UIManagers.prefab'>Runtime/Managers/Prefabs/UIManagers.prefab</a> · <a href='#asset-Runtime-Managers-Prefabs-UIManagers-prefab'>Permalink</a></p></article>
 </section>
 <section class='catalog' id='assets-runtime-minigames'><h2>Minigames</h2>
@@ -580,7 +582,7 @@ replaceable additive content scenes.</p>
 <p>The preferred startup authority is a <code>SceneBootstrapProfile</code>. It defines ordered
 persistent scenes, the first active content scene, optional initial support/retained
 scenes, and whether unrelated scenes (including the tiny bootstrap scene) unload.</p>
-<p>Open <code>Tools &gt; Quiet Static &gt; Project Setup</code> to create a bootstrap profile, scene map,
+<p>Open <code>Quiet Static &gt; Setup &gt; Project Setup</code> to create a bootstrap profile, scene map,
 and request channel; locate and add referenced scenes to Build Settings; and create
 bootstrap or manager objects in the current scene.</p>
 <p>Recommended layout:</p>
@@ -623,7 +625,7 @@ nonpersistent content, and fades clear. Time scale does not affect either fade. 
 assigned or uniquely discoverable fader remains supported as the local fallback when the
 channel has no active handler.</p>
 <p>Create a <strong>Scene Flow Map</strong> from <code>Assets &gt; Create &gt; Quiet Static Toolkit &gt; Scene Flow</code>,
-then open the Scene Flow tab in <code>Tools &gt; Quiet Static &gt; Workspace</code>. Each connection has a stable ID,
+then open the Scene Flow tab in <code>Quiet Static &gt; Authoring &gt; Workspace</code>. Each connection has a stable ID,
 source, destination, optional support/retained scenes, and cleanup policy. Scene fields
 select from enabled Build Settings scenes. A mapped request carries its connection ID
 as the destination condition, so multiple routes into one scene remain distinguishable.
@@ -658,7 +660,7 @@ When a content scene is opened directly without the persistent manager, the hand
 that scene's local definition so isolated scene testing still selects the correct camera.</p>
 </section></details>
 <article class='asset' data-entry id='asset-Runtime-SceneFlow-Prefabs-SceneFlowManager-prefab'><h3>SceneFlowManager</h3><p>Prefab</p>
-<p>QS scripts <a href='Modules/module-runtime-managers.html#api-QuietStatic.SceneFlowManager'><code>SceneFlowManager</code></a></p>
+<p>QS scripts <a href='Modules/module-runtime-sceneflow.html#api-QuietStatic.SceneFlowManager'><code>SceneFlowManager</code></a></p>
 <p class='source'><a href='../../Runtime/SceneFlow/Prefabs/SceneFlowManager.prefab'>Runtime/SceneFlow/Prefabs/SceneFlowManager.prefab</a> · <a href='#asset-Runtime-SceneFlow-Prefabs-SceneFlowManager-prefab'>Permalink</a></p></article>
 </section>
 <section class='catalog' id='assets-runtime-ui'><h2>UI</h2>
@@ -750,13 +752,13 @@ and presentation assets required by that project. For a runnable starting point,
 <p>QS scripts <a href='Modules/module-runtime-horror.html#api-QuietStatic.Toolkit.Horror.HorrorTensionDefinition'><code>HorrorTensionDefinition</code></a></p>
 <p class='source'><a href='../../Samples~/CompositionReferences/Data/ExampleTension.asset'>Samples~/CompositionReferences/Data/ExampleTension.asset</a> · <a href='#asset-Samples-CompositionReferences-Data-ExampleTension-asset'>Permalink</a></p></article>
 <article class='asset' data-entry id='asset-Samples-CompositionReferences-Scenes-NarrativeAndHorrorCompositionReference-unity'><h3>NarrativeAndHorrorCompositionReference</h3><p>Scene</p>
-<p>QS scripts <a href='Modules/module-runtime-managers.html#api-QuietStatic.Toolkit.Flags.FlagManager'><code>FlagManager</code></a>, <a href='Modules/module-runtime-horror.html#api-QuietStatic.Toolkit.Horror.HorrorTensionController'><code>HorrorTensionController</code></a>, <a href='Modules/module-runtime-narrative.html#api-QuietStatic.Toolkit.Narrative.StorySequenceRunner'><code>StorySequenceRunner</code></a></p>
+<p>QS scripts <a href='Modules/module-runtime-flags.html#api-QuietStatic.Toolkit.Flags.FlagManager'><code>FlagManager</code></a>, <a href='Modules/module-runtime-horror.html#api-QuietStatic.Toolkit.Horror.HorrorTensionController'><code>HorrorTensionController</code></a>, <a href='Modules/module-runtime-narrative.html#api-QuietStatic.Toolkit.Narrative.StorySequenceRunner'><code>StorySequenceRunner</code></a></p>
 <p class='source'><a href='../../Samples~/CompositionReferences/Scenes/NarrativeAndHorrorCompositionReference.unity'>Samples~/CompositionReferences/Scenes/NarrativeAndHorrorCompositionReference.unity</a> · <a href='#asset-Samples-CompositionReferences-Scenes-NarrativeAndHorrorCompositionReference-unity'>Permalink</a></p></article>
 <article class='asset' data-entry id='asset-Samples-CompositionReferences-Scenes-PrefabCompositionReference-unity'><h3>PrefabCompositionReference</h3><p>Scene</p>
 <p class='source'><a href='../../Samples~/CompositionReferences/Scenes/PrefabCompositionReference.unity'>Samples~/CompositionReferences/Scenes/PrefabCompositionReference.unity</a> · <a href='#asset-Samples-CompositionReferences-Scenes-PrefabCompositionReference-unity'>Permalink</a></p></article>
 </section>
 <section class='catalog' id='assets-samples-executabletoolkitexample'><h2>Executable Toolkit Example</h2>
-<p>Open the bootstrap scene through <strong>Tools &gt; Quiet Static &gt; Samples &gt; Import and Open Executable Example</strong>. The example loads Systems and Content to demonstrate a flag-driven objective.</p>
+<p>Open the bootstrap scene through <strong>Quiet Static &gt; Setup &gt; Import and Open Executable Example</strong>. The example loads Systems and Content to demonstrate a flag-driven objective.</p>
 <details class='guide'><summary>Executable Toolkit Example setup guide</summary><section class='guide' id='guide-samples-executabletoolkitexample-readme-md'><h1 id='guide-samples-executabletoolkitexample-readme-md-executable-toolkit-example'>Executable Toolkit Example</h1>
 <p>This is a complete, consumer-independent vertical slice:</p>
 <ol>
@@ -770,7 +772,9 @@ objective UI.</li>
 persistent status UI.</li>
 </ol>
 <h2 id='guide-samples-executabletoolkitexample-readme-md-recommended-setup'>Recommended setup</h2>
-<p>Choose <strong>Tools &gt; Quiet Static &gt; Samples &gt; Import and Open Executable Example</strong>.
+<p>Enable the Input System in <strong>Edit &gt; Project Settings &gt; Player &gt; Active Input
+Handling</strong> before playing the sample. Restart Unity when prompted.</p>
+<p>Choose <strong>Quiet Static &gt; Setup &gt; Import and Open Executable Example</strong>.
 The command imports this sample if needed, requires every sample scene name to resolve
 exactly once, places Bootstrap, Systems, and Content first in Build Settings, and opens
 the Bootstrap scene. Press Play, then click <strong>Inspect sample</strong>.</p>
@@ -778,8 +782,10 @@ the Bootstrap scene. Press Play, then click <strong>Inspect sample</strong>.</p>
 tab, then run the same setup command. Existing imported sample files are not
 overwritten automatically.</p>
 <p>The <code>Data</code> folder contains the fully assigned bootstrap profile, flag database,
-objective definition/database, and scene-flow request channel. The sample intentionally
-uses only package assets, declared package dependencies, and Unity built-in resources.</p>
+objective definition/database, scene-flow request channel, and <strong>Sample UI</strong> material.
+The material includes Unity's UI shader in player builds. To update an earlier sample
+import, assign it to the <strong>Inspect Sample Button</strong> and <strong>Objective Status</strong> Images.
+The sample uses package assets, declared dependencies, and Unity built-in resources.</p>
 </section></details>
 <article class='asset' data-entry id='asset-Samples-ExecutableToolkitExample-Scenes-QuietStaticSampleBootstrap-unity'><h3>QuietStaticSampleBootstrap</h3><p>Scene</p>
 <p>Entry scene for the runnable sample.</p>
@@ -806,7 +812,7 @@ uses only package assets, declared package dependencies, and Unity built-in reso
 <p class='source'><a href='../../Samples~/ExecutableToolkitExample/Data/QuietStaticSampleSceneFlowChannel.asset'>Samples~/ExecutableToolkitExample/Data/QuietStaticSampleSceneFlowChannel.asset</a> · <a href='#asset-Samples-ExecutableToolkitExample-Data-QuietStaticSampleSceneFlowChannel-asset'>Permalink</a></p></article>
 <article class='asset' data-entry id='asset-Samples-ExecutableToolkitExample-Scenes-QuietStaticSampleSystems-unity'><h3>QuietStaticSampleSystems</h3><p>Scene</p>
 <p>Persistent services and UI for the runnable sample.</p>
-<p>QS scripts <a href='Modules/module-runtime-managers.html#api-QuietStatic.Toolkit.Flags.FlagManager'><code>FlagManager</code></a>, <a href='Modules/module-runtime-objectives.html#api-QuietStatic.Toolkit.Objectives.ObjectiveManager'><code>ObjectiveManager</code></a>, <a href='Modules/module-runtime-objectives.html#api-QuietStatic.Toolkit.Objectives.ObjectivePresenter'><code>ObjectivePresenter</code></a>, <a href='Modules/module-runtime-managers.html#api-QuietStatic.SceneFlowManager'><code>SceneFlowManager</code></a></p>
+<p>QS scripts <a href='Modules/module-runtime-flags.html#api-QuietStatic.Toolkit.Flags.FlagManager'><code>FlagManager</code></a>, <a href='Modules/module-runtime-objectives.html#api-QuietStatic.Toolkit.Objectives.ObjectiveManager'><code>ObjectiveManager</code></a>, <a href='Modules/module-runtime-objectives.html#api-QuietStatic.Toolkit.Objectives.ObjectivePresenter'><code>ObjectivePresenter</code></a>, <a href='Modules/module-runtime-sceneflow.html#api-QuietStatic.SceneFlowManager'><code>SceneFlowManager</code></a></p>
 <p class='source'><a href='../../Samples~/ExecutableToolkitExample/Scenes/QuietStaticSampleSystems.unity'>Samples~/ExecutableToolkitExample/Scenes/QuietStaticSampleSystems.unity</a> · <a href='#asset-Samples-ExecutableToolkitExample-Scenes-QuietStaticSampleSystems-unity'>Permalink</a></p></article>
 </section>
   </main>

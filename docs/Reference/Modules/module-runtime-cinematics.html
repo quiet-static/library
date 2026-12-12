@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Cinematics</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicScenePlayer'><code>QuietStatic.Toolkit.Cinematics.CinematicScenePlayer</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/DeductionRetryController.cs#L110'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/DeductionRetryController.cs, line 110</a></figcaption><pre><code>cinematicPlayer.Play(cinematicId.Trim());</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicBarsOverlay'><code>QuietStatic.Toolkit.Cinematics.CinematicBarsOverlay</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/CinematicBarsOverlayTests.cs'>Tests/EditMode/CinematicBarsOverlayTests.cs, line 22</a></figcaption><pre><code>overlay.ShowInstant();</code></pre></figure></section>
 <section class='guide' id='guide-runtime-cinematics-readme-md'><h1 id='guide-runtime-cinematics-readme-md-cinematics'>Cinematics</h1>
 <p>See <a href='../guides.html#guide-docs-guides-runtime-cinematicsandreadablessetup-md'><code>CinematicsAndReadablesSetup.md</code></a>
 for complete component setup and generated example-prefab instructions.</p>
@@ -95,7 +95,7 @@ isolated beat previews; <code>Steps</code> and <code>CurrentStepIndex</code> exp
 The runner also implements <code>ICinematicWaitSource</code>, so a definition-based
 <code>CinematicScenePlayer</code> can select and await a complete scene-authored runner as one
 activity. Keep the runner's <strong>Play On Start</strong> disabled when the scene player owns startup.</p>
-<p>Use <strong>Cutscenes</strong> in <strong>Tools &gt; Quiet Static &gt; Workspace</strong> to create a starter runner, browse all
+<p>Use <strong>Scene Tools &gt; Cutscene Explorer</strong> in <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> to create a starter runner, browse all
 cutscenes in loaded scenes, inspect their steps, select their objects, and preview a whole
 sequence or individual step in Play Mode. Scene references remain on the runner so camera
 poses, dialogue runners, and character controllers are explicit and safe to serialize.</p>
@@ -112,7 +112,7 @@ Selecting a state stores its full path and layer, without changing the character
 the same scene. Prefab shots copy their current framing and lens into the assigned scene director
 with an independent marker and ID; prefab focus targets are baked into the copied framing.
 Use <strong>Edit Camera Shots</strong> to reframe a shot or create another one.</p>
-<p>Use <strong>Shots</strong> in the Workspace toolbar to open the <strong>Camera Shots</strong> editor (also available
+<p>Use <strong>Scene Tools &gt; Camera Shot Editor</strong> in the Workspace to open the <strong>Camera Shots</strong> editor (also available
 through <strong>Open Shot Editor</strong> on a camera director). Choose a cinematic camera from the loaded
 scenes, then create a named shot from the perspective Scene View or the current camera.
 New markers go in a shared <strong>Shots</strong> group beside the camera, so they do not move with it.
@@ -196,7 +196,7 @@ player is the convergence point: sequence events, typed beat-ID events, and opti
 per-beat UnityEvents are all configured there. This keeps reusable content out of scene
 objects while allowing local props, audio, lighting, and gameplay handlers to remain wired
 with UnityEvents.</p>
-<p>Use the <strong>Cinematics</strong> tab in <strong>Tools &gt; Quiet Static &gt; Workspace</strong> to create and search
+<p>Use the <strong>Cinematics</strong> tab in <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> to create and search
 definitions, select assets, and preview stable ID changes. Play definitions through the
 configured scene player. Existing
 <code>CutsceneSequenceRunner</code> scenes remain supported and can be migrated incrementally.</p>
@@ -212,7 +212,7 @@ player with the matching Location ID consumes it and resolves the cinematic by s
 For normal scene entry with no request, the player can either play its default definition
 or remain idle using <code>Play Default On Start</code>.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Cinematics.CinematicScenePlayer.ActivityBinding'><summary><code>ActivityBinding</code> <span class='source'>QuietStatic.Toolkit.Cinematics.CinematicScenePlayer.ActivityBinding</span></summary><div class='entry'>
 <code class='signature'>public sealed class ActivityBinding</code>
 <p class='source'><a href='../../../Runtime/Cinematics/CinematicScenePlayer.cs'>Runtime/Cinematics/CinematicScenePlayer.cs, line 27</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicScenePlayer.ActivityBinding'>Permalink</a></p>
@@ -462,6 +462,11 @@ or remain idle using <code>Play Default On Start</code>.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicDefinition-Runtime-Cinematics-CinematicDefinition-cs-58-8'><code class='signature'>public IReadOnlyList&lt;Beat&gt; Beats { get; }</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicDefinition.cs'>Source, line 58</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicDefinition-Runtime-Cinematics-CinematicDefinition-cs-58-8'>Permalink</a></p>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Cinematics.CinematicIdAttribute'><summary><code>CinematicIdAttribute</code> <span class='source'>QuietStatic.Toolkit.Cinematics.CinematicIdAttribute</span></summary><div class='entry'>
+<code class='signature'>public sealed class CinematicIdAttribute : PropertyAttribute</code>
+<p class='source'><a href='../../../Runtime/Cinematics/CinematicIdAttribute.cs'>Runtime/Cinematics/CinematicIdAttribute.cs, line 6</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicIdAttribute'>Permalink</a></p>
+<p class='comment'>Marks a serialized string or string collection as references to cinematic definitions by ID.</p>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Cinematics.CinematicLaunchChannel'><summary><code>CinematicLaunchChannel</code> <span class='source'>QuietStatic.Toolkit.Cinematics.CinematicLaunchChannel</span></summary><div class='entry'>
 <code class='signature'>public sealed class CinematicLaunchChannel : ScriptableObject</code>
 <p class='source'><a href='../../../Runtime/Cinematics/CinematicLaunchChannel.cs'>Runtime/Cinematics/CinematicLaunchChannel.cs, line 7</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicLaunchChannel'>Permalink</a></p>
@@ -479,18 +484,18 @@ or remain idle using <code>Play Default On Start</code>.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicLaunchChannel-Runtime-Cinematics-CinematicLaunchChannel-cs-38-8'><code class='signature'>public void Clear()</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicLaunchChannel.cs'>Source, line 38</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicLaunchChannel-Runtime-Cinematics-CinematicLaunchChannel-cs-38-8'>Permalink</a></p>
 <p class='comment'>Discards a pending request after a rejected transition.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CinematicSceneLauncher.cs'>Runtime/Cinematics/CinematicSceneLauncher.cs, line 47</a></figcaption><pre><code>launchChannel.Clear();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CinematicSceneLauncher.cs'>Runtime/Cinematics/CinematicSceneLauncher.cs, line 48</a></figcaption><pre><code>launchChannel.Clear();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher'><summary><code>CinematicSceneLauncher</code> <span class='source'>QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher</span></summary><div class='entry'>
 <code class='signature'>public sealed class CinematicSceneLauncher : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Cinematics/CinematicSceneLauncher.cs'>Runtime/Cinematics/CinematicSceneLauncher.cs, line 8</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher'>Permalink</a></p>
 <p class='comment'>Chooses a cinematic before transitioning to its shared location scene.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher-Runtime-Cinematics-CinematicSceneLauncher-cs-29-8'><code class='signature'>public void LaunchConfigured()</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicSceneLauncher.cs'>Source, line 29</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher-Runtime-Cinematics-CinematicSceneLauncher-cs-29-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher-Runtime-Cinematics-CinematicSceneLauncher-cs-30-8'><code class='signature'>public void LaunchConfigured()</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicSceneLauncher.cs'>Source, line 30</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher-Runtime-Cinematics-CinematicSceneLauncher-cs-30-8'>Permalink</a></p>
 <p class='comment'>Transitions using the Inspector-configured cinematic selection.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.LaunchConfigured();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher-Runtime-Cinematics-CinematicSceneLauncher-cs-32-8'><code class='signature'>public bool Launch(string requestedCinematicId)</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicSceneLauncher.cs'>Source, line 32</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher-Runtime-Cinematics-CinematicSceneLauncher-cs-32-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher-Runtime-Cinematics-CinematicSceneLauncher-cs-33-8'><code class='signature'>public bool Launch(string requestedCinematicId)</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicSceneLauncher.cs'>Source, line 33</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicSceneLauncher-Runtime-Cinematics-CinematicSceneLauncher-cs-33-8'>Permalink</a></p>
 <p class='comment'>Selects a cinematic ID and transitions to the configured shared scene.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/CinematicLaunchTests.cs'>Tests/EditMode/CinematicLaunchTests.cs, line 105</a></figcaption><pre><code>bool result = launcher.Launch(&quot;  dance  &quot;);</code></pre></figure>
 </div>
@@ -513,7 +518,7 @@ or remain idle using <code>Play Default On Start</code>.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicScenePlayer-Runtime-Cinematics-CinematicScenePlayer-cs-91-8'><code class='signature'>public void Play(string cinematicId)</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicScenePlayer.cs'>Source, line 91</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicScenePlayer-Runtime-Cinematics-CinematicScenePlayer-cs-91-8'>Permalink</a></p>
 <p class='comment'>Selects and plays one of the cinematics available at this location.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/DeductionRetryController.cs#L110'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/DeductionRetryController.cs, line 110</a></figcaption><pre><code>cinematicPlayer.Play(cinematicId.Trim());</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Play(cinematicId);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicScenePlayer-Runtime-Cinematics-CinematicScenePlayer-cs-106-8'><code class='signature'>public void Stop()</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicScenePlayer.cs'>Source, line 106</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicScenePlayer-Runtime-Cinematics-CinematicScenePlayer-cs-106-8'>Permalink</a></p>
 <p class='comment'>Stops playback without invoking the sequence-finished event.</p>
@@ -569,11 +574,11 @@ or remain idle using <code>Play Default On Start</code>.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicTextOverlay-Runtime-Cinematics-CinematicTextOverlay-cs-34-8'><code class='signature'>public bool ShowText(string text, float charactersPerSecond)</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicTextOverlay.cs'>Source, line 34</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicTextOverlay-Runtime-Cinematics-CinematicTextOverlay-cs-34-8'>Permalink</a></p>
 <p class='comment'>Begins revealing a beat; returns false when the label is missing.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Editor/CinematicTreeSetup.cs#L129'>Stolen &#183; Assets/Stolen/Scripts/Editor/CinematicTreeSetup.cs, line 129</a></figcaption><pre><code>overlay.ShowText(&quot;Opening narration — edit this text in Cinematic Trees.&quot;, 28);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CinematicTreePlayer.cs'>Runtime/Cinematics/CinematicTreePlayer.cs, line 83</a></figcaption><pre><code>overlay.ShowText(beat.text, beat.charactersPerSecond)</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicTextOverlay-Runtime-Cinematics-CinematicTextOverlay-cs-55-8'><code class='signature'>public void RevealAll()</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicTextOverlay.cs'>Source, line 55</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicTextOverlay-Runtime-Cinematics-CinematicTextOverlay-cs-55-8'>Permalink</a></p>
 <p class='comment'>Completes the current reveal without advancing its beat.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Editor/CinematicTreeSetup.cs#L130'>Stolen &#183; Assets/Stolen/Scripts/Editor/CinematicTreeSetup.cs, line 130</a></figcaption><pre><code>overlay.RevealAll();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CinematicTreePlayer.cs'>Runtime/Cinematics/CinematicTreePlayer.cs, line 74</a></figcaption><pre><code>overlay.RevealAll();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CinematicTextOverlay-Runtime-Cinematics-CinematicTextOverlay-cs-62-8'><code class='signature'>public void Clear()</code><p class='source'><a href='../../../Runtime/Cinematics/CinematicTextOverlay.cs'>Source, line 62</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CinematicTextOverlay-Runtime-Cinematics-CinematicTextOverlay-cs-62-8'>Permalink</a></p>
 <p class='comment'>Clears stale text on finish, cancellation or scene disable.</p>
@@ -665,7 +670,7 @@ or remain idle using <code>Play Default On Start</code>.</p>
 <p class='comment'><strong>Remarks</strong> Motion is applied around a cached local pose. Call RefreshBaseTransform after a camera director moves the camera so idle motion continues around the new shot.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneCameraIdle-Runtime-Cinematics-CutsceneCameraIdle-cs-112-8'><code class='signature'>public void RefreshBaseTransform()</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneCameraIdle.cs'>Source, line 112</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneCameraIdle-Runtime-Cinematics-CutsceneCameraIdle-cs-112-8'>Permalink</a></p>
 <p class='comment'>Updates the local pose around which idle motion is applied.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/DeductionCameraOrbit.cs#L56'>Stolen &#183; Assets/Stolen/Scripts/Runtime/DeductionCameraOrbit.cs, line 56</a></figcaption><pre><code>idle.RefreshBaseTransform();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CinematicCutsceneCameraDirector.cs'>Runtime/Cinematics/CinematicCutsceneCameraDirector.cs, line 492</a></figcaption><pre><code>currentIdleMotion.RefreshBaseTransform();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneCameraIdle-Runtime-Cinematics-CutsceneCameraIdle-cs-123-8'><code class='signature'>public void SetIdleEnabled(bool enabled)</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneCameraIdle.cs'>Source, line 123</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneCameraIdle-Runtime-Cinematics-CutsceneCameraIdle-cs-123-8'>Permalink</a></p>
 <p class='comment'>Enables or disables idle motion.</p>
@@ -764,6 +769,45 @@ or remain idle using <code>Play Default On Start</code>.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Run();</code></pre></figure>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.CutsceneManager'><summary><code>CutsceneManager</code> <span class='source'>QuietStatic.CutsceneManager</span></summary><div class='entry'>
+<code class='signature'>public class CutsceneManager : ToolkitSingleton&lt;CutsceneManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Runtime/Cinematics/CutsceneManager.cs, line 26</a> · <a href='#api-QuietStatic.CutsceneManager'>Permalink</a></p>
+<p class='comment'>Coordinates the generic lifecycle of a cutscene.</p>
+<p class='comment'><strong>Remarks</strong> This manager does not load scenes, change game states, set flags, spawn players, or decide what happens after a cutscene. Instead, it: - Tracks whether a cutscene is active - Optionally fades to black before beginning and ending - Raises serialized UnityEvents for scene-local behavior Game-specific systems should connect to these callbacks and handle transitions, scene loading, flags, dialogue, player spawning, and progression rules.</p>
+<div class='member' id='api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-66-8'><code class='signature'>public string CurrentCutsceneId { get; private set; }</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Source, line 66</a> · <a href='#api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-66-8'>Permalink</a></p>
+<p class='comment'>Gets the currently active cutscene identifier. Empty when no cutscene is active.</p>
+</div>
+<div class='member' id='api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-71-8'><code class='signature'>public bool IsPlayingCutscene { get; private set; }</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Source, line 71</a> · <a href='#api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-71-8'>Permalink</a></p>
+<p class='comment'>Gets whether a cutscene is currently active.</p>
+</div>
+<div class='member' id='api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-95-8'><code class='signature'>public void Play(string cutsceneId)</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Source, line 95</a> · <a href='#api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-95-8'>Permalink</a></p>
+<p class='comment'>Begins a cutscene using the provided identifier.</p>
+<p class='comment'><strong>cutsceneId</strong> A non-empty identifier for the cutscene, such as &quot;Intro&quot;, &quot;HallwayScare&quot;, or &quot;PrincipalOfficeEnding&quot;.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Play(cutsceneId);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-107-8'><code class='signature'>public void Play(string cutsceneId, bool preventReplay)</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Source, line 107</a> · <a href='#api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-107-8'>Permalink</a></p>
+<p class='comment'>Begins a cutscene using the provided identifier.</p>
+<p class='comment'><strong>cutsceneId</strong> Identifier for the cutscene.</p>
+<p class='comment'><strong>preventReplay</strong> Whether this specific cutscene should be blocked after it has completed once.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Play(cutsceneId, preventReplay);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-141-8'><code class='signature'>public void EndCurrentCutscene()</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Source, line 141</a> · <a href='#api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-141-8'>Permalink</a></p>
+<p class='comment'>Ends the currently active cutscene.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.EndCurrentCutscene();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-154-8'><code class='signature'>public bool HasCutscenePlayed(string cutsceneId)</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Source, line 154</a> · <a href='#api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-154-8'>Permalink</a></p>
+<p class='comment'>Returns whether a cutscene ID has previously completed.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.HasCutscenePlayed(cutsceneId);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-163-8'><code class='signature'>public void MarkCutsceneAsUnplayed(string cutsceneId)</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Source, line 163</a> · <a href='#api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-163-8'>Permalink</a></p>
+<p class='comment'>Allows a previously completed cutscene to be played again.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.MarkCutsceneAsUnplayed(cutsceneId);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-177-8'><code class='signature'>public void ClearPlayedCutscenes()</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Source, line 177</a> · <a href='#api-QuietStatic.CutsceneManager-Runtime-Cinematics-CutsceneManager-cs-177-8'>Permalink</a></p>
+<p class='comment'>Clears the replay history for every cutscene. Useful when starting a new game or resetting progression.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ClearPlayedCutscenes();</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner'><summary><code>CutsceneSequenceRunner</code> <span class='source'>QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner</span></summary><div class='entry'>
 <code class='signature'>public class CutsceneSequenceRunner : MonoBehaviour, ICinematicWaitSource</code>
 <p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Runtime/Cinematics/CutsceneSequenceRunner.cs, line 25</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner'>Permalink</a></p>
@@ -791,15 +835,15 @@ or remain idle using <code>Play Default On Start</code>.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner-Runtime-Cinematics-CutsceneSequenceRunner-cs-167-8'><code class='signature'>public void Play()</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 167</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner-Runtime-Cinematics-CutsceneSequenceRunner-cs-167-8'>Permalink</a></p>
 <p class='comment'>Starts the cutscene sequence if it is not already running.</p>
 <p class='comment'><strong>Remarks</strong> Calling this while the sequence is already active does nothing. This prevents duplicate sequence coroutines from running at the same time.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Runtime/Cinematics/CutsceneSequenceRunner.cs, line 452</a></figcaption><pre><code>runner.Play();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Runtime/Cinematics/CutsceneSequenceRunner.cs, line 434</a></figcaption><pre><code>runner.Play();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner-Runtime-Cinematics-CutsceneSequenceRunner-cs-176-8'><code class='signature'>public void Stop()</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 176</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner-Runtime-Cinematics-CutsceneSequenceRunner-cs-176-8'>Permalink</a></p>
 <p class='comment'>Stops the active sequence without invoking its completion event.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Editor/Cinematics/CutsceneExplorerWindow.cs'>Editor/Cinematics/CutsceneExplorerWindow.cs, line 101</a></figcaption><pre><code>runner.Stop();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Stop();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner-Runtime-Cinematics-CutsceneSequenceRunner-cs-193-8'><code class='signature'>public void PlayStep(int stepIndex)</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 193</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner-Runtime-Cinematics-CutsceneSequenceRunner-cs-193-8'>Permalink</a></p>
 <p class='comment'>Plays one step in isolation for debugging and iteration.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Editor/Cinematics/CutsceneExplorerWindow.cs'>Editor/Cinematics/CutsceneExplorerWindow.cs, line 89</a></figcaption><pre><code>runner.PlayStep(index);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.PlayStep(stepIndex);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner-Runtime-Cinematics-CutsceneSequenceRunner-cs-211-8'><code class='signature'>public IEnumerator PlayRoutine()</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 211</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner-Runtime-Cinematics-CutsceneSequenceRunner-cs-211-8'>Permalink</a></p>
 <p class='comment'>Plays the full cutscene sequence from beginning to end.</p>
@@ -809,17 +853,17 @@ or remain idle using <code>Play Default On Start</code>.</p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer'><summary><code>CutsceneTransitionPlayer</code> <span class='source'>QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer</span></summary><div class='entry'>
 <code class='signature'>public sealed class CutsceneTransitionPlayer : MonoBehaviour</code>
-<p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Runtime/Cinematics/CutsceneSequenceRunner.cs, line 365</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Runtime/Cinematics/CutsceneSequenceRunner.cs, line 347</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer'>Permalink</a></p>
 <p class='comment'>Transitions to a content scene and starts a cutscene after it becomes active.</p>
 <p class='comment'><strong>Remarks</strong> Place this coordinator in the persistent Systems scene.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-392-8'><code class='signature'>public bool IsPending { get; }</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 392</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-392-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-374-8'><code class='signature'>public bool IsPending { get; }</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 374</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-374-8'>Permalink</a></p>
 <p class='comment'>Gets whether this coordinator is awaiting a destination scene.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-412-8'><code class='signature'>public void PlayConfigured()</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 412</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-412-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-394-8'><code class='signature'>public void PlayConfigured()</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 394</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-394-8'>Permalink</a></p>
 <p class='comment'>Transitions using the Inspector-configured destination and cutscene.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.PlayConfigured();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-415-8'><code class='signature'>public bool TransitionAndPlay(string sceneName, string runnerName)</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 415</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-415-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-397-8'><code class='signature'>public bool TransitionAndPlay(string sceneName, string runnerName)</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 397</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneTransitionPlayer-Runtime-Cinematics-CutsceneSequenceRunner-cs-397-8'>Permalink</a></p>
 <p class='comment'>Transitions to a scene and plays its named cutscene after activation.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Runtime/DebugTools/DebugDashboard.cs'>Runtime/DebugTools/DebugDashboard.cs, lines 475–477</a></figcaption><pre><code>bool accepted = cutsceneTransitionPlayer.TransitionAndPlay(
     cutsceneTargetScene,
@@ -854,7 +898,7 @@ or remain idle using <code>Play Default On Start</code>.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ICinematicWaitSource-Runtime-Cinematics-ICinematicWaitSource-cs-20-8'><code class='signature'>void Play()</code><p class='source'><a href='../../../Runtime/Cinematics/ICinematicWaitSource.cs'>Source, line 20</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ICinematicWaitSource-Runtime-Cinematics-ICinematicWaitSource-cs-20-8'>Permalink</a></p>
 <p class='comment'>Starts the activity.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Runtime/Cinematics/CutsceneSequenceRunner.cs, line 305</a></figcaption><pre><code>dialogueSource.Play();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Runtime/Cinematics/CutsceneSequenceRunner.cs, line 307</a></figcaption><pre><code>dialogueSource.Play();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Cinematics.ScreenOverlayController.Layer'><summary><code>Layer</code> <span class='source'>QuietStatic.Toolkit.Cinematics.ScreenOverlayController.Layer</span></summary><div class='entry'>
@@ -904,56 +948,56 @@ or remain idle using <code>Play Default On Start</code>.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-70-8'><code class='signature'>public void FadeToBlack()</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 70</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-70-8'>Permalink</a></p>
 <p class='comment'>Starts a fade to black using the configured default duration.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CutsceneManager.cs'>Runtime/Managers/CutsceneManager.cs, line 254</a></figcaption><pre><code>fader.FadeToBlack();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Runtime/Cinematics/CutsceneManager.cs, line 256</a></figcaption><pre><code>directFader.FadeToBlack();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-79-8'><code class='signature'>public void FadeToBlack(float duration)</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 79</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-79-8'>Permalink</a></p>
 <p class='comment'>Starts a fade to black.</p>
 <p class='comment'><strong>duration</strong> Fade duration in unscaled seconds.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationStaging.cs#L37'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationStaging.cs, line 37</a></figcaption><pre><code>fader.FadeToBlack(fadeDuration);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.FadeToBlack(duration);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-87-8'><code class='signature'>public void FadeToClear()</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 87</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-87-8'>Permalink</a></p>
 <p class='comment'>Starts a fade to clear using the configured default duration.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/GunFlashbackActivity.cs#L155'>Stolen &#183; Assets/Stolen/Scripts/Runtime/GunFlashbackActivity.cs, line 155</a></figcaption><pre><code>fader.FadeToClear();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/FadeToClearOnStart.cs'>Runtime/Cinematics/FadeToClearOnStart.cs, line 52</a></figcaption><pre><code>screenFader.FadeToClear();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-96-8'><code class='signature'>public void FadeToClear(float duration)</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 96</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-96-8'>Permalink</a></p>
 <p class='comment'>Starts a fade to clear.</p>
 <p class='comment'><strong>duration</strong> Fade duration in unscaled seconds.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationStaging.cs#L54'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationStaging.cs, line 54</a></figcaption><pre><code>fader.FadeToClear(fadeDuration);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.FadeToClear(duration);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-104-8'><code class='signature'>public void SetBlackInstant()</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 104</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-104-8'>Permalink</a></p>
 <p class='comment'>Immediately makes the screen fully black.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CutsceneManager.cs'>Runtime/Managers/CutsceneManager.cs, line 261</a></figcaption><pre><code>fader.SetBlackInstant();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Runtime/Cinematics/CutsceneManager.cs, line 263</a></figcaption><pre><code>directFader.SetBlackInstant();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-113-8'><code class='signature'>public void SetClearInstant()</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 113</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-113-8'>Permalink</a></p>
 <p class='comment'>Immediately makes the screen fully clear.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationStaging.cs#L105'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationStaging.cs, line 105</a></figcaption><pre><code>fader.SetClearInstant();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/ScreenFadeChannelHandler.cs'>Runtime/Cinematics/ScreenFadeChannelHandler.cs, line 82</a></figcaption><pre><code>screenFader.SetClearInstant();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-122-8'><code class='signature'>public IEnumerator FadeToBlackRoutine()</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 122</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-122-8'>Permalink</a></p>
 <p class='comment'>Returns a coroutine that fades to black using the configured default duration.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/SceneFlowManager.cs'>Runtime/Managers/SceneFlowManager.cs, line 582</a></figcaption><pre><code>directFader.FadeToBlackRoutine()</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.FadeToBlackRoutine();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-131-8'><code class='signature'>public IEnumerator FadeToBlackRoutine(float duration)</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 131</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-131-8'>Permalink</a></p>
 <p class='comment'>Returns a coroutine that fades to black.</p>
 <p class='comment'><strong>duration</strong> Fade duration in unscaled seconds.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/GunFlashbackActivity.cs#L66'>Stolen &#183; Assets/Stolen/Scripts/Runtime/GunFlashbackActivity.cs, line 66</a></figcaption><pre><code>fader.FadeToBlackRoutine(fadeDuration)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/ScreenFadePlaybackTests.cs'>Tests/PlayMode/ScreenFadePlaybackTests.cs, line 97</a></figcaption><pre><code>fader.FadeToBlackRoutine(0f)</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-139-8'><code class='signature'>public IEnumerator FadeToClearRoutine()</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 139</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-139-8'>Permalink</a></p>
 <p class='comment'>Returns a coroutine that fades to clear using the configured default duration.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/SceneFlowManager.cs'>Runtime/Managers/SceneFlowManager.cs, line 583</a></figcaption><pre><code>directFader.FadeToClearRoutine()</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.FadeToClearRoutine();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-148-8'><code class='signature'>public IEnumerator FadeToClearRoutine(float duration)</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 148</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-148-8'>Permalink</a></p>
 <p class='comment'>Returns a coroutine that fades to clear.</p>
 <p class='comment'><strong>duration</strong> Fade duration in unscaled seconds.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/GunFlashbackActivity.cs#L83'>Stolen &#183; Assets/Stolen/Scripts/Runtime/GunFlashbackActivity.cs, line 83</a></figcaption><pre><code>fader.FadeToClearRoutine(fadeDuration)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/ScreenFadePlaybackTests.cs'>Tests/PlayMode/ScreenFadePlaybackTests.cs, line 104</a></figcaption><pre><code>fader.FadeToClearRoutine(0f)</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-159-8'><code class='signature'>public void SetAlpha(float alpha)</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 159</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-159-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-166-8'><code class='signature'>public void SetAlpha(float alpha)</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 166</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-166-8'>Permalink</a></p>
 <p class='comment'>Immediately sets the fade overlay alpha.</p>
 <p class='comment'><strong>alpha</strong> Desired alpha value from 0 to 1.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetAlpha(alpha);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-174-8'><code class='signature'>public void StopActiveFade()</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 174</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-174-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-181-8'><code class='signature'>public void StopActiveFade()</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenFader.cs'>Source, line 181</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenFader-Runtime-Cinematics-ScreenFader-cs-181-8'>Permalink</a></p>
 <p class='comment'>Stops any active fire-and-forget fade routine.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/GunFlashbackActivity.cs#L65'>Stolen &#183; Assets/Stolen/Scripts/Runtime/GunFlashbackActivity.cs, line 65</a></figcaption><pre><code>fader.StopActiveFade();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/ScreenFadeChannelHandler.cs'>Runtime/Cinematics/ScreenFadeChannelHandler.cs, line 86</a></figcaption><pre><code>screenFader.StopActiveFade();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Cinematics.ScreenFadeRequest'><summary><code>ScreenFadeRequest</code> <span class='source'>QuietStatic.Toolkit.Cinematics.ScreenFadeRequest</span></summary><div class='entry'>
@@ -988,15 +1032,15 @@ or remain idle using <code>Play Default On Start</code>.</p>
 <p class='comment'>Cross-scene requests for named screen overlays. Assign this asset directly to UnityEvents.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenOverlayChannel-Runtime-Cinematics-ScreenOverlayChannel-cs-10-8'><code class='signature'>public void Show(string id)</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenOverlayChannel.cs'>Source, line 10</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenOverlayChannel-Runtime-Cinematics-ScreenOverlayChannel-cs-10-8'>Permalink</a></p>
 <p class='comment'>Fades the named overlay in until Hide is requested.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationStaging.cs#L47'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationStaging.cs, line 47</a></figcaption><pre><code>overlays?.Show(&quot;cutscene-bars&quot;);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ScreenOverlayTests.cs'>Tests/EditMode/ScreenOverlayTests.cs, line 23</a></figcaption><pre><code>channel.Show(&quot;dim&quot;);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenOverlayChannel-Runtime-Cinematics-ScreenOverlayChannel-cs-12-8'><code class='signature'>public void Hide(string id)</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenOverlayChannel.cs'>Source, line 12</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenOverlayChannel-Runtime-Cinematics-ScreenOverlayChannel-cs-12-8'>Permalink</a></p>
 <p class='comment'>Fades the named overlay out, cancelling any pulse.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationChaseMemory.cs#L155'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationChaseMemory.cs, line 155</a></figcaption><pre><code>overlays?.Hide(&quot;dan-spray&quot;);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ScreenOverlayTests.cs'>Tests/EditMode/ScreenOverlayTests.cs, line 21</a></figcaption><pre><code>channel.Hide(&quot;spray&quot;);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenOverlayChannel-Runtime-Cinematics-ScreenOverlayChannel-cs-14-8'><code class='signature'>public void Pulse(string id)</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenOverlayChannel.cs'>Source, line 14</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenOverlayChannel-Runtime-Cinematics-ScreenOverlayChannel-cs-14-8'>Permalink</a></p>
 <p class='comment'>Shows the overlay, holds for its configured duration, then fades out.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationChaseMemory.cs#L117'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationChaseMemory.cs, line 117</a></figcaption><pre><code>overlays?.Pulse(&quot;dan-spray&quot;);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ScreenOverlayTests.cs'>Tests/EditMode/ScreenOverlayTests.cs, line 18</a></figcaption><pre><code>channel.Pulse(&quot;spray&quot;);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.ScreenOverlayChannel-Runtime-Cinematics-ScreenOverlayChannel-cs-16-8'><code class='signature'>public void ClearAll()</code><p class='source'><a href='../../../Runtime/Cinematics/ScreenOverlayChannel.cs'>Source, line 16</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.ScreenOverlayChannel-Runtime-Cinematics-ScreenOverlayChannel-cs-16-8'>Permalink</a></p>
 <p class='comment'>Immediately clears all overlays.</p>
@@ -1063,6 +1107,10 @@ or remain idle using <code>Play Default On Start</code>.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner.Step-Runtime-Cinematics-CutsceneSequenceRunner-cs-90-12'><code class='signature'>/// &lt;summary&gt;Delay after the step&#39;s activity finishes, in seconds.&lt;/summary&gt; public float waitAfterStep</code><p class='source'><a href='../../../Runtime/Cinematics/CutsceneSequenceRunner.cs'>Source, line 90</a> · <a href='#api-QuietStatic.Toolkit.Cinematics.CutsceneSequenceRunner.Step-Runtime-Cinematics-CutsceneSequenceRunner-cs-90-12'>Permalink</a></p>
 </div>
+</div></details>
+<details data-entry id='api-QuietStatic.CutsceneManager.StringEvent'><summary><code>StringEvent</code> <span class='source'>QuietStatic.CutsceneManager.StringEvent</span></summary><div class='entry'>
+<code class='signature'>public class StringEvent : UnityEvent&lt;string&gt;</code>
+<p class='source'><a href='../../../Runtime/Cinematics/CutsceneManager.cs'>Runtime/Cinematics/CutsceneManager.cs, line 28</a> · <a href='#api-QuietStatic.CutsceneManager.StringEvent'>Permalink</a></p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Cinematics.CinematicScenePlayer.StringEvent'><summary><code>StringEvent</code> <span class='source'>QuietStatic.Toolkit.Cinematics.CinematicScenePlayer.StringEvent</span></summary><div class='entry'>
 <code class='signature'>public sealed class StringEvent : UnityEvent&lt;string&gt;</code>

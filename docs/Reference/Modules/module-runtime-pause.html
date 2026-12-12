@@ -84,8 +84,8 @@
   <main>
 <h1>Runtime / Pause</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Pause.PauseRequestChannelListener'><code>QuietStatic.Toolkit.Pause.PauseRequestChannelListener</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs#L171'>Stolen &#183; Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs, line 171</a></figcaption><pre><code>listener.SetChannel(channel);</code></pre></figure></section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Pause.PauseCommand'><code>QuietStatic.Toolkit.Pause.PauseCommand</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/Pause/PauseRequestChannel.cs'>Runtime/Pause/PauseRequestChannel.cs, line 32</a></figcaption><pre><code>new PauseCommand(PauseCommandType.Toggle)</code></pre></figure></section>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Pause.PauseCommand'><summary><code>PauseCommand</code> <span class='source'>QuietStatic.Toolkit.Pause.PauseCommand</span></summary><div class='entry'>
 <code class='signature'>public readonly struct PauseCommand</code>
 <p class='source'><a href='../../../Runtime/Pause/PauseRequestChannel.cs'>Runtime/Pause/PauseRequestChannel.cs, line 15</a> · <a href='#api-QuietStatic.Toolkit.Pause.PauseCommand'>Permalink</a></p>
@@ -124,6 +124,34 @@
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetRequestChannel(value);</code></pre></figure>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.PauseManager'><summary><code>PauseManager</code> <span class='source'>QuietStatic.PauseManager</span></summary><div class='entry'>
+<code class='signature'>public class PauseManager : ToolkitSingleton&lt;PauseManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Pause/PauseManager.cs'>Runtime/Pause/PauseManager.cs, line 18</a> · <a href='#api-QuietStatic.PauseManager'>Permalink</a></p>
+<p class='comment'>Controls pausing, pause UI loading, cursor state, and global game-state changes.</p>
+<p class='comment'><strong>Remarks</strong> This class does not read input directly. Call TogglePause, PauseGame, or ResumeGame from an input reader, button, UnityEvent, or project-specific input bridge.</p>
+<div class='member' id='api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-63-8'><code class='signature'>public bool IsPaused { get; }</code><p class='source'><a href='../../../Runtime/Pause/PauseManager.cs'>Source, line 63</a> · <a href='#api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-63-8'>Permalink</a></p>
+<p class='comment'>Gets whether this manager currently considers the game paused.</p>
+</div>
+<div class='member' id='api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-71-8'><code class='signature'>public bool IsChangingPauseScene { get; }</code><p class='source'><a href='../../../Runtime/Pause/PauseManager.cs'>Source, line 71</a> · <a href='#api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-71-8'>Permalink</a></p>
+<p class='comment'>Gets whether the additive pause scene is currently reconciling.</p>
+</div>
+<div class='member' id='api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-107-8'><code class='signature'>public void TogglePause()</code><p class='source'><a href='../../../Runtime/Pause/PauseManager.cs'>Source, line 107</a> · <a href='#api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-107-8'>Permalink</a></p>
+<p class='comment'>Toggles between gameplay and paused states.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Pause/PauseRequestChannelListener.cs'>Runtime/Pause/PauseRequestChannelListener.cs, line 60</a></figcaption><pre><code>pauseManager.TogglePause();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-121-8'><code class='signature'>public void PauseGame()</code><p class='source'><a href='../../../Runtime/Pause/PauseManager.cs'>Source, line 121</a> · <a href='#api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-121-8'>Permalink</a></p>
+<p class='comment'>Pauses the game when the current state allows pausing.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/PauseManagerPlayModeTests.cs'>Tests/PlayMode/PauseManagerPlayModeTests.cs, line 51</a></figcaption><pre><code>pauseManager.PauseGame();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-150-8'><code class='signature'>public void ResumeGame()</code><p class='source'><a href='../../../Runtime/Pause/PauseManager.cs'>Source, line 150</a> · <a href='#api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-150-8'>Permalink</a></p>
+<p class='comment'>Resumes gameplay from the paused state.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/PauseManagerPlayModeTests.cs'>Tests/PlayMode/PauseManagerPlayModeTests.cs, line 60</a></figcaption><pre><code>pauseManager.ResumeGame();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-170-8'><code class='signature'>public void ForceResumeTime()</code><p class='source'><a href='../../../Runtime/Pause/PauseManager.cs'>Source, line 170</a> · <a href='#api-QuietStatic.PauseManager-Runtime-Pause-PauseManager-cs-170-8'>Permalink</a></p>
+<p class='comment'>Forces normal time flow and gameplay cursor behavior. Useful for title-menu transitions or fail-safe cleanup.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/PauseManagerPlayModeTests.cs'>Tests/PlayMode/PauseManagerPlayModeTests.cs, line 156</a></figcaption><pre><code>pauseManager.ForceResumeTime();</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Pause.PauseRequestChannel'><summary><code>PauseRequestChannel</code> <span class='source'>QuietStatic.Toolkit.Pause.PauseRequestChannel</span></summary><div class='entry'>
 <code class='signature'>public sealed class PauseRequestChannel : CrossSceneCommandChannel&lt;PauseCommand&gt;</code>
 <p class='source'><a href='../../../Runtime/Pause/PauseRequestChannel.cs'>Runtime/Pause/PauseRequestChannel.cs, line 25</a> · <a href='#api-QuietStatic.Toolkit.Pause.PauseRequestChannel'>Permalink</a></p>
@@ -151,11 +179,11 @@
 <p class='comment'>Executes pause commands through the assigned persistent authority.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Pause.PauseRequestChannelListener-Runtime-Pause-PauseRequestChannelListener-cs-28-8'><code class='signature'>public void SetChannel(PauseRequestChannel value)</code><p class='source'><a href='../../../Runtime/Pause/PauseRequestChannelListener.cs'>Source, line 28</a> · <a href='#api-QuietStatic.Toolkit.Pause.PauseRequestChannelListener-Runtime-Pause-PauseRequestChannelListener-cs-28-8'>Permalink</a></p>
 <p class='comment'>Assigns the channel and refreshes an active subscription.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs#L171'>Stolen &#183; Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs, line 171</a></figcaption><pre><code>listener.SetChannel(channel);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetChannel(value);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Pause.PauseRequestChannelListener-Runtime-Pause-PauseRequestChannelListener-cs-38-8'><code class='signature'>public void SetPauseManager(PauseManager value)</code><p class='source'><a href='../../../Runtime/Pause/PauseRequestChannelListener.cs'>Source, line 38</a> · <a href='#api-QuietStatic.Toolkit.Pause.PauseRequestChannelListener-Runtime-Pause-PauseRequestChannelListener-cs-38-8'>Permalink</a></p>
 <p class='comment'>Assigns the same-scene pause authority.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs#L170'>Stolen &#183; Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs, line 170</a></figcaption><pre><code>listener.SetPauseManager(pauseManager);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetPauseManager(value);</code></pre></figure>
 </div>
 </div></details>
 </section>

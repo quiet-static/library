@@ -84,7 +84,9 @@
   <main>
 <h1>Runtime / SceneFlow</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneBootstrapper'><code>QuietStatic.Toolkit.SceneFlow.SceneBootstrapper</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/StolenSettingsStartupPlayModeTests.cs#L44'>Stolen &#183; Assets/Tests/PlayMode/StolenSettingsStartupPlayModeTests.cs, line 44</a></figcaption><pre><code>bootstrap.BootstrapRoutine()</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap.Connection'><code>QuietStatic.Toolkit.SceneFlow.SceneFlowMap.Connection</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/DebugTools/DebugDashboard.cs'>Runtime/DebugTools/DebugDashboard.cs, lines 742–744</a></figcaption><pre><code>RequestDebugTransition(
+    connection.CreateRequest(),
+    $&quot;connection &#39;{connection.Id}&#39;&quot;);</code></pre></figure></section>
 <section class='guide' id='guide-runtime-sceneflow-readme-md'><h1 id='guide-runtime-sceneflow-readme-md-scene-flow'>Scene flow</h1>
 <p>Scene flow supports a tiny bootstrap scene, persistent system/UI/player scenes, and
 replaceable additive content scenes.</p>
@@ -92,7 +94,7 @@ replaceable additive content scenes.</p>
 <p>The preferred startup authority is a <code>SceneBootstrapProfile</code>. It defines ordered
 persistent scenes, the first active content scene, optional initial support/retained
 scenes, and whether unrelated scenes (including the tiny bootstrap scene) unload.</p>
-<p>Open <code>Tools &gt; Quiet Static &gt; Project Setup</code> to create a bootstrap profile, scene map,
+<p>Open <code>Quiet Static &gt; Setup &gt; Project Setup</code> to create a bootstrap profile, scene map,
 and request channel; locate and add referenced scenes to Build Settings; and create
 bootstrap or manager objects in the current scene.</p>
 <p>Recommended layout:</p>
@@ -135,7 +137,7 @@ nonpersistent content, and fades clear. Time scale does not affect either fade. 
 assigned or uniquely discoverable fader remains supported as the local fallback when the
 channel has no active handler.</p>
 <p>Create a <strong>Scene Flow Map</strong> from <code>Assets &gt; Create &gt; Quiet Static Toolkit &gt; Scene Flow</code>,
-then open the Scene Flow tab in <code>Tools &gt; Quiet Static &gt; Workspace</code>. Each connection has a stable ID,
+then open the Scene Flow tab in <code>Quiet Static &gt; Authoring &gt; Workspace</code>. Each connection has a stable ID,
 source, destination, optional support/retained scenes, and cleanup policy. Scene fields
 select from enabled Build Settings scenes. A mapped request carries its connection ID
 as the destination condition, so multiple routes into one scene remain distinguishable.
@@ -169,7 +171,7 @@ Each handler enables its camera and optional audio listener only for its configu
 When a content scene is opened directly without the persistent manager, the handler uses
 that scene's local definition so isolated scene testing still selects the correct camera.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap.Connection'><summary><code>Connection</code> <span class='source'>QuietStatic.Toolkit.SceneFlow.SceneFlowMap.Connection</span></summary><div class='entry'>
 <code class='signature'>public sealed class Connection</code>
 <p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowMap.cs'>Runtime/SceneFlow/SceneFlowMap.cs, line 16</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap.Connection'>Permalink</a></p>
@@ -223,7 +225,7 @@ that scene's local definition so isolated scene testing still selects the correc
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneBootstrapper-Runtime-SceneFlow-SceneBootstrapper-cs-65-8'><code class='signature'>public IEnumerator BootstrapRoutine()</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneBootstrapper.cs'>Source, line 65</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneBootstrapper-Runtime-SceneFlow-SceneBootstrapper-cs-65-8'>Permalink</a></p>
 <p class='comment'>Loads persistent scenes and requests the initial transition.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/StolenSettingsStartupPlayModeTests.cs#L44'>Stolen &#183; Assets/Tests/PlayMode/StolenSettingsStartupPlayModeTests.cs, line 44</a></figcaption><pre><code>bootstrap.BootstrapRoutine()</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.BootstrapRoutine();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.SceneFlow.SceneBootstrapProfile'><summary><code>SceneBootstrapProfile</code> <span class='source'>QuietStatic.Toolkit.SceneFlow.SceneBootstrapProfile</span></summary><div class='entry'>
@@ -282,6 +284,104 @@ that scene's local definition so isolated scene testing still selects the correc
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneFlowCommandType-Runtime-SceneFlow-SceneFlowRequestChannel-cs-14-8'><code class='signature'>SetActive</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowRequestChannel.cs'>Source, line 14</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneFlowCommandType-Runtime-SceneFlow-SceneFlowRequestChannel-cs-14-8'>Permalink</a></p>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.SceneFlowManager'><summary><code>SceneFlowManager</code> <span class='source'>QuietStatic.SceneFlowManager</span></summary><div class='entry'>
+<code class='signature'>public class SceneFlowManager : ToolkitSingleton&lt;SceneFlowManager&gt;</code>
+<p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Runtime/SceneFlow/SceneFlowManager.cs, line 29</a> · <a href='#api-QuietStatic.SceneFlowManager'>Permalink</a></p>
+<p class='comment'>Handles generic additive scene loading, unloading, and scene transitions.</p>
+<p class='comment'><strong>Remarks</strong> This manager does not know about gameplay scenes, cutscenes, title screens, dialogue, player spawning, game states, or project-specific scene enums. It only: - Loads configured persistent scenes - Loads scenes additively - Transitions to a target scene - Unloads non-persistent scenes during transitions - Sets the active Unity scene - Delivers optional entry conditions to the destination scene - Raises events when transitions begin and end</p>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-36-8'><code class='signature'>public event Action&lt;string&gt; TransitionStarted</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 36</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-36-8'>Permalink</a></p>
+<p class='comment'>Raised when a transition begins. The string parameter is the target scene name.</p>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-42-8'><code class='signature'>public event Action&lt;string&gt; TransitionCompleted</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 42</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-42-8'>Permalink</a></p>
+<p class='comment'>Raised after a transition completes. The string parameter is the newly active scene name.</p>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-45-8'><code class='signature'>public event Action&lt;SceneTransitionResult&gt; TransitionFinished</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 45</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-45-8'>Permalink</a></p>
+<p class='comment'>Raised after every request reaches a terminal success or failure.</p>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-48-8'><code class='signature'>public event Action&lt;SceneTransitionResult&gt; TransitionFailed</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 48</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-48-8'>Permalink</a></p>
+<p class='comment'>Raised after a request cannot complete.</p>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-53-8'><code class='signature'>public event Action&lt;string&gt; SceneLoaded</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 53</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-53-8'>Permalink</a></p>
+<p class='comment'>Raised when an additive scene finishes loading.</p>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-58-8'><code class='signature'>public event Action&lt;string&gt; SceneUnloaded</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 58</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-58-8'>Permalink</a></p>
+<p class='comment'>Raised when a loaded scene finishes unloading.</p>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-119-8'><code class='signature'>public bool IsTransitioning { get; }</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 119</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-119-8'>Permalink</a></p>
+<p class='comment'>Gets whether a full scene transition is currently running.</p>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-122-8'><code class='signature'>public void RecoverInterruptedTransition()</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 122</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-122-8'>Permalink</a></p>
+<p class='comment'>Releases transition ownership after an externally guarded transition throws.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RecoverInterruptedTransition();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-130-8'><code class='signature'>public void RecoverInterruptedTransition(SceneTransitionRequest request)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 130</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-130-8'>Permalink</a></p>
+<p class='comment'>Releases transition ownership only if the interrupted request is still active.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Saving/SaveManager.cs'>Runtime/Saving/SaveManager.cs, line 506</a></figcaption><pre><code>flow.RecoverInterruptedTransition(request);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-137-8'><code class='signature'>public SceneTransitionResult? LastTransitionResult { get; private set; }</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 137</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-137-8'>Permalink</a></p>
+<p class='comment'>Most recent terminal transition result, if a request has finished.</p>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-140-8'><code class='signature'>public IReadOnlyList&lt;string&gt; PersistentSceneNames { get; }</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 140</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-140-8'>Permalink</a></p>
+<p class='comment'>Configured scenes that survive normal transitions.</p>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-163-8'><code class='signature'>public void LoadPersistentScenes()</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 163</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-163-8'>Permalink</a></p>
+<p class='comment'>Loads every configured persistent scene additively if needed.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.LoadPersistentScenes();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-180-8'><code class='signature'>public void ConfigurePersistentScenes(IEnumerable&lt;string&gt; sceneNames)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 180</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-180-8'>Permalink</a></p>
+<p class='comment'>Replaces persistent-scene policy with normalized scene names supplied by a bootstrap profile or other general startup authority.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/SaveRestorationFailureTests.cs'>Tests/PlayMode/SaveRestorationFailureTests.cs, line 435</a></figcaption><pre><code>flow.ConfigurePersistentScenes(new[] { originalScene.name });</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-206-8'><code class='signature'>public void SetRequestChannel(SceneFlowRequestChannel value)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 206</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-206-8'>Permalink</a></p>
+<p class='comment'>Changes the command channel and updates its live subscription.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/SceneFlowFailureRecoveryTests.cs'>Tests/PlayMode/SceneFlowFailureRecoveryTests.cs, line 192</a></figcaption><pre><code>manager.SetRequestChannel(requestChannel);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-223-8'><code class='signature'>public void TransitionToScene(string targetSceneName)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 223</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-223-8'>Permalink</a></p>
+<p class='comment'>Starts a transition to a target scene.</p>
+<p class='comment'><strong>Remarks</strong> The target scene becomes active after loading. All currently loaded non-persistent scenes are unloaded afterward.</p>
+<p class='comment'><strong>targetSceneName</strong> Scene name configured in Build Settings.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.TransitionToScene(targetSceneName);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-238-8'><code class='signature'>public void TransitionToScene( string targetSceneName, bool unloadOtherScenes )</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 238</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-238-8'>Permalink</a></p>
+<p class='comment'>Starts a transition to a target scene while optionally keeping other non-persistent scenes loaded.</p>
+<p class='comment'><strong>targetSceneName</strong> Scene name configured in Build Settings.</p>
+<p class='comment'><strong>unloadOtherScenes</strong> Whether non-persistent scenes should be unloaded after loading the target.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.TransitionToScene(targetSceneName, unloadOtherScenes);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-257-8'><code class='signature'>public void TransitionToScene(SceneTransitionRequest request)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 257</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-257-8'>Permalink</a></p>
+<p class='comment'>Starts a transition described by a reusable request.</p>
+<p class='comment'><strong>request</strong> Target scene plus optional support scenes and retention rules.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.TransitionToScene(request);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-268-8'><code class='signature'>public void LoadSceneAdditive(string sceneName)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 268</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-268-8'>Permalink</a></p>
+<p class='comment'>Loads one scene additively without unloading other scenes.</p>
+<p class='comment'><strong>sceneName</strong> Scene name configured in Build Settings.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.LoadSceneAdditive(sceneName);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-277-8'><code class='signature'>public void UnloadScene(string sceneName)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 277</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-277-8'>Permalink</a></p>
+<p class='comment'>Unloads a loaded scene if it is not configured as persistent.</p>
+<p class='comment'><strong>sceneName</strong> Scene to unload.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.UnloadScene(sceneName);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-333-8'><code class='signature'>public bool SetActiveScene(string sceneName)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 333</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-333-8'>Permalink</a></p>
+<p class='comment'>Sets a loaded scene as Unity&#39;s active scene.</p>
+<p class='comment'><strong>sceneName</strong> Loaded scene to activate.</p>
+<p class='comment'><strong>Returns</strong> True if the active scene was changed.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.SetActiveScene(sceneName);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-353-8'><code class='signature'>public bool IsSceneLoaded(string sceneName)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 353</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-353-8'>Permalink</a></p>
+<p class='comment'>Returns whether a scene is currently loaded.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/DebugTools/DebugDashboard.cs'>Runtime/DebugTools/DebugDashboard.cs, line 662</a></figcaption><pre><code>bool loaded = flow.IsSceneLoaded(sceneName);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-368-8'><code class='signature'>public IEnumerator TransitionToSceneRoutine( SceneTransitionRequest request)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 368</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-368-8'>Permalink</a></p>
+<p class='comment'>Loads the target scene, sets it active, and optionally unloads all non-persistent scenes afterward.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/SaveRestorationFailureTests.cs'>Tests/PlayMode/SaveRestorationFailureTests.cs, line 165</a></figcaption><pre><code>flow.TransitionToSceneRoutine(new SceneTransitionRequest(destination.name, unloadOtherScenes: false))</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-631-8'><code class='signature'>public IEnumerator LoadSceneAdditiveRoutine(string sceneName)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowManager.cs'>Source, line 631</a> · <a href='#api-QuietStatic.SceneFlowManager-Runtime-SceneFlow-SceneFlowManager-cs-631-8'>Permalink</a></p>
+<p class='comment'>Loads a scene additively only when it is not already loaded.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.LoadSceneAdditiveRoutine(sceneName);</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap'><summary><code>SceneFlowMap</code> <span class='source'>QuietStatic.Toolkit.SceneFlow.SceneFlowMap</span></summary><div class='entry'>
 <code class='signature'>public sealed class SceneFlowMap : ScriptableObject</code>
 <p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowMap.cs'>Runtime/SceneFlow/SceneFlowMap.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap'>Permalink</a></p>
@@ -291,7 +391,9 @@ that scene's local definition so isolated scene testing still selects the correc
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap-Runtime-SceneFlow-SceneFlowMap-cs-90-8'><code class='signature'>public bool TryGetConnection(string connectionId, out Connection connection)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowMap.cs'>Source, line 90</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap-Runtime-SceneFlow-SceneFlowMap-cs-90-8'>Permalink</a></p>
 <p class='comment'>Finds a connection by its stable identifier.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/CreditsSceneFlowTests.cs#L164'>Stolen &#183; Assets/Tests/Editor/CreditsSceneFlowTests.cs, line 164</a></figcaption><pre><code>Assert.That(map.TryGetConnection(CreditsRouteId, out var connection), Is.True);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SceneFlowEdgeContractTests.cs'>Tests/EditMode/SceneFlowEdgeContractTests.cs, lines 72–74</a></figcaption><pre><code>bool found = map.TryGetConnection(
+    &quot;  route.entry  &quot;,
+    out SceneFlowMap.Connection resolved);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap-Runtime-SceneFlow-SceneFlowMap-cs-124-8'><code class='signature'>public IEnumerable&lt;Connection&gt; GetConnectionsFrom(string sceneName)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowMap.cs'>Source, line 124</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap-Runtime-SceneFlow-SceneFlowMap-cs-124-8'>Permalink</a></p>
 <p class='comment'>Returns all connections leaving the named scene.</p>
@@ -299,7 +401,9 @@ that scene's local definition so isolated scene testing still selects the correc
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap-Runtime-SceneFlow-SceneFlowMap-cs-144-8'><code class='signature'>public bool TryCreateRequest( string connectionId, out SceneTransitionRequest request)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowMap.cs'>Source, line 144</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneFlowMap-Runtime-SceneFlow-SceneFlowMap-cs-144-8'>Permalink</a></p>
 <p class='comment'>Creates a transition request for a configured connection.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L895'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 895</a></figcaption><pre><code>sceneFlowMap.TryCreateRequest(officeConnectionId, out request)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SceneFlowEdgeContractTests.cs'>Tests/EditMode/SceneFlowEdgeContractTests.cs, lines 110–112</a></figcaption><pre><code>bool found = map.TryCreateRequest(
+    &quot;route.groups&quot;,
+    out SceneTransitionRequest request);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.SceneFlow.SceneFlowRequestChannel'><summary><code>SceneFlowRequestChannel</code> <span class='source'>QuietStatic.Toolkit.SceneFlow.SceneFlowRequestChannel</span></summary><div class='entry'>
@@ -325,7 +429,7 @@ that scene's local definition so isolated scene testing still selects the correc
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneFlowRequestChannel-Runtime-SceneFlow-SceneFlowRequestChannel-cs-114-8'><code class='signature'>public bool RequestTransition(SceneTransitionRequest request)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowRequestChannel.cs'>Source, line 114</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneFlowRequestChannel-Runtime-SceneFlow-SceneFlowRequestChannel-cs-114-8'>Permalink</a></p>
 <p class='comment'>Requests a full transition described by a reusable request object.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L915'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 915</a></figcaption><pre><code>return sceneFlowChannel.RequestTransition(request);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SceneFlowEdgeContractTests.cs'>Tests/EditMode/SceneFlowEdgeContractTests.cs, line 144</a></figcaption><pre><code>bool accepted = channel.RequestTransition(request);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneFlowRequestChannel-Runtime-SceneFlow-SceneFlowRequestChannel-cs-144-8'><code class='signature'>public void LoadAdditive(string sceneName)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneFlowRequestChannel.cs'>Source, line 144</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneFlowRequestChannel-Runtime-SceneFlow-SceneFlowRequestChannel-cs-144-8'>Permalink</a></p>
 <p class='comment'>Requests an additive load from a UnityEvent.</p>
@@ -397,7 +501,9 @@ that scene's local definition so isolated scene testing still selects the correc
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneModeManager-Runtime-SceneFlow-SceneModeManager-cs-68-8'><code class='signature'>public static SceneModeDefinition FindDefinition(Scene scene)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneModeManager.cs'>Source, line 68</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneModeManager-Runtime-SceneFlow-SceneModeManager-cs-68-8'>Permalink</a></p>
 <p class='comment'>Finds the mode definition belonging to one loaded scene.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/CreditsSceneCompositionPlayModeTests.cs#L143'>Stolen &#183; Assets/Tests/PlayMode/CreditsSceneCompositionPlayModeTests.cs, line 143</a></figcaption><pre><code>Assert.That(SceneModeManager.FindDefinition(credits), Is.Not.Null);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SceneModeTests.cs'>Tests/EditMode/SceneModeTests.cs, lines 54–56</a></figcaption><pre><code>Assert.That(
+    SceneModeManager.FindDefinition(root.scene),
+    Is.SameAs(definition));</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.SceneFlow.SceneReference'><summary><code>SceneReference</code> <span class='source'>QuietStatic.Toolkit.SceneFlow.SceneReference</span></summary><div class='entry'>
@@ -407,11 +513,11 @@ that scene's local definition so isolated scene testing still selects the correc
 <p class='comment'><strong>Remarks</strong> Unity does not serialize UnityEngine.SceneManagement.Scene values as editable Inspector references, so this class stores the scene by name instead. The referenced scene must still be added to Unity&#39;s Build Settings before it can be loaded at runtime.</p>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneReference-Runtime-SceneFlow-SceneReference-cs-23-8'><code class='signature'>public SceneReference()</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneReference.cs'>Source, line 23</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneReference-Runtime-SceneFlow-SceneReference-cs-23-8'>Permalink</a></p>
 <p class='comment'>Creates an empty Inspector-assignable scene reference.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/HouseCarSequenceControllerPlayModeTests.cs#L172'>Stolen &#183; Assets/Tests/PlayMode/HouseCarSequenceControllerPlayModeTests.cs, line 172</a></figcaption><pre><code>SetField(connection, &quot;fromScene&quot;, new SceneReference());</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/CinematicSceneLauncher.cs'>Runtime/Cinematics/CinematicSceneLauncher.cs, line 13</a></figcaption><pre><code>new()</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneReference-Runtime-SceneFlow-SceneReference-cs-28-8'><code class='signature'>public SceneReference(string sceneName)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneReference.cs'>Source, line 28</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneReference-Runtime-SceneFlow-SceneReference-cs-28-8'>Permalink</a></p>
 <p class='comment'>Creates a reference from a runtime scene name.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/HouseCarSequenceControllerPlayModeTests.cs#L173'>Stolen &#183; Assets/Tests/PlayMode/HouseCarSequenceControllerPlayModeTests.cs, line 173</a></figcaption><pre><code>SetField(connection, &quot;toScene&quot;, new SceneReference(&quot;Office&quot;));</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/CinematicLaunchTests.cs'>Tests/EditMode/CinematicLaunchTests.cs, line 162</a></figcaption><pre><code>SetField(launcher, &quot;targetScene&quot;, new SceneReference(&quot;SharedCinematic&quot;));</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneReference-Runtime-SceneFlow-SceneReference-cs-41-8'><code class='signature'>public string SceneName { get; }</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneReference.cs'>Source, line 41</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneReference-Runtime-SceneFlow-SceneReference-cs-41-8'>Permalink</a></p>
 <p class='comment'>Gets the configured scene name.</p>
@@ -553,11 +659,11 @@ fadeDuration)</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.SceneFlow.SceneTransitionResult-Runtime-SceneFlow-SceneTransitionResult-cs-85-8'><code class='signature'>public static SceneTransitionResult Failed( string destination, SceneTransitionFailure failure, string message, SceneTransitionRequest request)</code><p class='source'><a href='../../../Runtime/SceneFlow/SceneTransitionResult.cs'>Source, line 85</a> · <a href='#api-QuietStatic.Toolkit.SceneFlow.SceneTransitionResult-Runtime-SceneFlow-SceneTransitionResult-cs-85-8'>Permalink</a></p>
 <p class='comment'>Creates a failed result correlated to its request.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/StationSequenceControllerTests.cs#L886-L890'>Stolen &#183; Assets/Tests/Editor/StationSequenceControllerTests.cs, lines 886–890</a></figcaption><pre><code>SceneTransitionResult.Failed(
-    &quot;Office&quot;,
-    SceneTransitionFailure.LoadFailed,
-    &quot;Test load failure.&quot;,
-    request)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DebugTraceTests.cs'>Tests/EditMode/DebugTraceTests.cs, lines 141–145</a></figcaption><pre><code>SceneTransitionResult.Failed(
+    second.TargetSceneName,
+    SceneTransitionFailure.AlreadyTransitioning,
+    &quot;Busy&quot;,
+    second)</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.SceneFlow.SceneTransitionTrigger'><summary><code>SceneTransitionTrigger</code> <span class='source'>QuietStatic.Toolkit.SceneFlow.SceneTransitionTrigger</span></summary><div class='entry'>

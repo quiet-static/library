@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Dialogue</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer'><code>QuietStatic.Toolkit.Dialogue.DialogueEventPlayer</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L306'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 306</a></figcaption><pre><code>assaultDialogue.TryStartDefaultDialogue()</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer'><code>QuietStatic.Toolkit.Dialogue.DialogueEventPlayer</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/FlagTriggeredNPCArrival.cs'>Runtime/Characters/NPC/FlagTriggeredNPCArrival.cs, line 167</a></figcaption><pre><code>dialoguePlayer.StartDialogue();</code></pre></figure></section>
 <section class='guide' id='guide-runtime-dialogue-readme-md'><h1 id='guide-runtime-dialogue-readme-md-dialogue'>Dialogue</h1>
 <p><code>DialogueTree</code> stores branching content, <code>DialogueRunner</code> owns traversal state,
 <code>DialogueManager</code> coordinates the persistent runner with UI, and
@@ -125,7 +125,7 @@ After the final owner releases presentation, the manager presents the current no
 its session is still active. Manage input separately with <code>SuspendInput(owner)</code> and
 <code>ResumeInput(owner)</code> if the interlude also needs to block dialogue input.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueTree.Choice'><summary><code>Choice</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueTree.Choice</span></summary><div class='entry'>
 <code class='signature'>public class Choice</code>
 <p class='source'><a href='../../../Runtime/Dialogue/DialogueTree.cs'>Runtime/Dialogue/DialogueTree.cs, line 26</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTree.Choice'>Permalink</a></p>
@@ -143,104 +143,222 @@ its session is still active. Manage input separately with <code>SuspendInput(own
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.IsAvailable(flagManager);</code></pre></figure>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager.ChoiceSelectedEvent'><summary><code>ChoiceSelectedEvent</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueUIManager.ChoiceSelectedEvent</span></summary><div class='entry'>
+<code class='signature'>public class ChoiceSelectedEvent : UnityEvent&lt;int&gt;</code>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Runtime/Dialogue/DialogueUIManager.cs, line 43</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager.ChoiceSelectedEvent'>Permalink</a></p>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueContextCondition'><summary><code>DialogueContextCondition</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueContextCondition</span></summary><div class='entry'>
+<code class='signature'>public abstract class DialogueContextCondition : ScriptableObject</code>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueContextCondition.cs'>Runtime/Dialogue/DialogueContextCondition.cs, line 7</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueContextCondition'>Permalink</a></p>
+<p class='comment'>A reusable condition that reads live player state for dialogue selection.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueContextCondition-Runtime-Dialogue-DialogueContextCondition-cs-17-8'><code class='signature'>public abstract bool IsMet(GameObject player, Interactor interactor)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueContextCondition.cs'>Source, line 17</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueContextCondition-Runtime-Dialogue-DialogueContextCondition-cs-17-8'>Permalink</a></p>
+<p class='comment'>Checks a condition for the supplied player root.</p>
+<p class='comment'><strong>Remarks</strong> Read gameplay state without modifying it. The resolver may query the condition while displaying an interaction prompt and again when interaction starts.</p>
+<p class='comment'><strong>player</strong> The active player root supplied by the dialogue resolver.</p>
+<p class='comment'><strong>interactor</strong> The source of the interaction, or null for other dialogue starts.</p>
+<p class='comment'><strong>Returns</strong> True if the condition is met. Return false when the required state is unavailable.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.IsMet(player, interactor);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueManager.DialogueEndedEvent'><summary><code>DialogueEndedEvent</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueManager.DialogueEndedEvent</span></summary><div class='entry'>
+<code class='signature'>public class DialogueEndedEvent : UnityEvent&lt;UnityEngine.Object&gt;</code>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Runtime/Dialogue/DialogueManager.cs, line 64</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager.DialogueEndedEvent'>Permalink</a></p>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer'><summary><code>DialogueEventPlayer</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueEventPlayer</span></summary><div class='entry'>
 <code class='signature'>public class DialogueEventPlayer : MonoBehaviour, ICinematicWaitSource</code>
 <p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Runtime/Dialogue/DialogueEventPlayer.cs, line 20</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer'>Permalink</a></p>
 <p class='comment'>Scene-local wrapper for communicating with the persistent DialogueManager. Scene objects and NPCs may supply dialogue context dynamically without holding direct references to the manager in the Systems scene.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-26-8'><code class='signature'>public static bool TriggerStartsEnabled { get; set; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 26</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-26-8'>Permalink</a></p>
-<p class='comment'>Gets or sets whether optional collider triggers may start dialogue. Direct calls to the dialogue start methods are unaffected.</p>
+<p class='comment'>Gets whether optional collider triggers may start dialogue, or sets the authored runtime gate. Checkpoint restoration also suppresses triggers. Explicit dialogue starts are unaffected.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-70-8'><code class='signature'>public event Action&lt;DialogueTree, Transform&gt; DialogueEnded</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 70</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-70-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-81-8'><code class='signature'>public event Action&lt;DialogueTree, Transform&gt; DialogueEnded</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 81</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-81-8'>Permalink</a></p>
 <p class='comment'>Raised when dialogue started by this wrapper ends. Arguments are the ended tree and its speaker.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-73-8'><code class='signature'>public event Action&lt;DialogueTree.Node&gt; NodeChanged</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 73</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-73-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-84-8'><code class='signature'>public event Action&lt;DialogueTree.Node&gt; NodeChanged</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 84</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-84-8'>Permalink</a></p>
 <p class='comment'>Raised for each node presented by this player&#39;s own dialogue session.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-76-8'><code class='signature'>public DialogueTree.Node CurrentNode { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 76</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-76-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-90-8'><code class='signature'>public event Action&lt;DialogueTree.Node, DialogueTree.Choice&gt; ChoiceAccepted</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 90</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-90-8'>Permalink</a></p>
+<p class='comment'>Raised with the source node and accepted option for this player&#39;s session, after the option&#39;s flags are set and before dialogue advances or ends.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-96-8'><code class='signature'>public DialogueTree.Node CurrentNode { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 96</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-96-8'>Permalink</a></p>
 <p class='comment'>Gets the current node of this player&#39;s active session.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-84-8'><code class='signature'>public bool IsRunning { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 84</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-84-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-104-8'><code class='signature'>public bool IsRunning { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 104</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-104-8'>Permalink</a></p>
 <p class='comment'>Gets whether dialogue started by this wrapper is still active.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-87-8'><code class='signature'>public bool HasTriggered { get; private set; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 87</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-87-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-107-8'><code class='signature'>public bool HasTriggered { get; private set; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 107</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-107-8'>Permalink</a></p>
 <p class='comment'>Gets whether the optional collider trigger has already fired.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-90-8'><code class='signature'>public bool CanStartDialogue { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 90</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-90-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-110-8'><code class='signature'>public bool CanStartDialogue { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 110</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-110-8'>Permalink</a></p>
 <p class='comment'>Gets whether the configured flag requirement currently permits dialogue.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-123-8'><code class='signature'>public void StartDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 123</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-123-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-117-8'><code class='signature'>public void StartDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 117</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-117-8'>Permalink</a></p>
 <p class='comment'>Starts the dialogue configured in this component&#39;s Inspector.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/FlagTriggeredNPCArrival.cs'>Runtime/Characters/NPC/FlagTriggeredNPCArrival.cs, line 167</a></figcaption><pre><code>dialoguePlayer.StartDialogue();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-129-8'><code class='signature'>public void Play()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 129</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-129-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-123-8'><code class='signature'>public void Play()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 123</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-123-8'>Permalink</a></p>
 <p class='comment'>Starts the configured dialogue through the cinematic wait-source contract.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Play();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-138-8'><code class='signature'>public bool TryStartDefaultDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 138</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-138-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-132-8'><code class='signature'>public bool TryStartDefaultDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 132</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-132-8'>Permalink</a></p>
 <p class='comment'>Attempts to start the dialogue configured in this component&#39;s Inspector.</p>
 <p class='comment'><strong>Returns</strong> True when the persistent dialogue manager accepts the dialogue.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L306'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 306</a></figcaption><pre><code>assaultDialogue.TryStartDefaultDialogue()</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.TryStartDefaultDialogue();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-146-8'><code class='signature'>public bool TryStartDialogue( DialogueTree tree, Transform requestedFocusTarget, Transform requestedSpeaker)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 146</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-146-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-137-8'><code class='signature'>public bool TryStartDefaultDialogue(GameObject actor)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 137</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-137-8'>Permalink</a></p>
+<p class='comment'>Starts the configured conversation for the actor that activated a scene event.</p>
+<p class='comment'><strong>actor</strong> The entering actor. Use null to resolve against the registered player.</p>
+<p class='comment'><strong>Returns</strong> True when the dialogue entered its first node.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.TryStartDefaultDialogue(actor);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-149-8'><code class='signature'>public bool TryStartDialogue( DialogueTree tree, Transform requestedFocusTarget, Transform requestedSpeaker)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 149</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-149-8'>Permalink</a></p>
 <p class='comment'>Starts dialogue using context supplied by a scene object or NPC.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L777'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 777</a></figcaption><pre><code>recoveryDialogueStarted=sprayRecoveryDialogue.TryStartDialogue(tree,assaultFocus,dan!=null?dan.transform:null);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 176</a></figcaption><pre><code>eventPlayer.TryStartDialogue(requestedTree, resolvedFocusTarget, transform)</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-188-8'><code class='signature'>public void StopDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 188</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-188-8'>Permalink</a></p>
-<p class='comment'>Stops the active dialogue through the persistent dialogue manager.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L269'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 269</a></figcaption><pre><code>sprayRecoveryDialogue.StopDialogue();</code></pre></figure>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-190-8'><code class='signature'>public void StopDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 190</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-190-8'>Permalink</a></p>
+<p class='comment'>Stops this player&#39;s active dialogue session.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/ColliderDialogueTriggerTests.cs'>Tests/PlayMode/ColliderDialogueTriggerTests.cs, line 74</a></figcaption><pre><code>dialogue.StopDialogue();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-194-8'><code class='signature'>public void AdvanceDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 194</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-194-8'>Permalink</a></p>
-<p class='comment'>Advances the active dialogue to its next linear node.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-196-8'><code class='signature'>public void AdvanceDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 196</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-196-8'>Permalink</a></p>
+<p class='comment'>Advances this player&#39;s active dialogue to its next linear node.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.AdvanceDialogue();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-201-8'><code class='signature'>public void ChooseDialogueOption(int choiceIndex)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 201</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-201-8'>Permalink</a></p>
-<p class='comment'>Selects an option on the active dialogue node.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-203-8'><code class='signature'>public void ChooseDialogueOption(int choiceIndex)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 203</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-203-8'>Permalink</a></p>
+<p class='comment'>Selects an option on this player&#39;s active dialogue node.</p>
 <p class='comment'><strong>choiceIndex</strong> Zero-based choice index.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ChooseDialogueOption(choiceIndex);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-208-8'><code class='signature'>public void SetDefaultDialogue(DialogueTree tree)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 208</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-208-8'>Permalink</a></p>
-<p class='comment'>Changes the dialogue tree used by parameterless start methods and triggers.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-210-8'><code class='signature'>public void SetDefaultDialogue(DialogueTree tree)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 210</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-210-8'>Permalink</a></p>
+<p class='comment'>Changes the fixed tree used by configured starts without a resolver.</p>
 <p class='comment'><strong>tree</strong> New default dialogue tree.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Editor/BetaSequenceAuthoring.cs#L179'>Stolen &#183; Assets/Stolen/Scripts/Editor/BetaSequenceAuthoring.cs, line 179</a></figcaption><pre><code>lead.SetDefaultDialogue(AssetDatabase.LoadAssetAtPath&lt;DialogueTree&gt;(DialogueRoot + &quot;/deduction_true-gun-leadin.asset&quot;));</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/ColliderDialogueTriggerTests.cs'>Tests/PlayMode/ColliderDialogueTriggerTests.cs, line 59</a></figcaption><pre><code>dialogue.SetDefaultDialogue(fixedTree);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-215-8'><code class='signature'>public void SetDefaultFocusTarget(Transform target)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 215</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-215-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-217-8'><code class='signature'>public void SetDefaultFocusTarget(Transform target)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 217</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-217-8'>Permalink</a></p>
 <p class='comment'>Changes the default camera focus target.</p>
 <p class='comment'><strong>target</strong> New default focus target.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetDefaultFocusTarget(target);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-222-8'><code class='signature'>public void SetDefaultSpeaker(Transform source)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 222</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-222-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-224-8'><code class='signature'>public void SetDefaultSpeaker(Transform source)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 224</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-224-8'>Permalink</a></p>
 <p class='comment'>Changes the default speaker transform.</p>
 <p class='comment'><strong>source</strong> New default speaker.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetDefaultSpeaker(source);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-230-8'><code class='signature'>public void ResetTrigger()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 230</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-230-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-232-8'><code class='signature'>public void ResetTrigger()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 232</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-232-8'>Permalink</a></p>
 <p class='comment'>Allows an opt-in one-shot collider trigger to start its dialogue again.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L511'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 511</a></figcaption><pre><code>confrontationDialogue.ResetTrigger();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ResetTrigger();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-236-8'><code class='signature'>public void RestoreTriggered(bool value)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 236</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-236-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-238-8'><code class='signature'>public void RestoreTriggered(bool value)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueEventPlayer.cs'>Source, line 238</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueEventPlayer-Runtime-Dialogue-DialogueEventPlayer-cs-238-8'>Permalink</a></p>
 <p class='comment'>Restores a collider&#39;s one-shot latch without replaying its conversation.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StolenSaveSession.cs#L234'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StolenSaveSession.cs, line 234</a></figcaption><pre><code>dialogue.RestoreTriggered(saved.triggered);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RestoreTriggered(value);</code></pre></figure>
 </div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueManager'><summary><code>DialogueManager</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueManager</span></summary><div class='entry'>
+<code class='signature'>public class DialogueManager : ToolkitSingleton&lt;DialogueManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Runtime/Dialogue/DialogueManager.cs, line 41</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager'>Permalink</a></p>
+<p class='comment'>Coordinates dialogue sessions between scene callers, tree traversal, and UI display.</p>
+<p class='comment'><strong>Remarks</strong> This manager should live in the persistent Systems scene. It is responsible for: - Starting dialogue from a DialogueTree. - Exposing the assigned runner&#39;s active dialogue state. - Passing node data from DialogueRunner to DialogueUIManager. - Forwarding player advance and choice input to DialogueRunner. - Raising high-level dialogue lifecycle events. It is not responsible for: - Storing dialogue content. - Traversing dialogue nodes directly. - Drawing text or buttons directly. - Being referenced directly by scene objects.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-46-8'><code class='signature'>public event Action&lt;UnityEngine.Object, Transform&gt; DialogueStarted</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 46</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-46-8'>Permalink</a></p>
+<p class='comment'>Raised when dialogue begins.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-51-8'><code class='signature'>public event Action&lt;UnityEngine.Object&gt; DialogueEnded</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 51</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-51-8'>Permalink</a></p>
+<p class='comment'>Raised when dialogue ends.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-54-8'><code class='signature'>public event Action&lt;DialogueTree, DialogueTree.Node&gt; NodeChanged</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 54</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-54-8'>Permalink</a></p>
+<p class='comment'>Raised when the active dialogue presents a node, including without a UI.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-57-8'><code class='signature'>public DialogueTree.Node CurrentNode { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 57</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-57-8'>Permalink</a></p>
+<p class='comment'>Gets the currently presented node, or null outside a dialogue.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-87-8'><code class='signature'>public bool IsDialogueActive { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 87</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-87-8'>Permalink</a></p>
+<p class='comment'>Gets whether a dialogue session is currently active.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-93-8'><code class='signature'>public DialogueTree CurrentDialogueTree { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 93</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-93-8'>Permalink</a></p>
+<p class='comment'>Gets the dialogue tree currently being played.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-100-8'><code class='signature'>public void SuspendInput(UnityEngine.Object owner)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 100</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-100-8'>Permalink</a></p>
+<p class='comment'>Temporarily prevents advancing or choosing while a scene presentation owns the dialogue.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SuspendInput(owner);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-103-8'><code class='signature'>public void ResumeInput(UnityEngine.Object owner)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 103</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-103-8'>Permalink</a></p>
+<p class='comment'>Releases a scene presentation&#39;s input claim without changing the active node.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ResumeInput(owner);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-108-8'><code class='signature'>public void SuspendPresentation(UnityEngine.Object owner)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 108</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-108-8'>Permalink</a></p>
+<p class='comment'>Defers node text and hides the current UI while a visual interlude owns presentation.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SuspendPresentation(owner);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-116-8'><code class='signature'>public void ResumePresentation(UnityEngine.Object owner)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 116</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-116-8'>Permalink</a></p>
+<p class='comment'>Starts presenting the current node only after the last visual interlude releases it.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ResumePresentation(owner);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-192-8'><code class='signature'>public bool StartDialogue(DialogueTree dialogueTree, Transform focusTarget = null)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 192</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-192-8'>Permalink</a></p>
+<p class='comment'>Starts a new dialogue session.</p>
+<p class='comment'><strong>dialogueTree</strong> Dialogue tree to play.</p>
+<p class='comment'><strong>focusTarget</strong> Optional world-space target for cameras or other systems.</p>
+<p class='comment'><strong>Returns</strong> True if dialogue started successfully; otherwise, false.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.StartDialogue(dialogueTree, focusTarget);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-242-8'><code class='signature'>public void AdvanceDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 242</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-242-8'>Permalink</a></p>
+<p class='comment'>Advances the active dialogue to the next node.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueRunnerIntegrationTests.cs'>Tests/PlayMode/DialogueRunnerIntegrationTests.cs, line 144</a></figcaption><pre><code>manager.AdvanceDialogue();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-257-8'><code class='signature'>public void ChooseDialogueOption(int choiceIndex)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 257</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-257-8'>Permalink</a></p>
+<p class='comment'>Chooses a response option from the active dialogue node.</p>
+<p class='comment'><strong>choiceIndex</strong> Index of the selected choice.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueRunnerIntegrationTests.cs'>Tests/PlayMode/DialogueRunnerIntegrationTests.cs, line 281</a></figcaption><pre><code>manager.ChooseDialogueOption(-1);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-272-8'><code class='signature'>public bool StopDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Source, line 272</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager-Runtime-Dialogue-DialogueManager-cs-272-8'>Permalink</a></p>
+<p class='comment'>Stops the active dialogue session.</p>
+<p class='comment'><strong>Returns</strong> True if a dialogue was stopped; otherwise, false.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/ContextualDialogueInteractionTests.cs'>Tests/PlayMode/ContextualDialogueInteractionTests.cs, line 93</a></figcaption><pre><code>manager.StopDialogue();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueNPCReaction'><summary><code>DialogueNPCReaction</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueNPCReaction</span></summary><div class='entry'>
+<code class='signature'>public sealed class DialogueNPCReaction : MonoBehaviour</code>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueNPCReaction.cs'>Runtime/Dialogue/DialogueNPCReaction.cs, line 7</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueNPCReaction'>Permalink</a></p>
+<p class='comment'>Applies scene-authored NPC presentation for sessions started by this dialogue player.</p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule'><summary><code>DialogueRule</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule</span></summary><div class='entry'>
 <code class='signature'>public sealed class DialogueRule</code>
-<p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Runtime/Dialogue/DialogueTreeResolver.cs, line 14</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Runtime/Dialogue/DialogueTreeResolver.cs, line 25</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule'>Permalink</a></p>
 <p class='comment'>One ordered conversation and its availability conditions.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-30-12'><code class='signature'>public string Label { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 30</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-30-12'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-44-12'><code class='signature'>public string Label { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 44</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-44-12'>Permalink</a></p>
 <p class='comment'>Gets the authoring label.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-32-12'><code class='signature'>public DialogueTree Tree { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 32</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-32-12'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-46-12'><code class='signature'>public DialogueTree Tree { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 46</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-46-12'>Permalink</a></p>
 <p class='comment'>Gets the candidate tree.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-34-12'><code class='signature'>public FlagRequirement Requirement { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 34</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-34-12'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-48-12'><code class='signature'>public FlagRequirement Requirement { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 48</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-48-12'>Permalink</a></p>
 <p class='comment'>Gets the required condition.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-36-12'><code class='signature'>public FlagRequirement BlockingRequirement { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 36</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-36-12'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-50-12'><code class='signature'>public FlagRequirement BlockingRequirement { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 50</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-50-12'>Permalink</a></p>
 <p class='comment'>Gets the condition that prevents selection.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-39-12'><code class='signature'>public bool IsAvailable(FlagManager flags = null)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 39</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-39-12'>Permalink</a></p>
-<p class='comment'>Evaluates this rule without changing story flags.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-52-12'><code class='signature'>public IReadOnlyList&lt;DialogueContextCondition&gt; ContextConditions { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 52</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-52-12'>Permalink</a></p>
+<p class='comment'>Gets the live player conditions required for selection.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-56-12'><code class='signature'>public bool IsAvailable(FlagManager flags = null)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 56</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-56-12'>Permalink</a></p>
+<p class='comment'>Evaluates this rule against current flags and the registered player.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.IsAvailable(flags);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-63-12'><code class='signature'>public DialogueRuleStatus Evaluate( Func&lt;FlagRequirement, bool&gt; isRequirementMet, Func&lt;DialogueContextCondition, bool&gt; isContextMet)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 63</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRule-Runtime-Dialogue-DialogueTreeResolver-cs-63-12'>Permalink</a></p>
+<p class='comment'>Evaluates the rule against supplied values, such as an editor simulation.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.Evaluate(isRequirementMet, isContextMet);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus'><summary><code>DialogueRuleStatus</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus</span></summary><div class='entry'>
+<code class='signature'>public enum DialogueRuleStatus</code>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Runtime/Dialogue/DialogueTreeResolver.cs, line 15</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus'>Permalink</a></p>
+<p class='comment'>The outcome of evaluating one dialogue rule.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-17-12'><code class='signature'>MissingTree</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 17</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-17-12'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-18-12'><code class='signature'>RequiredFlagsUnmet</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 18</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-18-12'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-19-12'><code class='signature'>BlockedByFlags</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 19</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-19-12'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-20-12'><code class='signature'>ContextUnmet</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 20</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-20-12'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-21-12'><code class='signature'>Available</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 21</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver.DialogueRuleStatus-Runtime-Dialogue-DialogueTreeResolver-cs-21-12'>Permalink</a></p>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner'><summary><code>DialogueRunner</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueRunner</span></summary><div class='entry'>
@@ -256,52 +374,61 @@ its session is still active. Manage input separately with <code>SuspendInput(own
 <div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-43-8'><code class='signature'>public event Action&lt;DialogueRunner&gt; DialogueEnded</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 43</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-43-8'>Permalink</a></p>
 <p class='comment'>Raised whenever any DialogueRunner ends.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-65-8'><code class='signature'>public DialogueTree.Node CurrentNode { get; private set; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 65</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-65-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-67-8'><code class='signature'>public DialogueTree.Node CurrentNode { get; private set; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 67</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-67-8'>Permalink</a></p>
 <p class='comment'>Gets the dialogue node currently being presented.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-68-8'><code class='signature'>public DialogueTree Tree { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 68</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-68-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-70-8'><code class='signature'>public DialogueTree Tree { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 70</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-70-8'>Permalink</a></p>
 <p class='comment'>Gets the dialogue tree currently assigned to this runner.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-73-8'><code class='signature'>public bool IsRunning { get; private set; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 73</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-73-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-75-8'><code class='signature'>public bool IsRunning { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 75</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-75-8'>Permalink</a></p>
 <p class='comment'>Gets whether this runner is currently traversing dialogue.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-76-8'><code class='signature'>public int AvailableChoiceCount { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 76</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-76-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-80-8'><code class='signature'>public int AvailableChoiceCount { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 80</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-80-8'>Permalink</a></p>
 <p class='comment'>Number of choices currently visible under active flag state.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-99-8'><code class='signature'>public void SetTree(DialogueTree tree)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 99</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-99-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-104-8'><code class='signature'>public void SetTree(DialogueTree tree)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 104</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-104-8'>Permalink</a></p>
 <p class='comment'>Assigns the dialogue tree this runner should traverse.</p>
 <p class='comment'><strong>tree</strong> Dialogue tree to assign.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/DialogueJsonImporterTests.cs#L103'>Stolen &#183; Assets/Tests/Editor/DialogueJsonImporterTests.cs, line 103</a></figcaption><pre><code>runner.SetTree(first);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueRunnerIntegrationTests.cs'>Tests/PlayMode/DialogueRunnerIntegrationTests.cs, line 76</a></figcaption><pre><code>runner.SetTree(tree);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-107-8'><code class='signature'>public void StartDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 107</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-107-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-112-8'><code class='signature'>public void StartDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 112</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-112-8'>Permalink</a></p>
 <p class='comment'>Starts the assigned dialogue tree from its configured start node.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/DialogueJsonImporterTests.cs#L104'>Stolen &#183; Assets/Tests/Editor/DialogueJsonImporterTests.cs, line 104</a></figcaption><pre><code>runner.StartDialogue();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueRunnerIntegrationTests.cs'>Tests/PlayMode/DialogueRunnerIntegrationTests.cs, line 87</a></figcaption><pre><code>runner.StartDialogue();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-125-8'><code class='signature'>public void Play()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 125</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-125-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-134-8'><code class='signature'>public void Play()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 134</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-134-8'>Permalink</a></p>
 <p class='comment'>Starts dialogue through the generic cinematic wait-source contract.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Play();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-133-8'><code class='signature'>public void Advance()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 133</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-133-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-142-8'><code class='signature'>public void Advance()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 142</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-142-8'>Permalink</a></p>
 <p class='comment'>Advances from the current node using the node&#39;s default flow.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/DialogueFlowContentTests.cs#L84'>Stolen &#183; Assets/Tests/Editor/DialogueFlowContentTests.cs, line 84</a></figcaption><pre><code>runner.Advance();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueRunnerIntegrationTests.cs'>Tests/PlayMode/DialogueRunnerIntegrationTests.cs, line 89</a></figcaption><pre><code>runner.Advance();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-152-8'><code class='signature'>public void Choose(int choiceIndex)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 152</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-152-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-161-8'><code class='signature'>public void Choose(int choiceIndex)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 161</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-161-8'>Permalink</a></p>
 <p class='comment'>Selects a choice from the current node.</p>
 <p class='comment'><strong>choiceIndex</strong> Index of the selected choice.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/DialogueJsonImporterTests.cs#L106'>Stolen &#183; Assets/Tests/Editor/DialogueJsonImporterTests.cs, line 106</a></figcaption><pre><code>runner.Choose(0);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueRunnerIntegrationTests.cs'>Tests/PlayMode/DialogueRunnerIntegrationTests.cs, line 88</a></figcaption><pre><code>runner.Choose(0);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-166-8'><code class='signature'>public void ChooseAvailable(int visibleChoiceIndex)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 166</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-166-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-194-8'><code class='signature'>public void ChooseAvailable(int visibleChoiceIndex)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 194</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-194-8'>Permalink</a></p>
 <p class='comment'>Selects by visible UI index and maps back to authored choice order.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/DialogueFlowContentTests.cs#L82'>Stolen &#183; Assets/Tests/Editor/DialogueFlowContentTests.cs, line 82</a></figcaption><pre><code>runner.ChooseAvailable(0);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Dialogue/DialogueManager.cs'>Runtime/Dialogue/DialogueManager.cs, line 265</a></figcaption><pre><code>dialogueRunner.ChooseAvailable(choiceIndex);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-175-8'><code class='signature'>public string[] GetAvailableChoiceTexts()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 175</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-175-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-203-8'><code class='signature'>public string[] GetAvailableChoiceTexts()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 203</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-203-8'>Permalink</a></p>
 <p class='comment'>Gets labels for choices currently available.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/DialogueFlowContentTests.cs#L81'>Stolen &#183; Assets/Tests/Editor/DialogueFlowContentTests.cs, line 81</a></figcaption><pre><code>Assert.AreEqual(&quot;Continue&quot;, runner.GetAvailableChoiceTexts()[0], node.id);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Dialogue/DialogueManager.cs'>Runtime/Dialogue/DialogueManager.cs, lines 334–339</a></figcaption><pre><code>dialogueUIManager.ShowChoices(
+    node.speaker,
+    node.line,
+    dialogueRunner.GetAvailableChoiceTexts(),
+    node.presentationTags
+);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-188-8'><code class='signature'>public void EndDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 188</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-188-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-216-8'><code class='signature'>public void EndDialogue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueRunner.cs'>Source, line 216</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueRunner-Runtime-Dialogue-DialogueRunner-cs-216-8'>Permalink</a></p>
 <p class='comment'>Ends the current dialogue traversal.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/DialogueManager.cs'>Runtime/Managers/DialogueManager.cs, line 276</a></figcaption><pre><code>dialogueRunner.EndDialogue();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Dialogue/DialogueManager.cs'>Runtime/Dialogue/DialogueManager.cs, line 175</a></figcaption><pre><code>dialogueRunner.EndDialogue();</code></pre></figure>
 </div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueManager.DialogueStartedEvent'><summary><code>DialogueStartedEvent</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueManager.DialogueStartedEvent</span></summary><div class='entry'>
+<code class='signature'>public class DialogueStartedEvent : UnityEvent&lt;UnityEngine.Object, Transform&gt;</code>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueManager.cs'>Runtime/Dialogue/DialogueManager.cs, line 59</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueManager.DialogueStartedEvent'>Permalink</a></p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueTree'><summary><code>DialogueTree</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueTree</span></summary><div class='entry'>
 <code class='signature'>public class DialogueTree : ScriptableObject</code>
@@ -329,17 +456,95 @@ its session is still active. Manage input separately with <code>SuspendInput(own
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver'><summary><code>DialogueTreeResolver</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueTreeResolver</span></summary><div class='entry'>
 <code class='signature'>public sealed class DialogueTreeResolver : MonoBehaviour</code>
-<p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Runtime/Dialogue/DialogueTreeResolver.cs, line 9</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver'>Permalink</a></p>
-<p class='comment'>Selects a dialogue tree from current story flags without starting or consuming it.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-53-8'><code class='signature'>public IReadOnlyList&lt;DialogueRule&gt; Rules { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 53</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-53-8'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Runtime/Dialogue/DialogueTreeResolver.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver'>Permalink</a></p>
+<p class='comment'>Selects a dialogue tree from story flags and live player conditions.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-110-8'><code class='signature'>public IReadOnlyList&lt;DialogueRule&gt; Rules { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 110</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-110-8'>Permalink</a></p>
 <p class='comment'>Gets the ordered authoring rules.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-55-8'><code class='signature'>public DialogueTree FallbackTree { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 55</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-55-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-112-8'><code class='signature'>public DialogueTree FallbackTree { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 112</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-112-8'>Permalink</a></p>
 <p class='comment'>Gets the optional fallback.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-58-8'><code class='signature'>public bool TryResolve(out DialogueTree tree, FlagManager flags = null)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 58</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-58-8'>Permalink</a></p>
-<p class='comment'>Finds the first eligible tree using current flags; never mutates progression.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DialogueTreeResolverTests.cs'>Tests/EditMode/DialogueTreeResolverTests.cs, line 41</a></figcaption><pre><code>Assert.That(resolver.TryResolve(out _, flags), Is.False);</code></pre></figure>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-115-8'><code class='signature'>public bool TryResolve(out DialogueTree tree, FlagManager flags = null)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 115</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-115-8'>Permalink</a></p>
+<p class='comment'>Finds the first eligible tree using current flags and the registered player.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DialogueTreeResolverTests.cs'>Tests/EditMode/DialogueTreeResolverTests.cs, line 45</a></figcaption><pre><code>Assert.That(resolver.TryResolve(out _, flags), Is.False);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-123-8'><code class='signature'>public bool TryResolve(out DialogueTree tree, FlagManager flags, GameObject player, Interactor interactor = null)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTreeResolver.cs'>Source, line 123</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTreeResolver-Runtime-Dialogue-DialogueTreeResolver-cs-123-8'>Permalink</a></p>
+<p class='comment'>Finds the first eligible tree using current flags and the supplied player.</p>
+<p class='comment'><strong>tree</strong> The selected tree, or null when no rule matches and there is no fallback.</p>
+<p class='comment'><strong>flags</strong> The active flag manager when null.</p>
+<p class='comment'><strong>player</strong> The player root to evaluate, or null to use the actor or registered player.</p>
+<p class='comment'><strong>interactor</strong> The source of the interaction, when available.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 163</a></figcaption><pre><code>return dialogueResolver.TryResolve(out tree, null, interactor != null ? interactor.Actor : null, interactor);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager'><summary><code>DialogueUIManager</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueUIManager</span></summary><div class='entry'>
+<code class='signature'>public class DialogueUIManager : ToolkitSingleton&lt;DialogueUIManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Runtime/Dialogue/DialogueUIManager.cs, line 31</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager'>Permalink</a></p>
+<p class='comment'>Displays dialogue text and response choices.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-36-8'><code class='signature'>public event Action&lt;int&gt; OnChoiceSelected</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 36</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-36-8'>Permalink</a></p>
+<p class='comment'>Raised when the player selects a dialogue choice.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-41-8'><code class='signature'>public event Action OnAdvanceRequested</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 41</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-41-8'>Permalink</a></p>
+<p class='comment'>Raised when the player requests that a linear dialogue line advance.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-108-8'><code class='signature'>public bool IsVisible { get; private set; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 108</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-108-8'>Permalink</a></p>
+<p class='comment'>Gets whether the dialogue UI is currently visible.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-111-8'><code class='signature'>public Canvas PresentationCanvas { get; }</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 111</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-111-8'>Permalink</a></p>
+<p class='comment'>Gets the authored dialogue canvas for temporary scene presentation effects.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-165-8'><code class='signature'>public void ShowLine(string speakerName, string dialogueText, string[] presentationTags = null)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 165</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-165-8'>Permalink</a></p>
+<p class='comment'>Shows a dialogue line without response choices.</p>
+<p class='comment'><strong>speakerName</strong> Speaker name to display.</p>
+<p class='comment'><strong>dialogueText</strong> Dialogue body text to display.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Dialogue/DialogueManager.cs'>Runtime/Dialogue/DialogueManager.cs, lines 343–347</a></figcaption><pre><code>dialogueUIManager.ShowLine(
+    node.speaker,
+    node.line,
+    node.presentationTags
+);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-185-8'><code class='signature'>public void ShowChoices( string speakerName, string dialogueText, string[] choices, string[] presentationTags = null )</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 185</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-185-8'>Permalink</a></p>
+<p class='comment'>Shows a dialogue line with response choices.</p>
+<p class='comment'><strong>speakerName</strong> Speaker name to display.</p>
+<p class='comment'><strong>dialogueText</strong> Dialogue body text to display.</p>
+<p class='comment'><strong>choices</strong> Choice labels to display.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Dialogue/DialogueManager.cs'>Runtime/Dialogue/DialogueManager.cs, lines 334–339</a></figcaption><pre><code>dialogueUIManager.ShowChoices(
+    node.speaker,
+    node.line,
+    dialogueRunner.GetAvailableChoiceTexts(),
+    node.presentationTags
+);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-208-8'><code class='signature'>public void ShowDialogueUI()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 208</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-208-8'>Permalink</a></p>
+<p class='comment'>Shows the dialogue UI.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/PauseManagerPlayModeTests.cs'>Tests/PlayMode/PauseManagerPlayModeTests.cs, line 169</a></figcaption><pre><code>dialogue.ShowDialogueUI();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-216-8'><code class='signature'>public void HideDialogueUI()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 216</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-216-8'>Permalink</a></p>
+<p class='comment'>Hides the dialogue UI and clears current text.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueUIControlStateTests.cs'>Tests/PlayMode/DialogueUIControlStateTests.cs, line 81</a></figcaption><pre><code>manager.HideDialogueUI();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-225-8'><code class='signature'>public void ClearDialogueUI()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 225</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-225-8'>Permalink</a></p>
+<p class='comment'>Clears all dialogue text and hides choices.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ClearDialogueUI();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-250-8'><code class='signature'>public void SetSpeakerName(string speakerName)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 250</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-250-8'>Permalink</a></p>
+<p class='comment'>Updates the speaker name label.</p>
+<p class='comment'><strong>speakerName</strong> Speaker name to display.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetSpeakerName(speakerName);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-281-8'><code class='signature'>public void SetChoiceTexts(string[] choices)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 281</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-281-8'>Permalink</a></p>
+<p class='comment'>Displays and labels the available choice buttons.</p>
+<p class='comment'><strong>choices</strong> Choice labels to display, or null to hide all choices.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetChoiceTexts(choices);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-314-8'><code class='signature'>public void SelectChoice(int choiceIndex)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 314</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-314-8'>Permalink</a></p>
+<p class='comment'>Selects a response choice by index.</p>
+<p class='comment'><strong>choiceIndex</strong> Index of the selected choice.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SelectChoice(choiceIndex);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-354-8'><code class='signature'>public void Continue()</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueUIManager.cs'>Source, line 354</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueUIManager-Runtime-Dialogue-DialogueUIManager-cs-354-8'>Permalink</a></p>
+<p class='comment'>Requests advancement from a dialogue node without response choices.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Continue();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Dialogue.DialogueTree.Node'><summary><code>Node</code> <span class='source'>QuietStatic.Toolkit.Dialogue.DialogueTree.Node</span></summary><div class='entry'>
@@ -375,6 +580,14 @@ its session is still active. Manage input separately with <code>SuspendInput(own
 <div class='member' id='api-QuietStatic.Toolkit.Dialogue.DialogueTree.Node-Runtime-Dialogue-DialogueTree-cs-129-12'><code class='signature'>public int[] GetAvailableChoiceIndexes(FlagManager flagManager = null)</code><p class='source'><a href='../../../Runtime/Dialogue/DialogueTree.cs'>Source, line 129</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.DialogueTree.Node-Runtime-Dialogue-DialogueTree-cs-129-12'>Permalink</a></p>
 <p class='comment'>Gets authored indexes for choices currently available.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.GetAvailableChoiceIndexes(flagManager);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Dialogue.PlayerHoldingObjectDialogueCondition'><summary><code>PlayerHoldingObjectDialogueCondition</code> <span class='source'>QuietStatic.Toolkit.Dialogue.PlayerHoldingObjectDialogueCondition</span></summary><div class='entry'>
+<code class='signature'>public sealed class PlayerHoldingObjectDialogueCondition : DialogueContextCondition</code>
+<p class='source'><a href='../../../Runtime/Dialogue/PlayerHoldingObjectDialogueCondition.cs'>Runtime/Dialogue/PlayerHoldingObjectDialogueCondition.cs, line 7</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.PlayerHoldingObjectDialogueCondition'>Permalink</a></p>
+<p class='comment'>Checks whether the player&#39;s interactor is carrying a grabbable object.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Dialogue.PlayerHoldingObjectDialogueCondition-Runtime-Dialogue-PlayerHoldingObjectDialogueCondition-cs-16-8'><code class='signature'>public override bool IsMet(GameObject player, Interactor interactor)</code><p class='source'><a href='../../../Runtime/Dialogue/PlayerHoldingObjectDialogueCondition.cs'>Source, line 16</a> · <a href='#api-QuietStatic.Toolkit.Dialogue.PlayerHoldingObjectDialogueCondition-Runtime-Dialogue-PlayerHoldingObjectDialogueCondition-cs-16-8'>Permalink</a></p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/GrabbablePlayModeTests.cs'>Tests/PlayMode/GrabbablePlayModeTests.cs, line 87</a></figcaption><pre><code>Assert.That(condition.IsMet(playerRoot, null), Is.False);</code></pre></figure>
 </div>
 </div></details>
 </section>

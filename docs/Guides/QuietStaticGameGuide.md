@@ -9,14 +9,8 @@ The final section uses **Stolen** as a concrete case study. It describes the pro
 current scene architecture and GameObjects, explains why they are arranged that way,
 and separates working setup from content that is prepared but not yet connected.
 
-Links to Stolen-specific guides require the sibling `libraries/stolen` checkout;
-those guides are not included in the standalone toolkit package.
-
-This guide was verified against the toolkit and Stolen workspace on **August 31,
-2026**. The package is still evolving. When this guide and an Inspector tooltip
-disagree, inspect the current component source and serialized configuration first; a
-few older setup documents describe intended behavior that is not present in the current
-runtime.
+The Stolen examples are a case study in composing the toolkit. Project-specific
+details and their source material are maintained in the Stolen repository.
 
 ## Contents
 
@@ -168,7 +162,7 @@ components.
 
 ### 4.2 Run the executable sample; adapt composition references
 
-Choose **Tools > Quiet Static > Samples > Import and Open Executable Example**. The
+Choose **Quiet Static > Setup > Import and Open Executable Example**. The
 command imports **Executable Toolkit Example** if needed, places its Bootstrap,
 persistent Systems/UI, and Content scenes first in Build Settings, and opens the
 bootstrap scene. Press Play and click **Inspect sample** to complete its flag-driven
@@ -774,7 +768,7 @@ props that should produce one brief observation. It sits beside an `Interactable
 sends its text through `InteractionUIChannel` after a successful inspection. It does
 not create dialogue state, set flags, or participate in objectives.
 
-Open **Tools > Quiet Static > Workspace** and choose **Scene Tools > Clutter Interactables**. Select one or more
+Open **Quiet Static > Authoring > Workspace** and choose **Scene Tools > Clutter Interactables**. Select one or more
 scene objects and run **Set Up Selected Objects as Clutter Interactables**. The tool
 adds or repairs the normal target, highlight, trigger collider, interaction layer,
 channel, and flavor component. Review generated collider bounds around unusual art.
@@ -972,8 +966,7 @@ or arbitrary per-node command list. Keep localized/voiced presentation in a deli
 project integration, and use node flags, manager events, or cinematic cues for the
 supported side effects rather than encoding commands into display text.
 
-The package provides Dialogue **Graph** and **Browse** views through **Tools > Quiet Static >
-Workspace**. A versioned JSON importer is available through **Assets > Quiet Static > Import
+The package provides Dialogue **Graph** and **Browse** views through **Quiet Static > Authoring > Workspace**. A versioned JSON importer is available through **Assets > Quiet Static > Import
 Dialogue JSON**; select the source JSON before running it. Keep the source JSON beside or near
 the generated asset so future edits have an obvious source of truth.
 
@@ -1178,8 +1171,8 @@ deduction notes for remaining outcome presentation work.
 
 Further reading: [objectives](../../Runtime/Objectives/README.md),
 [narrative sequences](../../Runtime/Narrative/README.md),
-[deductions](../../Runtime/Deductions/Deductions/README.md), and
-Stolen's [deductions notes](../../../stolen/Docs/architecture/Deductions.md).
+[deductions](../../Runtime/Deductions/README.md), and
+Stolen's [deductions notes](https://github.com/quiet-static/stolen/blob/main/Docs/architecture/Deductions.md).
 
 ## 12. Readables
 
@@ -1500,7 +1493,7 @@ handler. Because its current implementation uses `Time.deltaTime`, ensure time s
 
 Further reading: [cinematics module](../../Runtime/Cinematics/README.md),
 [cinematics and readables setup](Runtime/CinematicsAndReadablesSetup.md),
-and Stolen's [cinematic scene guide](../../../stolen/Docs/architecture/Cinematics.md).
+and Stolen's [cinematic scene guide](https://github.com/quiet-static/stolen/blob/main/Docs/architecture/Cinematics.md).
 
 ## 15. NPCs and NavMesh behavior
 
@@ -1823,7 +1816,7 @@ continually restart or replace each other's clip.
 ### 19.2 Jumpscare composition
 
 Start from `Runtime/Jumpscare/Prefabs/CustomJumpscare.prefab` or use
-**Build Custom Jumpscare Prefab** in **Tools > Quiet Static > Project Setup**. Make a project variant.
+**Build Custom Jumpscare Prefab** in **Quiet Static > Setup > Project Setup**. Make a project variant.
 
 ```text
 Hallway Scare
@@ -2061,21 +2054,21 @@ messages.
 
 Stolen adds a richer F3 dashboard with performance metrics, `DebugEventMonitor`, the
 bounded `DebugTrace`, and teleport-area support; see section 26 and
-[Stolen debug tools](../../../stolen/Docs/architecture/DebugTools.md).
+[Stolen debug tools](https://github.com/quiet-static/stolen/blob/main/Docs/architecture/DebugTools.md).
 
 ### 21.4 Editor tools
 
 The task-oriented package entry points are:
 
-- **Tools > Quiet Static > Workspace**: content catalogs, Dialogue and Scene Flow graphs,
+- **Quiet Static > Authoring > Workspace**: content catalogs, Dialogue and Scene Flow graphs,
   validation Problems, narrative transfer, interactions, cutscenes, and communication diagnostics.
   Its **Scene Content** tab filters interactions and dialogue references by loaded scene
   or GameObject subtree, while the **Clutter** toolbar action authors optional flavor text;
-- **Tools > Quiet Static > Validate Project**: opens the Workspace Problems tab;
-- **Tools > Quiet Static > Project Setup**: scene-flow setup and optional maintained generators;
-- **Tools > Quiet Static > Debug Dashboard** opens the toolkit's runtime debug surface.
-  Stolen also adds **Play Mode Isolation** in its project;
-- **Tools > Quiet Static > Asset Utilities > Materials**: bulk material creation and
+- **Quiet Static > Validation > Validate Project**: opens the Workspace Problems tab;
+- **Quiet Static > Setup > Project Setup**: scene-flow setup and optional maintained generators;
+- **Quiet Static > Debugging > Create Debug Dashboard** adds the runtime debug surface to the scene.
+  Stolen has its own **Stolen > Development > Play Mode Isolation** command;
+- **Quiet Static > Utilities > Materials**: bulk material creation and
   embedded-material extraction/remapping;
 - **Assets > Quiet Static**: selection-specific narrative JSON import/export.
 
@@ -2343,7 +2336,7 @@ system's implementation or unusual configuration.
 - [Toolkit README](../../README.md)
 - [Guide index](README.md)
 - [Runtime module index](../../Runtime/README.md)
-- [Known gap audit](CodebaseGapAudit.md)
+- [Architecture and development](ArchitectureAndDevelopment.md)
 - [Common component recipes](Runtime/CommonComponentRecipes.md)
 - [Narrative and validation editor tools](Editor/NarrativeAndValidationTools.md)
 
@@ -2369,7 +2362,7 @@ system's implementation or unusual configuration.
 - [Cinematics](../../Runtime/Cinematics/README.md)
 - [Core/game state](../../Runtime/Core/README.md)
 - [Game logging API](../index.html#api-QuietStatic.GameLogger)
-- [Deductions](../../Runtime/Deductions/Deductions/README.md)
+- [Deductions](../../Runtime/Deductions/README.md)
 - [Dialogue](../../Runtime/Dialogue/README.md)
 - [Cross-scene events](../../Runtime/Event/README.md)
 - [Flags](../../Runtime/Flags/README.md)
@@ -2426,7 +2419,7 @@ Cross-scene player activities communicate through `PlayerActivityChannel`, inclu
 interaction state. Scoped deduction UI claims presentation through
 `DeductionUIPresentationChannel` and restores ordinary dialogue layout on release.
 
-Use **Tools > Quiet Static > Workspace** for content, graph, interaction, cutscene, and
+Use **Quiet Static > Authoring > Workspace** for content, graph, interaction, cutscene, and
 communication tooling. Use **Validate Project** for the combined release-facing problems
 view and **Project Setup** for maintained setup/generator actions. Historical project repair
 commands have been retired; committed scenes and assets are authoritative. Release preflight

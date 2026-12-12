@@ -84,9 +84,10 @@
   <main>
 <h1>Runtime / Event</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.CrossSceneChannelSubscription-1'><code>QuietStatic.CrossSceneChannelSubscription-1</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/GameOverPresenter.cs#L57-L59'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/GameOverPresenter.cs, lines 57–59</a></figcaption><pre><code>new CrossSceneChannelSubscription&lt;GameOverPresentationChannel&gt;(
-Subscribe,
-Unsubscribe)</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.CrossSceneChannelSubscription-1'><code>QuietStatic.CrossSceneChannelSubscription-1</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/RequestChannelTests.cs'>Tests/EditMode/RequestChannelTests.cs, lines 206–209</a></figcaption><pre><code>var subscription =
+    new CrossSceneChannelSubscription&lt;InteractionUIChannel&gt;(
+        channel =&gt; channel.CommandRequested += receiver,
+        channel =&gt; channel.CommandRequested -= receiver);</code></pre></figure></section>
 <section class='guide' id='guide-runtime-event-readme-md'><h1 id='guide-runtime-event-readme-md-cross-scene-commands'>Cross-scene commands</h1>
 <p>Commands and notifications have different ownership:</p>
 <ul>
@@ -106,7 +107,7 @@ always detaches from the exact asset previously subscribed.</p>
 <p>Command receivers consume the typed command stream; lifecycle notifications remain
 separate observation events.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.CrossSceneChannelSubscription-1'><summary><code>CrossSceneChannelSubscription</code> <span class='source'>QuietStatic.CrossSceneChannelSubscription-1</span></summary><div class='entry'>
 <code class='signature'>public sealed class CrossSceneChannelSubscription&lt;TChannel&gt; where TChannel : CrossSceneCommandChannel</code>
 <p class='source'><a href='../../../Runtime/Event/CrossSceneCommandChannel.cs'>Runtime/Event/CrossSceneCommandChannel.cs, line 107</a> · <a href='#api-QuietStatic.CrossSceneChannelSubscription-1'>Permalink</a></p>
@@ -114,20 +115,21 @@ separate observation events.</p>
 <p class='comment'><strong>TChannel</strong> Concrete channel asset type.</p>
 <div class='member' id='api-QuietStatic.CrossSceneChannelSubscription-1-Runtime-Event-CrossSceneCommandChannel-cs-115-8'><code class='signature'>public CrossSceneChannelSubscription( Action&lt;TChannel&gt; subscribe, Action&lt;TChannel&gt; unsubscribe)</code><p class='source'><a href='../../../Runtime/Event/CrossSceneCommandChannel.cs'>Source, line 115</a> · <a href='#api-QuietStatic.CrossSceneChannelSubscription-1-Runtime-Event-CrossSceneCommandChannel-cs-115-8'>Permalink</a></p>
 <p class='comment'>Creates a tracked subscription using the supplied callbacks.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/GameOverPresenter.cs#L57-L59'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/GameOverPresenter.cs, lines 57–59</a></figcaption><pre><code>new CrossSceneChannelSubscription&lt;GameOverPresentationChannel&gt;(
-Subscribe,
-Unsubscribe)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/RequestChannelTests.cs'>Tests/EditMode/RequestChannelTests.cs, lines 206–209</a></figcaption><pre><code>var subscription =
+    new CrossSceneChannelSubscription&lt;InteractionUIChannel&gt;(
+        channel =&gt; channel.CommandRequested += receiver,
+        channel =&gt; channel.CommandRequested -= receiver);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.CrossSceneChannelSubscription-1-Runtime-Event-CrossSceneCommandChannel-cs-126-8'><code class='signature'>public TChannel Channel { get; }</code><p class='source'><a href='../../../Runtime/Event/CrossSceneCommandChannel.cs'>Source, line 126</a> · <a href='#api-QuietStatic.CrossSceneChannelSubscription-1-Runtime-Event-CrossSceneCommandChannel-cs-126-8'>Permalink</a></p>
 <p class='comment'>The channel currently subscribed, or null.</p>
 </div>
 <div class='member' id='api-QuietStatic.CrossSceneChannelSubscription-1-Runtime-Event-CrossSceneCommandChannel-cs-129-8'><code class='signature'>public void Bind(TChannel value)</code><p class='source'><a href='../../../Runtime/Event/CrossSceneCommandChannel.cs'>Source, line 129</a> · <a href='#api-QuietStatic.CrossSceneChannelSubscription-1-Runtime-Event-CrossSceneCommandChannel-cs-129-8'>Permalink</a></p>
 <p class='comment'>Moves the subscription to a new channel.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/GameOverPresenter.cs#L74'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/GameOverPresenter.cs, line 74</a></figcaption><pre><code>Subscription.Bind(requestChannel);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/RequestChannelTests.cs'>Tests/EditMode/RequestChannelTests.cs, line 211</a></figcaption><pre><code>subscription.Bind(first);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.CrossSceneChannelSubscription-1-Runtime-Event-CrossSceneCommandChannel-cs-147-8'><code class='signature'>public void Unbind()</code><p class='source'><a href='../../../Runtime/Event/CrossSceneCommandChannel.cs'>Source, line 147</a> · <a href='#api-QuietStatic.CrossSceneChannelSubscription-1-Runtime-Event-CrossSceneCommandChannel-cs-147-8'>Permalink</a></p>
 <p class='comment'>Removes callbacks from the channel that was actually subscribed.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/GameOverPresenter.cs#L94'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/GameOverPresenter.cs, line 94</a></figcaption><pre><code>Subscription.Unbind();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/RequestChannelTests.cs'>Tests/EditMode/RequestChannelTests.cs, line 216</a></figcaption><pre><code>subscription.Unbind();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.CrossSceneCommandChannel'><summary><code>CrossSceneCommandChannel</code> <span class='source'>QuietStatic.CrossSceneCommandChannel</span></summary><div class='entry'>

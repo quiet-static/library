@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Settings</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Settings.SettingsMenuView'><code>QuietStatic.Toolkit.Settings.SettingsMenuView</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/SettingsPlayerVerification.cs#L121'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/SettingsPlayerVerification.cs, line 121</a></figcaption><pre><code>view.RequestBack();</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Settings.AccessibilitySettingsApplier'><code>QuietStatic.Toolkit.Settings.AccessibilitySettingsApplier</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SettingsAccessibilityTests.cs'>Tests/EditMode/SettingsAccessibilityTests.cs, line 188</a></figcaption><pre><code>applier.Apply();</code></pre></figure></section>
 <section class='guide' id='guide-runtime-settings-readme-md'><h1 id='guide-runtime-settings-readme-md-settings'>Settings</h1>
 <p><code>QuietStatic.SettingsManager</code> is the authoritative settings owner. Keep one
 instance in the persistent System scene. It owns saved values and applies them to
@@ -106,7 +106,10 @@ switches, subtitle sizing, speaker labels, and high-contrast prompt events.</p>
 replace <code>SettingsMenuView</code> when a project needs the manager's additional accessibility,
 resolution, brightness, ambience, or dialogue settings. The audio mixer may expose
 <code>AmbienceVolume</code> and <code>DialogueVolume</code> in addition to master, music, and SFX. Missing
-mixer parameters are harmless, allowing projects to adopt controls gradually.</p>
+mixer parameters are harmless, allowing projects to adopt controls gradually.
+Brightness is also optional. Add <strong>Color Adjustments</strong> to a Volume on the settings
+manager, or to an active global Volume in the persistent scene, to apply saved
+post-exposure. The manager updates a runtime copy of the selected profile.</p>
 <p>Moving the Master, Music, or SFX slider previews the volume on the assigned mixer
 immediately. <strong>Apply</strong> commits pending settings. <strong>Back</strong> discards pending changes and
 restores the committed mixer volumes. Disabling the view also restores the committed
@@ -114,7 +117,7 @@ mixer volumes if a preview was active.</p>
 <p>Use <code>ClosedCaptionPresenter.ShowCaption(string)</code> from meaningful sound events.
 It automatically suppresses captions when the player's preference is off.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Settings.AccessibilitySettingsApplier'><summary><code>AccessibilitySettingsApplier</code> <span class='source'>QuietStatic.Toolkit.Settings.AccessibilitySettingsApplier</span></summary><div class='entry'>
 <code class='signature'>public sealed class AccessibilitySettingsApplier : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Settings/AccessibilitySettingsApplier.cs'>Runtime/Settings/AccessibilitySettingsApplier.cs, line 8</a> · <a href='#api-QuietStatic.Toolkit.Settings.AccessibilitySettingsApplier'>Permalink</a></p>
@@ -132,6 +135,43 @@ It automatically suppresses captions when the player's preference is off.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Settings.ClosedCaptionPresenter-Runtime-Settings-ClosedCaptionPresenter-cs-29-8'><code class='signature'>public void Hide()</code><p class='source'><a href='../../../Runtime/Settings/ClosedCaptionPresenter.cs'>Source, line 29</a> · <a href='#api-QuietStatic.Toolkit.Settings.ClosedCaptionPresenter-Runtime-Settings-ClosedCaptionPresenter-cs-29-8'>Permalink</a></p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Hide();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.GameSettingId'><summary><code>GameSettingId</code> <span class='source'>QuietStatic.GameSettingId</span></summary><div class='entry'>
+<code class='signature'>public enum GameSettingId</code>
+<p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Runtime/Settings/SettingsManager.cs, line 14</a> · <a href='#api-QuietStatic.GameSettingId'>Permalink</a></p>
+<p class='comment'>Stable identifiers published when an individual preference changes.</p>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-8'><code class='signature'>MasterVolume</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 16</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-22'><code class='signature'>MusicVolume</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 16</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-22'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-35'><code class='signature'>SfxVolume</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 16</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-35'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-46'><code class='signature'>AmbienceVolume</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 16</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-46'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-62'><code class='signature'>DialogueVolume</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 16</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-16-62'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-8'><code class='signature'>MouseSensitivity</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 17</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-26'><code class='signature'>VSync</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 17</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-26'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-33'><code class='signature'>SubtitleTextSize</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 17</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-33'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-51'><code class='signature'>SpeakerLabels</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 17</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-51'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-66'><code class='signature'>ClosedCaptions</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 17</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-17-66'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-18-8'><code class='signature'>ReducedFlashing</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 18</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-18-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-18-25'><code class='signature'>ReducedCameraMotion</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 18</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-18-25'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-18-46'><code class='signature'>InteractionInputMode</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 18</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-18-46'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-19-8'><code class='signature'>HighContrastPrompts</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 19</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-19-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-19-29'><code class='signature'>ContentWarning</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 19</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-19-29'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-19-45'><code class='signature'>Resolution</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 19</a> · <a href='#api-QuietStatic.GameSettingId-Runtime-Settings-SettingsManager-cs-19-45'>Permalink</a></p>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Settings.InputBindingOverridesLoader'><summary><code>InputBindingOverridesLoader</code> <span class='source'>QuietStatic.Toolkit.Settings.InputBindingOverridesLoader</span></summary><div class='entry'>
@@ -163,10 +203,146 @@ It automatically suppresses captions when the player's preference is off.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SettingsAccessibilityTests.cs'>Tests/EditMode/SettingsAccessibilityTests.cs, line 168</a></figcaption><pre><code>InputRebindControl.ResetOverrides(asset);</code></pre></figure>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.InteractionInputMode'><summary><code>InteractionInputMode</code> <span class='source'>QuietStatic.InteractionInputMode</span></summary><div class='entry'>
+<code class='signature'>public enum InteractionInputMode</code>
+<p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Runtime/Settings/SettingsManager.cs, line 11</a> · <a href='#api-QuietStatic.InteractionInputMode'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.InteractionInputMode-Runtime-Settings-SettingsManager-cs-11-39'><code class='signature'>Hold</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 11</a> · <a href='#api-QuietStatic.InteractionInputMode-Runtime-Settings-SettingsManager-cs-11-39'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.InteractionInputMode-Runtime-Settings-SettingsManager-cs-11-45'><code class='signature'>Toggle</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 11</a> · <a href='#api-QuietStatic.InteractionInputMode-Runtime-Settings-SettingsManager-cs-11-45'>Permalink</a></p>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.SettingsManager.ResolutionOption'><summary><code>ResolutionOption</code> <span class='source'>QuietStatic.SettingsManager.ResolutionOption</span></summary><div class='entry'>
+<code class='signature'>public class ResolutionOption</code>
+<p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Runtime/Settings/SettingsManager.cs, line 423</a> · <a href='#api-QuietStatic.SettingsManager.ResolutionOption'>Permalink</a></p>
+<p class='comment'>Serializable width and height pair displayed in the resolution dropdown.</p>
+<div class='member' id='api-QuietStatic.SettingsManager.ResolutionOption-Runtime-Settings-SettingsManager-cs-427-12'><code class='signature'>public int width</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 427</a> · <a href='#api-QuietStatic.SettingsManager.ResolutionOption-Runtime-Settings-SettingsManager-cs-427-12'>Permalink</a></p>
+<p class='comment'>Resolution width in pixels.</p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager.ResolutionOption-Runtime-Settings-SettingsManager-cs-430-12'><code class='signature'>public int height</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 430</a> · <a href='#api-QuietStatic.SettingsManager.ResolutionOption-Runtime-Settings-SettingsManager-cs-430-12'>Permalink</a></p>
+<p class='comment'>Resolution height in pixels.</p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager.ResolutionOption-Runtime-Settings-SettingsManager-cs-432-12'><code class='signature'>public ResolutionOption(int width, int height)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 432</a> · <a href='#api-QuietStatic.SettingsManager.ResolutionOption-Runtime-Settings-SettingsManager-cs-432-12'>Permalink</a></p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Settings/SettingsManager.cs'>Runtime/Settings/SettingsManager.cs, line 53</a></figcaption><pre><code>new ResolutionOption(1280, 720)</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager.ResolutionOption-Runtime-Settings-SettingsManager-cs-439-12'><code class='signature'>public string GetLabel()</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 439</a> · <a href='#api-QuietStatic.SettingsManager.ResolutionOption-Runtime-Settings-SettingsManager-cs-439-12'>Permalink</a></p>
+<p class='comment'>Returns a human-readable resolution label.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.GetLabel();</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Settings.SettingsChangeRelay'><summary><code>SettingsChangeRelay</code> <span class='source'>QuietStatic.Toolkit.Settings.SettingsChangeRelay</span></summary><div class='entry'>
 <code class='signature'>public sealed class SettingsChangeRelay : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Settings/SettingsChangeRelay.cs'>Runtime/Settings/SettingsChangeRelay.cs, line 8</a> · <a href='#api-QuietStatic.Toolkit.Settings.SettingsChangeRelay'>Permalink</a></p>
 <p class='comment'>Converts settings notifications into Inspector-configured UnityEvents.</p>
+</div></details>
+<details data-entry id='api-QuietStatic.SettingsManager'><summary><code>SettingsManager</code> <span class='source'>QuietStatic.SettingsManager</span></summary><div class='entry'>
+<code class='signature'>public class SettingsManager : MonoBehaviour</code>
+<p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Runtime/Settings/SettingsManager.cs, line 30</a> · <a href='#api-QuietStatic.SettingsManager'>Permalink</a></p>
+<p class='comment'>Stores and applies audio, display, accessibility, and gameplay preferences.</p>
+<p class='comment'><strong>Remarks</strong> Values are stored in PlayerPrefs and applied on startup. Place one instance in the persistent UI or System scene. Mixer parameters must match the documented names, and brightness requires a Volume profile containing a Color Adjustments override.</p>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-34-8'><code class='signature'>public static SettingsManager Instance { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 34</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-34-8'>Permalink</a></p>
+<p class='comment'>Gets the active settings UI manager.</p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-37-8'><code class='signature'>public event Action&lt;GameSettingId&gt; SettingChanged</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 37</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-37-8'>Permalink</a></p>
+<p class='comment'>Raised after any setting is applied, including during initial loading.</p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-40-8'><code class='signature'>public event Action SettingsLoaded</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 40</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-40-8'>Permalink</a></p>
+<p class='comment'>Raised once all saved preferences have been applied.</p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-62-8'><code class='signature'>public System.Collections.Generic.IReadOnlyList&lt;ResolutionOption&gt; ResolutionOptions { get; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 62</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-62-8'>Permalink</a></p>
+<p class='comment'>Configured display sizes in dropdown order.</p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-64-8'><code class='signature'>public int ResolutionIndex { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 64</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-64-8'>Permalink</a></p>
+<p class='comment'>Index of the applied display size.</p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-91-8'><code class='signature'>public float MasterVolume { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 91</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-91-8'>Permalink</a></p>
+<p class='comment'>Gets the currently applied mouse sensitivity.</p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-92-8'><code class='signature'>public float MusicVolume { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 92</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-92-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-93-8'><code class='signature'>public float SfxVolume { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 93</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-93-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-94-8'><code class='signature'>public bool VSyncEnabled { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 94</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-94-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-95-8'><code class='signature'>public float MouseSensitivity { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 95</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-95-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-96-8'><code class='signature'>public float AmbienceVolume { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 96</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-96-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-97-8'><code class='signature'>public float DialogueVolume { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 97</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-97-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-98-8'><code class='signature'>public SubtitleTextSize SubtitleSize { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 98</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-98-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-99-8'><code class='signature'>public SpeakerLabelMode SpeakerLabels { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 99</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-99-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-100-8'><code class='signature'>public bool ClosedCaptionsEnabled { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 100</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-100-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-101-8'><code class='signature'>public bool ReducedFlashingEnabled { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 101</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-101-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-102-8'><code class='signature'>public bool ReducedCameraMotionEnabled { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 102</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-102-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-103-8'><code class='signature'>public InteractionInputMode InteractionMode { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 103</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-103-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-104-8'><code class='signature'>public bool HighContrastPromptsEnabled { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 104</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-104-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-105-8'><code class='signature'>public bool ContentWarningEnabled { get; private set; }</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 105</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-105-8'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-167-8'><code class='signature'>public void SetAmbienceVolume(float value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 167</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-167-8'>Permalink</a></p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetAmbienceVolume(value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-168-8'><code class='signature'>public void SetDialogueVolume(float value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 168</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-168-8'>Permalink</a></p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetDialogueVolume(value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-169-8'><code class='signature'>public void SetSubtitleTextSize(int value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 169</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-169-8'>Permalink</a></p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetSubtitleTextSize(value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-170-8'><code class='signature'>public void SetSpeakerLabels(int value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 170</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-170-8'>Permalink</a></p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetSpeakerLabels(value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-171-8'><code class='signature'>public void SetClosedCaptions(bool value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 171</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-171-8'>Permalink</a></p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetClosedCaptions(value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-172-8'><code class='signature'>public void SetReducedFlashing(bool value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 172</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-172-8'>Permalink</a></p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SettingsAccessibilityTests.cs'>Tests/EditMode/SettingsAccessibilityTests.cs, line 186</a></figcaption><pre><code>manager.SetReducedFlashing(true);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-173-8'><code class='signature'>public void SetReducedCameraMotion(bool value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 173</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-173-8'>Permalink</a></p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SettingsAccessibilityTests.cs'>Tests/EditMode/SettingsAccessibilityTests.cs, line 187</a></figcaption><pre><code>manager.SetReducedCameraMotion(true);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-174-8'><code class='signature'>public void SetInteractionInputMode(int value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 174</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-174-8'>Permalink</a></p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SettingsManagerTests.cs'>Tests/EditMode/SettingsManagerTests.cs, line 77</a></figcaption><pre><code>manager.SetInteractionInputMode((int)InteractionInputMode.Toggle);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-175-8'><code class='signature'>public void SetHighContrastPrompts(bool value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 175</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-175-8'>Permalink</a></p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetHighContrastPrompts(value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-176-8'><code class='signature'>public void SetContentWarning(bool value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 176</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-176-8'>Permalink</a></p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetContentWarning(value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-179-8'><code class='signature'>public void SetBrightness(float value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 179</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-179-8'>Permalink</a></p>
+<p class='comment'>Applies and saves the post-exposure brightness value.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetBrightness(value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-225-8'><code class='signature'>public void SetMasterVolume(float value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 225</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-225-8'>Permalink</a></p>
+<p class='comment'>Applies and saves normalized master volume.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Settings/SettingsMenuView.cs'>Runtime/Settings/SettingsMenuView.cs, line 189</a></figcaption><pre><code>manager.SetMasterVolume(masterVolume.value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-233-8'><code class='signature'>public void SetMusicVolume(float value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 233</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-233-8'>Permalink</a></p>
+<p class='comment'>Applies and saves normalized music volume.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Settings/SettingsMenuView.cs'>Runtime/Settings/SettingsMenuView.cs, line 190</a></figcaption><pre><code>manager.SetMusicVolume(musicVolume.value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-241-8'><code class='signature'>public void SetSfxVolume(float value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 241</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-241-8'>Permalink</a></p>
+<p class='comment'>Applies and saves normalized sound-effects volume.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Settings/SettingsMenuView.cs'>Runtime/Settings/SettingsMenuView.cs, line 191</a></figcaption><pre><code>manager.SetSfxVolume(sfxVolume.value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-249-8'><code class='signature'>public void SetResolution(int index)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 249</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-249-8'>Permalink</a></p>
+<p class='comment'>Applies and saves a configured resolution option by index.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Settings/SettingsMenuView.cs'>Runtime/Settings/SettingsMenuView.cs, line 194</a></figcaption><pre><code>manager.SetResolution(resolution.value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-257-8'><code class='signature'>public void SetVSync(bool isOn)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 257</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-257-8'>Permalink</a></p>
+<p class='comment'>Applies and saves VSync state.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Settings/SettingsMenuView.cs'>Runtime/Settings/SettingsMenuView.cs, line 193</a></figcaption><pre><code>manager.SetVSync(vSync.isOn);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-265-8'><code class='signature'>public void SetMouseSensitivity(float value)</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 265</a> · <a href='#api-QuietStatic.SettingsManager-Runtime-Settings-SettingsManager-cs-265-8'>Permalink</a></p>
+<p class='comment'>Applies, broadcasts, and saves mouse sensitivity.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SettingsAccessibilityTests.cs'>Tests/EditMode/SettingsAccessibilityTests.cs, line 134</a></figcaption><pre><code>manager.SetMouseSensitivity(0.5f);</code></pre></figure>
+</div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Settings.SettingsMenuView'><summary><code>SettingsMenuView</code> <span class='source'>QuietStatic.Toolkit.Settings.SettingsMenuView</span></summary><div class='entry'>
 <code class='signature'>public sealed class SettingsMenuView : MonoBehaviour</code>
@@ -185,7 +361,29 @@ It automatically suppresses captions when the player's preference is off.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Settings.SettingsMenuView-Runtime-Settings-SettingsMenuView-cs-239-8'><code class='signature'>public void RequestBack()</code><p class='source'><a href='../../../Runtime/Settings/SettingsMenuView.cs'>Source, line 239</a> · <a href='#api-QuietStatic.Toolkit.Settings.SettingsMenuView-Runtime-Settings-SettingsMenuView-cs-239-8'>Permalink</a></p>
 <p class='comment'>Requests that the parent menu return to its previous page.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/SettingsPlayerVerification.cs#L121'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/SettingsPlayerVerification.cs, line 121</a></figcaption><pre><code>view.RequestBack();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RequestBack();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.SpeakerLabelMode'><summary><code>SpeakerLabelMode</code> <span class='source'>QuietStatic.SpeakerLabelMode</span></summary><div class='entry'>
+<code class='signature'>public enum SpeakerLabelMode</code>
+<p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Runtime/Settings/SettingsManager.cs, line 10</a> · <a href='#api-QuietStatic.SpeakerLabelMode'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.SpeakerLabelMode-Runtime-Settings-SettingsManager-cs-10-35'><code class='signature'>Off</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 10</a> · <a href='#api-QuietStatic.SpeakerLabelMode-Runtime-Settings-SettingsManager-cs-10-35'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SpeakerLabelMode-Runtime-Settings-SettingsManager-cs-10-40'><code class='signature'>DialogueOnly</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 10</a> · <a href='#api-QuietStatic.SpeakerLabelMode-Runtime-Settings-SettingsManager-cs-10-40'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SpeakerLabelMode-Runtime-Settings-SettingsManager-cs-10-54'><code class='signature'>Always</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 10</a> · <a href='#api-QuietStatic.SpeakerLabelMode-Runtime-Settings-SettingsManager-cs-10-54'>Permalink</a></p>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.SubtitleTextSize'><summary><code>SubtitleTextSize</code> <span class='source'>QuietStatic.SubtitleTextSize</span></summary><div class='entry'>
+<code class='signature'>public enum SubtitleTextSize</code>
+<p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Runtime/Settings/SettingsManager.cs, line 9</a> · <a href='#api-QuietStatic.SubtitleTextSize'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.SubtitleTextSize-Runtime-Settings-SettingsManager-cs-9-35'><code class='signature'>Small</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 9</a> · <a href='#api-QuietStatic.SubtitleTextSize-Runtime-Settings-SettingsManager-cs-9-35'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SubtitleTextSize-Runtime-Settings-SettingsManager-cs-9-42'><code class='signature'>Medium</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 9</a> · <a href='#api-QuietStatic.SubtitleTextSize-Runtime-Settings-SettingsManager-cs-9-42'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SubtitleTextSize-Runtime-Settings-SettingsManager-cs-9-50'><code class='signature'>Large</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 9</a> · <a href='#api-QuietStatic.SubtitleTextSize-Runtime-Settings-SettingsManager-cs-9-50'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.SubtitleTextSize-Runtime-Settings-SettingsManager-cs-9-57'><code class='signature'>ExtraLarge</code><p class='source'><a href='../../../Runtime/Settings/SettingsManager.cs'>Source, line 9</a> · <a href='#api-QuietStatic.SubtitleTextSize-Runtime-Settings-SettingsManager-cs-9-57'>Permalink</a></p>
 </div>
 </div></details>
 </section>

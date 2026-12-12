@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Minigames</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Minigames.InputSequenceMinigameActivator'><code>QuietStatic.Toolkit.Minigames.InputSequenceMinigameActivator</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L1201'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 1201</a></figcaption><pre><code>checkoutMinigame?.SetSequence(CurrentCustomer().checkoutSequence);</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Minigames.InputSequenceMinigame'><code>QuietStatic.Toolkit.Minigames.InputSequenceMinigame</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InputSequenceIntegrationTests.cs'>Tests/EditMode/InputSequenceIntegrationTests.cs, line 161</a></figcaption><pre><code>runner.SetRequestChannel(firstChannel);</code></pre></figure></section>
 <section class='guide' id='guide-runtime-minigames-readme-md'><h1 id='guide-runtime-minigames-readme-md-input-sequence-minigames'>Input-sequence minigames</h1>
 <p>Start with <code>InputSequenceMinigameRunner.prefab</code> when a persistent runner and basic
 screen-space sequence view are needed. Assign the project's request channel and optional
@@ -113,7 +113,7 @@ startup.</p>
 <p>Keep the view's display root on a child UI object. Hiding a display root that also owns
 the runner would disable the runner itself.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Minigames.InputSequenceDefinition'><summary><code>InputSequenceDefinition</code> <span class='source'>QuietStatic.Toolkit.Minigames.InputSequenceDefinition</span></summary><div class='entry'>
 <code class='signature'>public sealed class InputSequenceDefinition : ScriptableObject</code>
 <p class='source'><a href='../../../Runtime/Minigames/InputSequenceDefinition.cs'>Runtime/Minigames/InputSequenceDefinition.cs, line 11</a> · <a href='#api-QuietStatic.Toolkit.Minigames.InputSequenceDefinition'>Permalink</a></p>
@@ -179,7 +179,7 @@ the runner would disable the runner itself.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Minigames.InputSequenceMinigameActivator-Runtime-Minigames-InputSequenceMinigameActivator-cs-49-8'><code class='signature'>public void SetSequence(InputSequenceDefinition value)</code><p class='source'><a href='../../../Runtime/Minigames/InputSequenceMinigameActivator.cs'>Source, line 49</a> · <a href='#api-QuietStatic.Toolkit.Minigames.InputSequenceMinigameActivator-Runtime-Minigames-InputSequenceMinigameActivator-cs-49-8'>Permalink</a></p>
 <p class='comment'>Changes the requested sequence while no request is active.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L1201'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 1201</a></figcaption><pre><code>checkoutMinigame?.SetSequence(CurrentCustomer().checkoutSequence);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InputSequenceIntegrationTests.cs'>Tests/EditMode/InputSequenceIntegrationTests.cs, line 24</a></figcaption><pre><code>activator.SetSequence(first);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Minigames.InputSequenceMinigameActivator-Runtime-Minigames-InputSequenceMinigameActivator-cs-82-8'><code class='signature'>public void Activate()</code><p class='source'><a href='../../../Runtime/Minigames/InputSequenceMinigameActivator.cs'>Source, line 82</a> · <a href='#api-QuietStatic.Toolkit.Minigames.InputSequenceMinigameActivator-Runtime-Minigames-InputSequenceMinigameActivator-cs-82-8'>Permalink</a></p>
 <p class='comment'>Requests the configured sequence. Suitable for a UnityEvent.</p>
@@ -199,7 +199,7 @@ the runner would disable the runner itself.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Minigames.InputSequenceMinigameActivator-Runtime-Minigames-InputSequenceMinigameActivator-cs-144-8'><code class='signature'>public void Cancel()</code><p class='source'><a href='../../../Runtime/Minigames/InputSequenceMinigameActivator.cs'>Source, line 144</a> · <a href='#api-QuietStatic.Toolkit.Minigames.InputSequenceMinigameActivator-Runtime-Minigames-InputSequenceMinigameActivator-cs-144-8'>Permalink</a></p>
 <p class='comment'>Cancels this activator&#39;s accepted request.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L262'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 262</a></figcaption><pre><code>checkoutMinigame?.Cancel();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Cancel();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Minigames.InputSequenceMinigameTrigger'><summary><code>InputSequenceMinigameTrigger</code> <span class='source'>QuietStatic.Toolkit.Minigames.InputSequenceMinigameTrigger</span></summary><div class='entry'>

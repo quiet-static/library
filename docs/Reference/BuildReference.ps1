@@ -127,7 +127,7 @@ foreach ($module in $modules.Values) {
     foreach ($type in $module.Types) { $typePages[$type.QualifiedName] = $module.Page }
 }
 $moduleScenarios = @{
-    'module-editor-debugtools' = '<p>During Play Mode, open <strong>Tools → Quiet Static → Debug Dashboard</strong> to inspect the current session. The menu command is defined in <a href="../../../Editor/DebugTools/DebugToolsMenu.cs">DebugToolsMenu.cs</a>, line 27.</p>'
+    'module-editor-debugtools' = '<p>In Edit Mode, choose <strong>Quiet Static → Debugging → Create Debug Dashboard</strong>. Enter Play Mode to inspect the current session. See <a href="../../../Editor/DebugTools/DebugToolsMenu.cs">DebugToolsMenu.cs</a> for the menu commands.</p>'
     'module-editor-horror' = '<p>Select a <code>HorrorTensionDefinition</code> asset and enter a default state ID. The Inspector&#39;s <strong>Tension Validation</strong> section reports an ID that does not match a configured state. See <a href="../../../Editor/Horror/HorrorTensionDefinitionEditor.cs">HorrorTensionDefinitionEditor.cs</a>, lines 23–31.</p>'
     'module-editor-narrative' = '<p>Select a <code>StorySequenceDefinition</code> asset and edit a stage&#39;s next-stage ID. Check <strong>Sequence Validation</strong> in the Inspector for unresolved stage links. See <a href="../../../Editor/Narrative/StorySequenceDefinitionEditor.cs">StorySequenceDefinitionEditor.cs</a>, lines 13–31.</p>'
     'module-editor-settings' = '<p>Use the settings and pause prefabs from <strong>Packages → Quiet Static Library → Runtime → UI → Prefabs</strong> as starting points. The editor initializer queues <code>BuildAll</code> when the expected prefab setup is missing. See <a href="../../../Editor/Settings/SettingsMenuPrefabBuilder.cs">SettingsMenuPrefabBuilder.cs</a>, lines 20–41.</p>'
@@ -179,7 +179,7 @@ function WriteModulePage($module) {
         $parts.Add((RenderGuide $readme $page))
     }
 
-    $parts.Add("<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>")
+    $parts.Add("<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>")
     $moduleExample = $null
     $moduleMenu = $null
     foreach ($group in $module.Types | Group-Object QualifiedName | Sort-Object { $_.Group[0].Name }) {
@@ -255,7 +255,7 @@ $assets = [Collections.Generic.List[string]]::new()
 $assets.Add('<h1>Asset reference</h1>')
 $assets.Add('<p>Browse the prefabs, ScriptableObject instances, scenes, and artwork shipped with the package. Find runtime assets under <strong>Packages &gt; Quiet Static Library</strong> in Unity&#39;s Project window. Import sample assets from the package&#39;s <strong>Samples</strong> tab.</p>')
 $sampleNotes = @{
-    ExecutableToolkitExample = 'Open the bootstrap scene through <strong>Tools &gt; Quiet Static &gt; Samples &gt; Import and Open Executable Example</strong>. The example loads Systems and Content to demonstrate a flag-driven objective.'
+    ExecutableToolkitExample = 'Open the bootstrap scene through <strong>Quiet Static &gt; Setup &gt; Import and Open Executable Example</strong>. The example loads Systems and Content to demonstrate a flag-driven objective.'
     CompositionReferences = 'Inspect these scenes for reusable prefab, narrative, and horror compositions. Adapt them into your own project before play.'
 }
 $assetNotes = @{

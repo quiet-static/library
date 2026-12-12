@@ -84,8 +84,8 @@
   <main>
 <h1>Editor / Cinematics</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeCommands'><code>QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeCommands</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Editor/CinematicTreeSetup.cs#L80'>Stolen &#183; Assets/Stolen/Scripts/Editor/CinematicTreeSetup.cs, line 80</a></figcaption><pre><code>CinematicTreeCommands.ImportJson(tree, File.ReadAllText(sourcePath));</code></pre></figure></section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicShotAuthoring'><code>QuietStatic.Toolkit.Editor.Cinematics.CinematicShotAuthoring</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/CinematicShotEditorTests.cs'>Tests/EditMode/CinematicShotEditorTests.cs, line 294</a></figcaption><pre><code>int index = CinematicShotAuthoring.Duplicate(director, 0);</code></pre></figure></section>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicCutsceneCameraDirectorEditor'><summary><code>CinematicCutsceneCameraDirectorEditor</code> <span class='source'>QuietStatic.Toolkit.Editor.Cinematics.CinematicCutsceneCameraDirectorEditor</span></summary><div class='entry'>
 <code class='signature'>public sealed class CinematicCutsceneCameraDirectorEditor : UnityEditor.Editor</code>
 <p class='source'><a href='../../../Editor/Cinematics/CinematicCutsceneCameraDirectorEditor.cs'>Editor/Cinematics/CinematicCutsceneCameraDirectorEditor.cs, line 11</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicCutsceneCameraDirectorEditor'>Permalink</a></p>
@@ -104,6 +104,11 @@
 <p class='comment'>Generates examples without displaying a completion dialog.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>CinematicExamplePrefabBuilder.GenerateSilently();</code></pre></figure>
 </div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicLaunchOverview'><summary><code>CinematicLaunchOverview</code> <span class='source'>QuietStatic.Toolkit.Editor.Cinematics.CinematicLaunchOverview</span></summary><div class='entry'>
+<code class='signature'>public sealed class CinematicLaunchOverview : EditorWindow</code>
+<p class='source'><a href='../../../Editor/Cinematics/CinematicLaunchOverview.cs'>Editor/Cinematics/CinematicLaunchOverview.cs, line 15</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicLaunchOverview'>Permalink</a></p>
+<p class='comment'>Shows the loaded scene players, their cinematic definitions, and the scene objects each beat uses.</p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicShotAuthoring'><summary><code>CinematicShotAuthoring</code> <span class='source'>QuietStatic.Toolkit.Editor.Cinematics.CinematicShotAuthoring</span></summary><div class='entry'>
 <code class='signature'>public static class CinematicShotAuthoring</code>
@@ -190,7 +195,7 @@
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeCommands-Editor-Cinematics-CinematicTreeCommands-cs-71-8'><code class='signature'>public static void ImportJson(CinematicTree tree, string json)</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeCommands.cs'>Source, line 71</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeCommands-Editor-Cinematics-CinematicTreeCommands-cs-71-8'>Permalink</a></p>
 <p class='comment'>Validates the entire import before changing the target. IDs and order survive round trips.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Editor/CinematicTreeSetup.cs#L80'>Stolen &#183; Assets/Stolen/Scripts/Editor/CinematicTreeSetup.cs, line 80</a></figcaption><pre><code>CinematicTreeCommands.ImportJson(tree, File.ReadAllText(sourcePath));</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/CinematicTreeAuthoringTests.cs'>Tests/EditMode/CinematicTreeAuthoringTests.cs, line 36</a></figcaption><pre><code>CinematicTreeCommands.ImportJson(tree, json);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeCueDrawer'><summary><code>CinematicTreeCueDrawer</code> <span class='source'>QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeCueDrawer</span></summary><div class='entry'>
@@ -205,8 +210,8 @@
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeInspector'><summary><code>CinematicTreeInspector</code> <span class='source'>QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeInspector</span></summary><div class='entry'>
 <code class='signature'>public sealed class CinematicTreeInspector : UnityEditor.Editor</code>
-<p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Editor/Cinematics/CinematicTreeWorkspaceWindow.cs, line 187</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeInspector'>Permalink</a></p>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeInspector-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-190-8'><code class='signature'>public override void OnInspectorGUI()</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 190</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeInspector-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-190-8'>Permalink</a></p>
+<p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Editor/Cinematics/CinematicTreeWorkspaceWindow.cs, line 190</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeInspector'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeInspector-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-193-8'><code class='signature'>public override void OnInspectorGUI()</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 193</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeInspector-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-193-8'>Permalink</a></p>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeJsonImporter'><summary><code>CinematicTreeJsonImporter</code> <span class='source'>QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeJsonImporter</span></summary><div class='entry'>
@@ -214,10 +219,10 @@
 <p class='source'><a href='../../../Editor/Cinematics/CinematicTreeJsonImporter.cs'>Editor/Cinematics/CinematicTreeJsonImporter.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeJsonImporter'>Permalink</a></p>
 <p class='comment'>Imports Cinematic Tree JSON while preserving an existing asset GUID.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeJsonImporter-Editor-Cinematics-CinematicTreeJsonImporter-cs-12-8'><code class='signature'>public static void ValidateJson(string json)</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeJsonImporter.cs'>Source, line 12</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeJsonImporter-Editor-Cinematics-CinematicTreeJsonImporter-cs-12-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='../../../Editor/NarrativeBatchJsonImporter.cs'>Editor/NarrativeBatchJsonImporter.cs, line 429</a></figcaption><pre><code>CinematicTreeJsonImporter.ValidateJson(json);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 429</a></figcaption><pre><code>CinematicTreeJsonImporter.ValidateJson(json);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeJsonImporter-Editor-Cinematics-CinematicTreeJsonImporter-cs-19-8'><code class='signature'>public static CinematicTree Import(TextAsset source, string outputFolder)</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeJsonImporter.cs'>Source, line 19</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeJsonImporter-Editor-Cinematics-CinematicTreeJsonImporter-cs-19-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='../../../Editor/NarrativeBatchJsonImporter.cs'>Editor/NarrativeBatchJsonImporter.cs, line 322</a></figcaption><pre><code>CinematicTreeJsonImporter.Import(source, plan.NarrativeOutputFolder)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 322</a></figcaption><pre><code>CinematicTreeJsonImporter.Import(source, plan.NarrativeOutputFolder)</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreePlayerEditor'><summary><code>CinematicTreePlayerEditor</code> <span class='source'>QuietStatic.Toolkit.Editor.Cinematics.CinematicTreePlayerEditor</span></summary><div class='entry'>
@@ -228,22 +233,24 @@
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab'><summary><code>CinematicTreesWorkspaceTab</code> <span class='source'>QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab</span></summary><div class='entry'>
 <code class='signature'>public sealed class CinematicTreesWorkspaceTab : AssetCatalogWorkspaceTab</code>
-<p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Editor/Cinematics/CinematicTreeWorkspaceWindow.cs, line 197</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab'>Permalink</a></p>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-200-8'><code class='signature'>public override string Id { get; }</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 200</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-200-8'>Permalink</a></p>
+<p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Editor/Cinematics/CinematicTreeWorkspaceWindow.cs, line 200</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-203-8'><code class='signature'>public override string Id { get; }</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 203</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-203-8'>Permalink</a></p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-201-8'><code class='signature'>public override string DisplayName { get; }</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 201</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-201-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-204-8'><code class='signature'>public override string DisplayName { get; }</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 204</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-204-8'>Permalink</a></p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-202-8'><code class='signature'>public override int Order { get; }</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 202</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-202-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-205-8'><code class='signature'>public override int Order { get; }</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 205</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreesWorkspaceTab-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-205-8'>Permalink</a></p>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow'><summary><code>CinematicTreeWorkspaceWindow</code> <span class='source'>QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow</span></summary><div class='entry'>
 <code class='signature'>public sealed class CinematicTreeWorkspaceWindow : EditorWindow</code>
 <p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Editor/Cinematics/CinematicTreeWorkspaceWindow.cs, line 13</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow'>Permalink</a></p>
 <p class='comment'>Searchable cinematic-tree browser, linear graph, beat editor and typewriter preview.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-23-8'><code class='signature'>public static void Open()</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 23</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-23-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-24-8'><code class='signature'>public static void Open()</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 24</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-24-8'>Permalink</a></p>
+<p class='comment'>Opens the editor with the selected cinematic tree, if one is selected.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>CinematicTreeWorkspaceWindow.Open();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-25-8'><code class='signature'>public static void Open(CinematicTree value)</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 25</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-25-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-28-8'><code class='signature'>public static void Open(CinematicTree value)</code><p class='source'><a href='../../../Editor/Cinematics/CinematicTreeWorkspaceWindow.cs'>Source, line 28</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CinematicTreeWorkspaceWindow-Editor-Cinematics-CinematicTreeWorkspaceWindow-cs-28-8'>Permalink</a></p>
+<p class='comment'>Opens the editor and focuses value when it is supplied.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Editor/Cinematics/CinematicTreePlayerEditor.cs'>Editor/Cinematics/CinematicTreePlayerEditor.cs, line 16</a></figcaption><pre><code>CinematicTreeWorkspaceWindow.Open(player.Tree);</code></pre></figure>
 </div>
 </div></details>
@@ -251,7 +258,7 @@
 <code class='signature'>public sealed class CutsceneExplorerWindow : EditorWindow</code>
 <p class='source'><a href='../../../Editor/Cinematics/CutsceneExplorerWindow.cs'>Editor/Cinematics/CutsceneExplorerWindow.cs, line 15</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CutsceneExplorerWindow'>Permalink</a></p>
 <p class='comment'>Browses, validates, creates, and previews cutscene runners.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CutsceneExplorerWindow-Editor-Cinematics-CutsceneExplorerWindow-cs-22-8'><code class='signature'>public static void Open()</code><p class='source'><a href='../../../Editor/Cinematics/CutsceneExplorerWindow.cs'>Source, line 22</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CutsceneExplorerWindow-Editor-Cinematics-CutsceneExplorerWindow-cs-22-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Cinematics.CutsceneExplorerWindow-Editor-Cinematics-CutsceneExplorerWindow-cs-31-8'><code class='signature'>public static void Open()</code><p class='source'><a href='../../../Editor/Cinematics/CutsceneExplorerWindow.cs'>Source, line 31</a> · <a href='#api-QuietStatic.Toolkit.Editor.Cinematics.CutsceneExplorerWindow-Editor-Cinematics-CutsceneExplorerWindow-cs-31-8'>Permalink</a></p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>CutsceneExplorerWindow.Open();</code></pre></figure>
 </div>
 </div></details>

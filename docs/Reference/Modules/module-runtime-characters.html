@@ -84,7 +84,11 @@
   <main>
 <h1>Runtime / Characters</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Characters.Player.CharacterMotor'><code>QuietStatic.Toolkit.Characters.Player.CharacterMotor</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/StationConfrontationCameraPlayModeTests.cs#L46'>Stolen &#183; Assets/Tests/PlayMode/StationConfrontationCameraPlayModeTests.cs, line 46</a></figcaption><pre><code>motor.Tick(Vector2.zero, false, false);</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Characters.Player.CharacterMotor'><code>QuietStatic.Toolkit.Characters.Player.CharacterMotor</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/Player/PlayerController.cs'>Runtime/Characters/Player/PlayerController.cs, lines 97–101</a></figcaption><pre><code>motor.Tick(
+    inputSource.Move,
+    inputSource.Sprint,
+    inputSource.ConsumeJump()
+);</code></pre></figure></section>
 <section class='guide' id='guide-runtime-characters-npc-readme-md'><h1 id='guide-runtime-characters-npc-readme-md-npcs'>NPCs</h1>
 <p>NPCs use a controller plus opt-in behaviors. <code>NPCModeController</code> decides which behavior
 is active; the NavMesh motor owns movement; animator and look-at components own presentation.</p>
@@ -200,7 +204,7 @@ helpers such as <code>VelocityReporter</code> stay at this level.</p>
 child object and movement/collision/input components on the root so art can be replaced
 without rebuilding control logic.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.Player.AnimationController'><summary><code>AnimationController</code> <span class='source'>QuietStatic.Toolkit.Characters.Player.AnimationController</span></summary><div class='entry'>
 <code class='signature'>public class AnimationController : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Characters/Player/AnimationController.cs'>Runtime/Characters/Player/AnimationController.cs, line 29</a> · <a href='#api-QuietStatic.Toolkit.Characters.Player.AnimationController'>Permalink</a></p>
@@ -230,7 +234,11 @@ without rebuilding control logic.</p>
 <p class='comment'><strong>input</strong> Raw movement input where X is horizontal movement and Y is forward/back movement.</p>
 <p class='comment'><strong>sprint</strong> Whether sprint movement speed should be used.</p>
 <p class='comment'><strong>jumpPressed</strong> Whether jump was requested this frame.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/StationConfrontationCameraPlayModeTests.cs#L46'>Stolen &#183; Assets/Tests/PlayMode/StationConfrontationCameraPlayModeTests.cs, line 46</a></figcaption><pre><code>motor.Tick(Vector2.zero, false, false);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/Player/PlayerController.cs'>Runtime/Characters/Player/PlayerController.cs, lines 97–101</a></figcaption><pre><code>motor.Tick(
+    inputSource.Move,
+    inputSource.Sprint,
+    inputSource.ConsumeJump()
+);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCCrowdController.CrowdMember'><summary><code>CrowdMember</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCCrowdController.CrowdMember</span></summary><div class='entry'>
@@ -343,7 +351,7 @@ without rebuilding control logic.</p>
 <p class='comment'>Explicitly assigns the current movement state.</p>
 <p class='comment'><strong>newState</strong> The movement state that should become active.</p>
 <p class='comment'><strong>Remarks</strong> Use this when another system already knows the state that should be active, or when forcing a special movement state during scripted behavior. This method also updates PreviousState and StateChangedThisFrame.</p>
-<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetState(newState);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DialogueTreeResolverTests.cs'>Tests/EditMode/DialogueTreeResolverTests.cs, line 96</a></figcaption><pre><code>movement.SetState(EntityState.MovementState.Falling);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCAnimationTrigger'><summary><code>NPCAnimationTrigger</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCAnimationTrigger</span></summary><div class='entry'>
@@ -380,7 +388,7 @@ without rebuilding control logic.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCBehaviour-Runtime-Characters-NPC-NPCBehaviour-cs-40-8'><code class='signature'>public virtual void SetBehaviourActive(bool active)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCBehaviour.cs'>Source, line 40</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCBehaviour-Runtime-Characters-NPC-NPCBehaviour-cs-40-8'>Permalink</a></p>
 <p class='comment'>Activates or deactivates this behavior and invokes its matching lifecycle hook.</p>
 <p class='comment'><strong>active</strong> Whether the behavior should be active.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 277</a></figcaption><pre><code>behaviour.SetBehaviourActive(false);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 305</a></figcaption><pre><code>behaviour.SetBehaviourActive(false);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCController'><summary><code>NPCController</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCController</span></summary><div class='entry'>
@@ -405,16 +413,16 @@ without rebuilding control logic.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-60-8'><code class='signature'>public void SetTarget(Transform newTarget)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCController.cs'>Source, line 60</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-60-8'>Permalink</a></p>
 <p class='comment'>Changes the shared target and notifies attached systems.</p>
 <p class='comment'><strong>newTarget</strong> New shared target, or null to clear it.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L296'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 296</a></figcaption><pre><code>dan.SetTarget(approachPlayer.transform);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetTarget(newTarget);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-71-8'><code class='signature'>public void ClearTarget()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCController.cs'>Source, line 71</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-71-8'>Permalink</a></p>
 <p class='comment'>Clears the shared target.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L676'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 676</a></figcaption><pre><code>dan.ClearTarget();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ClearTarget();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-75-8'><code class='signature'>public void SetBehavioursEnabled(bool enabledState)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCController.cs'>Source, line 75</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-75-8'>Permalink</a></p>
 <p class='comment'>Changes the active state of every attached NPC behavior.</p>
 <p class='comment'><strong>enabledState</strong> Whether attached behaviors should be active.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L784'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 784</a></figcaption><pre><code>dan?.SetBehavioursEnabled(recoveryBehavioursEnabled);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetBehavioursEnabled(enabledState);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-90-8'><code class='signature'>public void EnableBehaviours()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCController.cs'>Source, line 90</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-90-8'>Permalink</a></p>
 <p class='comment'>Enables all attached NPC behaviors.</p>
@@ -422,7 +430,7 @@ without rebuilding control logic.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-93-8'><code class='signature'>public void DisableBehaviours()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCController.cs'>Source, line 93</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCController-Runtime-Characters-NPC-NPCController-cs-93-8'>Permalink</a></p>
 <p class='comment'>Disables all attached NPC behaviors.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L764'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 764</a></figcaption><pre><code>dan?.DisableBehaviours();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.DisableBehaviours();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCCrowdController'><summary><code>NPCCrowdController</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCCrowdController</span></summary><div class='entry'>
@@ -451,29 +459,29 @@ without rebuilding control logic.</p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour'><summary><code>NPCDialogueBehaviour</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour</span></summary><div class='entry'>
 <code class='signature'>public class NPCDialogueBehaviour : MonoBehaviour</code>
-<p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 11</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 12</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour'>Permalink</a></p>
 <p class='comment'>Adds dialogue participation to an NPC without placing dialogue-manager logic on the NPC. The component forwards its request through the scene-local DialogueEventPlayer.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-58-8'><code class='signature'>public DialogueTree DialogueTree { get; }</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 58</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-58-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-59-8'><code class='signature'>public DialogueTree DialogueTree { get; }</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 59</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-59-8'>Permalink</a></p>
 <p class='comment'>Gets the dialogue tree configured for this NPC.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-61-8'><code class='signature'>public bool IsInDialogue { get; private set; }</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 61</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-61-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-62-8'><code class='signature'>public bool IsInDialogue { get; private set; }</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 62</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-62-8'>Permalink</a></p>
 <p class='comment'>Gets whether this NPC currently owns an active dialogue.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-110-8'><code class='signature'>public void StartDialogue()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 110</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-110-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-111-8'><code class='signature'>public void StartDialogue()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 111</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-111-8'>Permalink</a></p>
 <p class='comment'>Resolves the current conversation, or uses the fixed tree when no resolver is assigned, and requests it through the scene-local DialogueEventPlayer. This method is suitable for an Interactable UnityEvent.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.StartDialogue();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-165-8'><code class='signature'>public void StopDialogue()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 165</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-165-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-193-8'><code class='signature'>public void StopDialogue()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 193</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-193-8'>Permalink</a></p>
 <p class='comment'>Stops the currently active dialogue through the scene handler.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.StopDialogue();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-178-8'><code class='signature'>public void SetDialogueTree(DialogueTree tree)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 178</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-178-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-206-8'><code class='signature'>public void SetDialogueTree(DialogueTree tree)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 206</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-206-8'>Permalink</a></p>
 <p class='comment'>Replaces the fixed dialogue tree used when no resolver is assigned.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/GameObjectSetupMenuTests.cs'>Tests/EditMode/GameObjectSetupMenuTests.cs, line 139</a></figcaption><pre><code>npc.SetDialogueTree(tree);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/GameObjectSetupMenuTests.cs'>Tests/EditMode/GameObjectSetupMenuTests.cs, line 255</a></figcaption><pre><code>npc.SetDialogueTree(tree);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-186-8'><code class='signature'>public void SetDialogueEventPlayer(DialogueEventPlayer eventPlayer)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 186</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-186-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-214-8'><code class='signature'>public void SetDialogueEventPlayer(DialogueEventPlayer eventPlayer)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Source, line 214</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDialogueBehaviour-Runtime-Characters-NPC-NPCDialogueBehaviour-cs-214-8'>Permalink</a></p>
 <p class='comment'>Assigns a different scene-local dialogue wrapper at runtime.</p>
-<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetDialogueEventPlayer(eventPlayer);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/ContextualDialogueInteractionTests.cs'>Tests/PlayMode/ContextualDialogueInteractionTests.cs, line 57</a></figcaption><pre><code>npc.SetDialogueEventPlayer(npcObject.AddComponent&lt;DialogueEventPlayer&gt;());</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCDoorOpener'><summary><code>NPCDoorOpener</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCDoorOpener</span></summary><div class='entry'>
@@ -488,13 +496,12 @@ without rebuilding control logic.</p>
 <p class='comment'>Checks the short corridor toward a movement destination and requests the nearest marked door to open when necessary.</p>
 <p class='comment'><strong>destination</strong> Current movement destination in world space.</p>
 <p class='comment'><strong>Returns</strong> Whether movement may continue, should wait, or is blocked by a locked door.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L1033-L1035'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, lines 1033–1035</a></figcaption><pre><code>return danDoorOpener != null &amp;&amp; danMovementTarget != null
-    ? danDoorOpener.EvaluatePath(danMovementTarget.position)
-    : NPCDoorTraversalStatus.Clear;</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NPCDoorTraversalTests.cs'>Tests/EditMode/NPCDoorTraversalTests.cs, lines 93–94</a></figcaption><pre><code>NPCDoorTraversalStatus firstStatus =
+    opener.EvaluatePath(Vector3.forward * 5f);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCDoorOpener-Runtime-Characters-NPC-NPCDoorOpener-cs-117-8'><code class='signature'>public void ClearPendingDoor()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCDoorOpener.cs'>Source, line 117</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCDoorOpener-Runtime-Characters-NPC-NPCDoorOpener-cs-117-8'>Permalink</a></p>
 <p class='comment'>Forgets a door wait when the owning movement operation is cancelled.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L556'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 556</a></figcaption><pre><code>danDoorOpener?.ClearPendingDoor();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCWaypointRouteBehaviour.cs'>Runtime/Characters/NPC/NPCWaypointRouteBehaviour.cs, line 162</a></figcaption><pre><code>doorOpener?.ClearPendingDoor();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCDoorTraversalStatus'><summary><code>NPCDoorTraversalStatus</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCDoorTraversalStatus</span></summary><div class='entry'>
@@ -517,49 +524,49 @@ without rebuilding control logic.</p>
 <code class='signature'>public class NPCLookAtBehaviour : NPCBehaviour</code>
 <p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Runtime/Characters/NPC/NPCLookAtBehaviour.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour'>Permalink</a></p>
 <p class='comment'>Rotates either the NPC&#39;s full body or only its head toward an assigned target. Humanoid head-only looking can use Animator IK to avoid fighting animated head bones.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-79-8'><code class='signature'>public bool HeadOnly { get; }</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 79</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-79-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-81-8'><code class='signature'>public bool HeadOnly { get; }</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 81</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-81-8'>Permalink</a></p>
 <p class='comment'>Gets whether this behavior rotates only the head.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-82-8'><code class='signature'>public Transform CurrentTarget { get; }</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 82</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-82-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-84-8'><code class='signature'>public Transform CurrentTarget { get; }</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 84</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-84-8'>Permalink</a></p>
 <p class='comment'>Gets the temporary target when present, otherwise the normal target.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-183-8'><code class='signature'>public void SetLookTarget(Transform target)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 183</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-183-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-185-8'><code class='signature'>public void SetLookTarget(Transform target)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 185</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-185-8'>Permalink</a></p>
 <p class='comment'>Sets the normal look target without changing the behavior&#39;s active state.</p>
 <p class='comment'><strong>target</strong> New normal look target.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetLookTarget(target);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-192-8'><code class='signature'>public void StartLookingAt(Transform target)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 192</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-192-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-194-8'><code class='signature'>public void StartLookingAt(Transform target)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 194</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-194-8'>Permalink</a></p>
 <p class='comment'>Sets a normal look target and activates looking.</p>
 <p class='comment'><strong>target</strong> Target to look toward.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.StartLookingAt(target);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-200-8'><code class='signature'>public void StartLookingAt(Transform target, Vector3 worldOffset)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 200</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-200-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-202-8'><code class='signature'>public void StartLookingAt(Transform target, Vector3 worldOffset)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 202</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-202-8'>Permalink</a></p>
 <p class='comment'>Sets a normal look target with a world-space offset and activates looking.</p>
 <p class='comment'><strong>target</strong> Target to look toward.</p>
 <p class='comment'><strong>worldOffset</strong> World-space offset from the target position.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Runtime/Handlers/PlayerLookHandler.cs, line 25</a></figcaption><pre><code>lookAt.StartLookingAt(target, offset);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Runtime/Handlers/PlayerLookHandler.cs, line 27</a></figcaption><pre><code>lookAt.StartLookingAt(target, offset);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-212-8'><code class='signature'>public void StartTemporaryLookAt(Transform target, Vector3 worldOffset = default)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 212</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-212-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-214-8'><code class='signature'>public void StartTemporaryLookAt(Transform target, Vector3 worldOffset = default)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 214</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-214-8'>Permalink</a></p>
 <p class='comment'>Temporarily overrides the normal look target. Dialogue and cutscenes can use this without destroying passive player-tracking state.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Runtime/Handlers/PlayerLookHandler.cs, line 39</a></figcaption><pre><code>lookAt.StartTemporaryLookAt(target, offset);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueNPCReactionTests.cs'>Tests/PlayMode/DialogueNPCReactionTests.cs, line 47</a></figcaption><pre><code>gaze.StartTemporaryLookAt(idleLook.transform, Vector3.up);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-221-8'><code class='signature'>public void StopTemporaryLook()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 221</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-221-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-240-8'><code class='signature'>public void StopTemporaryLook()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 240</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-240-8'>Permalink</a></p>
 <p class='comment'>Clears the temporary override and returns to the normal look target.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 245</a></figcaption><pre><code>lookAtBehaviour.StopTemporaryLook();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 273</a></figcaption><pre><code>lookAtBehaviour.StopTemporaryLook();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-228-8'><code class='signature'>public void StartLooking()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 228</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-228-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-266-8'><code class='signature'>public void StartLooking()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 266</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-266-8'>Permalink</a></p>
 <p class='comment'>Activates looking when a normal or temporary target is available.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.StartLooking();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-238-8'><code class='signature'>public void ClearLookTarget()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 238</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-238-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-276-8'><code class='signature'>public void ClearLookTarget()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 276</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-276-8'>Permalink</a></p>
 <p class='comment'>Clears the normal target while preserving any temporary override.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ClearLookTarget();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-248-8'><code class='signature'>public void StopLooking()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 248</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-248-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-286-8'><code class='signature'>public void StopLooking()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 286</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-286-8'>Permalink</a></p>
 <p class='comment'>Clears all targets and deactivates this behavior.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Runtime/Handlers/PlayerLookHandler.cs, line 53</a></figcaption><pre><code>lookAt.StopLooking();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueNPCReactionTests.cs'>Tests/PlayMode/DialogueNPCReactionTests.cs, line 87</a></figcaption><pre><code>gaze.StopLooking();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-259-8'><code class='signature'>public void SetHeadOnly(bool value)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 259</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-259-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-298-8'><code class='signature'>public void SetHeadOnly(bool value)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Source, line 298</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCLookAtBehaviour-Runtime-Characters-NPC-NPCLookAtBehaviour-cs-298-8'>Permalink</a></p>
 <p class='comment'>Changes between head-only and full-body looking.</p>
 <p class='comment'><strong>value</strong> True for head-only looking; false for full-body looking.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetHeadOnly(value);</code></pre></figure>
@@ -590,12 +597,12 @@ without rebuilding control logic.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCModeController-Runtime-Characters-NPC-NPCModeController-cs-51-8'><code class='signature'>public void SetMode(int index)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCModeController.cs'>Source, line 51</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCModeController-Runtime-Characters-NPC-NPCModeController-cs-51-8'>Permalink</a></p>
 <p class='comment'>Applies a mode by array index.</p>
 <p class='comment'><strong>index</strong> Index in the configured modes array.</p>
-<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetMode(index);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Dialogue/DialogueNPCReaction.cs'>Runtime/Dialogue/DialogueNPCReaction.cs, line 85</a></figcaption><pre><code>activeMode.SetMode(index);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCModeController-Runtime-Characters-NPC-NPCModeController-cs-82-8'><code class='signature'>public void SetModeByName(string modeName)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCModeController.cs'>Source, line 82</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCModeController-Runtime-Characters-NPC-NPCModeController-cs-82-8'>Permalink</a></p>
 <p class='comment'>Applies the first mode whose name matches, ignoring case.</p>
 <p class='comment'><strong>modeName</strong> Configured mode name.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCQueueMember.cs'>Runtime/Characters/NPC/NPCQueueMember.cs, line 192</a></figcaption><pre><code>modeController.SetModeByName(modeName.Trim());</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueNPCReactionTests.cs'>Tests/PlayMode/DialogueNPCReactionTests.cs, line 88</a></figcaption><pre><code>modes.SetModeByName(&quot;Patrol&quot;);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor'><summary><code>NPCNavMeshMotor</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor</span></summary><div class='entry'>
@@ -614,7 +621,7 @@ without rebuilding control logic.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-64-8'><code class='signature'>public bool TryPlaceOnNavMesh()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCNavMeshMotor.cs'>Source, line 64</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-64-8'>Permalink</a></p>
 <p class='comment'>Attempts to project and warp the agent onto a nearby NavMesh position.</p>
 <p class='comment'><strong>Returns</strong> True when the agent is already placed or was placed successfully.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L683'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 683</a></figcaption><pre><code>danMotor?.TryPlaceOnNavMesh();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.TryPlaceOnNavMesh();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-82-8'><code class='signature'>public bool SetDestination(Vector3 worldPosition, float sampleRadius = 2f)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCNavMeshMotor.cs'>Source, line 82</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-82-8'>Permalink</a></p>
 <p class='comment'>Projects a world position onto the NavMesh and assigns it as the destination.</p>
@@ -640,20 +647,20 @@ without rebuilding control logic.</p>
 <p class='comment'><strong>worldRotation</strong> Rotation applied after the agent is moved.</p>
 <p class='comment'><strong>sampleRadius</strong> Radius used to find a nearby NavMesh position.</p>
 <p class='comment'><strong>Returns</strong> True when the NPC was transported successfully.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L445'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 445</a></figcaption><pre><code>danMotor.Warp(hit.position, dan.transform.rotation, .2f)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/FlagTriggeredNPCArrival.cs'>Runtime/Characters/NPC/FlagTriggeredNPCArrival.cs, line 122</a></figcaption><pre><code>motor.Warp(transform.position, transform.rotation, navMeshSampleRadius)</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-145-8'><code class='signature'>public void Stop()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCNavMeshMotor.cs'>Source, line 145</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-145-8'>Permalink</a></p>
 <p class='comment'>Stops movement and clears the current path.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L303'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 303</a></figcaption><pre><code>danMotor.Stop();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 241</a></figcaption><pre><code>motor?.Stop();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-163-8'><code class='signature'>public void Resume()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCNavMeshMotor.cs'>Source, line 163</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-163-8'>Permalink</a></p>
 <p class='comment'>Allows the agent to resume its current path when ready.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 251</a></figcaption><pre><code>motor?.Resume();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDialogueBehaviour.cs'>Runtime/Characters/NPC/NPCDialogueBehaviour.cs, line 279</a></figcaption><pre><code>motor?.Resume();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-171-8'><code class='signature'>public void SetAutomaticRotation(bool enabledState)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCNavMeshMotor.cs'>Source, line 171</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCNavMeshMotor-Runtime-Characters-NPC-NPCNavMeshMotor-cs-171-8'>Permalink</a></p>
 <p class='comment'>Changes whether the NavMesh agent rotates its transform automatically.</p>
 <p class='comment'><strong>enabledState</strong> Whether automatic rotation should be enabled.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Runtime/Characters/NPC/NPCLookAtBehaviour.cs, line 281</a></figcaption><pre><code>motor?.SetAutomaticRotation(true);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCLookAtBehaviour.cs'>Runtime/Characters/NPC/NPCLookAtBehaviour.cs, line 320</a></figcaption><pre><code>motor?.SetAutomaticRotation(true);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCPathDoor'><summary><code>NPCPathDoor</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCPathDoor</span></summary><div class='entry'>
@@ -670,7 +677,8 @@ without rebuilding control logic.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCPathDoor-Runtime-Characters-NPC-NPCPathDoor-cs-117-8'><code class='signature'>public NPCPathDoorState RequestPassage()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCPathDoor.cs'>Source, line 117</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCPathDoor-Runtime-Characters-NPC-NPCPathDoor-cs-117-8'>Permalink</a></p>
 <p class='comment'>Requests passage without toggling an already-open door or invoking player effects.</p>
 <p class='comment'><strong>Returns</strong> The door state after evaluating or requesting passage.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/StationSequenceControllerTests.cs#L279'>Stolen &#183; Assets/Tests/Editor/StationSequenceControllerTests.cs, line 279</a></figcaption><pre><code>Assert.That(passage.RequestPassage(), Is.EqualTo(NPCPathDoorState.Opening));</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCDoorOpener.cs'>Runtime/Characters/NPC/NPCDoorOpener.cs, lines 79–80</a></figcaption><pre><code>NPCDoorTraversalStatus pendingStatus = ToTraversalStatus(
+    pendingDoor.RequestPassage());</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCPathDoorState'><summary><code>NPCPathDoorState</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCPathDoorState</span></summary><div class='entry'>
@@ -726,7 +734,7 @@ without rebuilding control logic.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-230-8'><code class='signature'>public void BeginQueue()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Source, line 230</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-230-8'>Permalink</a></p>
 <p class='comment'>Resets and begins processing members from the start of the queue.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L877'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 877</a></figcaption><pre><code>customerQueue?.BeginQueue();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NPCQueueControllerTests.cs'>Tests/EditMode/NPCQueueControllerTests.cs, line 70</a></figcaption><pre><code>queue.BeginQueue();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-258-8'><code class='signature'>public void ResetQueue(bool hideMembers = true)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Source, line 258</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-258-8'>Permalink</a></p>
 <p class='comment'>Returns the queue and all configured members to their inactive state.</p>
@@ -735,26 +743,26 @@ without rebuilding control logic.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-265-8'><code class='signature'>public void PauseQueue()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Source, line 265</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-265-8'>Permalink</a></p>
 <p class='comment'>Temporarily stops every active member without discarding route progress.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L464'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 464</a></figcaption><pre><code>customerQueue?.PauseQueue();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NPCQueueControllerTests.cs'>Tests/EditMode/NPCQueueControllerTests.cs, line 361</a></figcaption><pre><code>queue.PauseQueue();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-281-8'><code class='signature'>public void ResumeQueue()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Source, line 281</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-281-8'>Permalink</a></p>
 <p class='comment'>Continues every route segment held by PauseQueue.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L442'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 442</a></figcaption><pre><code>customerQueue?.ResumeQueue();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NPCQueueControllerTests.cs'>Tests/EditMode/NPCQueueControllerTests.cs, line 365</a></figcaption><pre><code>queue.ResumeQueue();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-309-8'><code class='signature'>public bool BeginService()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Source, line 309</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-309-8'>Permalink</a></p>
 <p class='comment'>Marks the ready front member as actively being served.</p>
 <p class='comment'><strong>Returns</strong> True when service began.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L761'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 761</a></figcaption><pre><code>customerQueue.BeginService()</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NPCQueueControllerTests.cs'>Tests/EditMode/NPCQueueControllerTests.cs, line 95</a></figcaption><pre><code>Assert.That(queue.BeginService(), Is.True);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-326-8'><code class='signature'>public bool CompleteService()</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Source, line 326</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-326-8'>Permalink</a></p>
 <p class='comment'>Sends the front member to the exit and advances the line after departure.</p>
 <p class='comment'><strong>Returns</strong> True when departure began.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L849'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 849</a></figcaption><pre><code>customerQueue.CompleteService()</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NPCQueueControllerTests.cs'>Tests/EditMode/NPCQueueControllerTests.cs, line 97</a></figcaption><pre><code>Assert.That(queue.CompleteService(), Is.True);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-343-8'><code class='signature'>public bool Enqueue(NPCQueueMember member)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Source, line 343</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-343-8'>Permalink</a></p>
 <p class='comment'>Adds a member to the end of the runtime queue.</p>
 <p class='comment'><strong>Returns</strong> True when the member was valid and not already queued.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/StationSequenceControllerTests.cs#L456'>Stolen &#183; Assets/Tests/Editor/StationSequenceControllerTests.cs, line 456</a></figcaption><pre><code>queue.Enqueue(member);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NPCDoorTraversalTests.cs'>Tests/EditMode/NPCDoorTraversalTests.cs, line 310</a></figcaption><pre><code>Assert.That(queue.Enqueue(member), Is.True);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-366-8'><code class='signature'>public void CancelQueue(bool hideMembers = true)</code><p class='source'><a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Source, line 366</a> · <a href='#api-QuietStatic.Toolkit.Characters.NPC.NPCQueueController-Runtime-Characters-NPC-NPCQueueController-cs-366-8'>Permalink</a></p>
 <p class='comment'>Stops movement and optionally hides all members without raising completion.</p>
@@ -764,7 +772,7 @@ without rebuilding control logic.</p>
 <p class='comment'>Reconstructs logical state without replaying queue or member lifecycle callbacks.</p>
 <p class='comment'><strong>memberIndex</strong> Index of the member at the front of the restored queue.</p>
 <p class='comment'><strong>state</strong> Logical state restored for that member.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L338'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 338</a></figcaption><pre><code>customerQueue?.RestoreAt(customerIndex, NPCQueueMemberState.Entering);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NPCQueueControllerTests.cs'>Tests/EditMode/NPCQueueControllerTests.cs, line 145</a></figcaption><pre><code>queue.RestoreAt(0, NPCQueueMemberState.ReadyForService);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueMember'><summary><code>NPCQueueMember</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCQueueMember</span></summary><div class='entry'>
@@ -793,7 +801,7 @@ without rebuilding control logic.</p>
 <p class='comment'>Applies a queue state and its configured behavior and presentation hooks.</p>
 <p class='comment'><strong>state</strong> New queue lifecycle state.</p>
 <p class='comment'><strong>notifyListeners</strong> Whether this member&#39;s animation triggers and lifecycle UnityEvents should run. Restore operations can suppress them while still applying the behavior mode for the state.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/StationCounterReactionTests.cs#L22'>Stolen &#183; Assets/Tests/Editor/StationCounterReactionTests.cs, line 22</a></figcaption><pre><code>member.ApplyState(NPCQueueMemberState.ReadyForService, false);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ApplyState(state, notifyListeners);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.NPC.NPCQueueMemberState'><summary><code>NPCQueueMemberState</code> <span class='source'>QuietStatic.Toolkit.Characters.NPC.NPCQueueMemberState</span></summary><div class='entry'>
@@ -1002,6 +1010,25 @@ without rebuilding control logic.</p>
 <p class='comment'>Disables player movement. Can be used for events requiring locking the player in place</p>
 <p class='comment'><strong>enabled</strong> Whether movement should be enabled or not</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/Player/PlayerActivityHandler.cs'>Runtime/Characters/Player/PlayerActivityHandler.cs, line 103</a></figcaption><pre><code>playerController?.SetMovementEnabled(false);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.PlayerManager'><summary><code>PlayerManager</code> <span class='source'>QuietStatic.PlayerManager</span></summary><div class='entry'>
+<code class='signature'>public class PlayerManager : ToolkitSingleton&lt;PlayerManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Characters/Player/PlayerManager.cs'>Runtime/Characters/Player/PlayerManager.cs, line 14</a> · <a href='#api-QuietStatic.PlayerManager'>Permalink</a></p>
+<p class='comment'>Provides a stable reference to the active player root for persistent systems.</p>
+<p class='comment'><strong>Remarks</strong> Assign the player in the Inspector. Scene objects should prefer player-facing handlers and events; this manager is intended for systems that genuinely need the shared root.</p>
+<div class='member' id='api-QuietStatic.PlayerManager-Runtime-Characters-Player-PlayerManager-cs-28-8'><code class='signature'>public event Action&lt;GameObject, GameObject&gt; PlayerChanged</code><p class='source'><a href='../../../Runtime/Characters/Player/PlayerManager.cs'>Source, line 28</a> · <a href='#api-QuietStatic.PlayerManager-Runtime-Characters-Player-PlayerManager-cs-28-8'>Permalink</a></p>
+<p class='comment'>Raised when the active player reference changes.</p>
+<p class='comment'><strong>Remarks</strong> The first argument is the previously registered player and the second argument is the newly registered player. Either argument can be null. Reassigning the current player does not raise this event.</p>
+</div>
+<div class='member' id='api-QuietStatic.PlayerManager-Runtime-Characters-Player-PlayerManager-cs-33-8'><code class='signature'>public GameObject Player { get; }</code><p class='source'><a href='../../../Runtime/Characters/Player/PlayerManager.cs'>Source, line 33</a> · <a href='#api-QuietStatic.PlayerManager-Runtime-Characters-Player-PlayerManager-cs-33-8'>Permalink</a></p>
+<p class='comment'>Gets the configured active player root, or null when none is assigned.</p>
+</div>
+<div class='member' id='api-QuietStatic.PlayerManager-Runtime-Characters-Player-PlayerManager-cs-46-8'><code class='signature'>public void SetPlayer(GameObject newPlayer)</code><p class='source'><a href='../../../Runtime/Characters/Player/PlayerManager.cs'>Source, line 46</a> · <a href='#api-QuietStatic.PlayerManager-Runtime-Characters-Player-PlayerManager-cs-46-8'>Permalink</a></p>
+<p class='comment'>Registers the active player root.</p>
+<p class='comment'><strong>newPlayer</strong> Player root to register, or null to clear the active player.</p>
+<p class='comment'><strong>Remarks</strong> Setting the already registered reference is idempotent and does not notify listeners. Reference identity is used so a destroyed Unity object can still be replaced with an actual null reference.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/PlayerManagerTests.cs'>Tests/EditMode/PlayerManagerTests.cs, line 40</a></figcaption><pre><code>manager.SetPlayer(firstPlayer);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Characters.VelocityReporter'><summary><code>VelocityReporter</code> <span class='source'>QuietStatic.Toolkit.Characters.VelocityReporter</span></summary><div class='entry'>

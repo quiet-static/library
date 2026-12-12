@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Handlers</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Flags.FlagHandler'><code>QuietStatic.Toolkit.Flags.FlagHandler</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L659'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 659</a></figcaption><pre><code>introductionCompleteFlags?.SetFlags();</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.SceneTransitionHandler'><code>QuietStatic.SceneTransitionHandler</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SceneFlowEdgeContractTests.cs'>Tests/EditMode/SceneFlowEdgeContractTests.cs, line 183</a></figcaption><pre><code>bool accepted = handler.TryTransition();</code></pre></figure></section>
 <section class='guide' id='guide-runtime-handlers-readme-md'><h1 id='guide-runtime-handlers-readme-md-handlers'>Handlers</h1>
 <p>Handlers are UnityEvent-friendly entry points between scene objects and persistent
 systems. They keep triggers, animation events, and UI buttons from referencing managers.</p>
@@ -109,7 +109,7 @@ and Timeline signals to the persistent scene-flow system. Prefer a configured
 UnityEvent entry point. A mapped transition carries its connection ID into the
 destination definition; direct transitions can provide an optional custom condition ID.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Audio.AudioHandler'><summary><code>AudioHandler</code> <span class='source'>QuietStatic.Toolkit.Audio.AudioHandler</span></summary><div class='entry'>
 <code class='signature'>public class AudioHandler : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Handlers/AudioHandler.cs'>Runtime/Handlers/AudioHandler.cs, line 15</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioHandler'>Permalink</a></p>
@@ -219,7 +219,7 @@ destination definition; direct transitions can provide an optional custom condit
 <div class='member' id='api-QuietStatic.Toolkit.Flags.FlagHandler-Runtime-Handlers-FlagHandler-cs-58-8'><code class='signature'>public void SetFlags()</code><p class='source'><a href='../../../Runtime/Handlers/FlagHandler.cs'>Source, line 58</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagHandler-Runtime-Handlers-FlagHandler-cs-58-8'>Permalink</a></p>
 <p class='comment'>Sets every flag configured in flagsToSet.</p>
 <p class='comment'><strong>Remarks</strong> This method is designed to be called from the Inspector, such as from a UnityEvent, animation event, trigger event, or UI button. If no FlagManager singleton exists, the method safely does nothing.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L659'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 659</a></figcaption><pre><code>introductionCompleteFlags?.SetFlags();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetFlags();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Flags.FlagHandler-Runtime-Handlers-FlagHandler-cs-83-8'><code class='signature'>public void SetFlag(string flagId)</code><p class='source'><a href='../../../Runtime/Handlers/FlagHandler.cs'>Source, line 83</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagHandler-Runtime-Handlers-FlagHandler-cs-83-8'>Permalink</a></p>
 <p class='comment'>Sets a single flag by id.</p>
@@ -298,19 +298,19 @@ destination definition; direct transitions can provide an optional custom condit
 <code class='signature'>public class PlayerLookHandler : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Runtime/Handlers/PlayerLookHandler.cs, line 9</a> · <a href='#api-QuietStatic.PlayerLookHandler'>Permalink</a></p>
 <p class='comment'>Scene-local bridge for making an NPC look toward the persistent player.</p>
-<div class='member' id='api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-18-8'><code class='signature'>public void LookAtPlayer()</code><p class='source'><a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Source, line 18</a> · <a href='#api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-18-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-20-8'><code class='signature'>public void LookAtPlayer()</code><p class='source'><a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Source, line 20</a> · <a href='#api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-20-8'>Permalink</a></p>
 <p class='comment'>Starts looking at the player registered with PlayerManager.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.LookAtPlayer();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-32-8'><code class='signature'>public void LookAtPlayerTemporarily()</code><p class='source'><a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Source, line 32</a> · <a href='#api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-32-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-34-8'><code class='signature'>public void LookAtPlayerTemporarily()</code><p class='source'><a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Source, line 34</a> · <a href='#api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-34-8'>Permalink</a></p>
 <p class='comment'>Temporarily looks at the player without replacing the NPC&#39;s ordinary look target. Intended for dialogue and cutscenes.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.LookAtPlayerTemporarily();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-43-8'><code class='signature'>public void StopLookingAtPlayerTemporarily()</code><p class='source'><a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Source, line 43</a> · <a href='#api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-43-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-45-8'><code class='signature'>public void StopLookingAtPlayerTemporarily()</code><p class='source'><a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Source, line 45</a> · <a href='#api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-45-8'>Permalink</a></p>
 <p class='comment'>Ends a dialogue or cutscene look override.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.StopLookingAtPlayerTemporarily();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-49-8'><code class='signature'>public void StopLookingAtPlayer()</code><p class='source'><a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Source, line 49</a> · <a href='#api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-49-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-51-8'><code class='signature'>public void StopLookingAtPlayer()</code><p class='source'><a href='../../../Runtime/Handlers/PlayerLookHandler.cs'>Source, line 51</a> · <a href='#api-QuietStatic.PlayerLookHandler-Runtime-Handlers-PlayerLookHandler-cs-51-8'>Permalink</a></p>
 <p class='comment'>Stops the configured NPC look-at behavior.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.StopLookingAtPlayer();</code></pre></figure>
 </div>
@@ -332,7 +332,7 @@ destination definition; direct transitions can provide an optional custom condit
 </div>
 <div class='member' id='api-QuietStatic.SceneTransitionHandler-Runtime-Handlers-SceneTransitionHandler-cs-90-8'><code class='signature'>public bool TryTransition()</code><p class='source'><a href='../../../Runtime/Handlers/SceneTransitionHandler.cs'>Source, line 90</a> · <a href='#api-QuietStatic.SceneTransitionHandler-Runtime-Handlers-SceneTransitionHandler-cs-90-8'>Permalink</a></p>
 <p class='comment'>Attempts the configured transition and reports whether it was accepted for execution or completed successfully during dispatch.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/TitleMenuActions.cs#L149'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/TitleMenuActions.cs, line 149</a></figcaption><pre><code>startTransition.TryTransition()</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SceneFlowEdgeContractTests.cs'>Tests/EditMode/SceneFlowEdgeContractTests.cs, line 183</a></figcaption><pre><code>bool accepted = handler.TryTransition();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.SceneTransitionHandler-Runtime-Handlers-SceneTransitionHandler-cs-101-8'><code class='signature'>public void TransitionToConnection(string id)</code><p class='source'><a href='../../../Runtime/Handlers/SceneTransitionHandler.cs'>Source, line 101</a> · <a href='#api-QuietStatic.SceneTransitionHandler-Runtime-Handlers-SceneTransitionHandler-cs-101-8'>Permalink</a></p>
 <p class='comment'>Transitions using a connection ID supplied by a UnityEvent.</p>

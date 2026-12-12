@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / UI</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-GameQuitter'><code>GameQuitter</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/MenuExitConfirmation.cs#L64'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/MenuExitConfirmation.cs, line 64</a></figcaption><pre><code>quitter?.QuitGame();</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-GameQuitter'><code>GameQuitter</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/UI/Menu/PauseMenuView.cs'>Runtime/UI/Menu/PauseMenuView.cs, line 84</a></figcaption><pre><code>gameQuitter?.QuitGame()</code></pre></figure></section>
 <section class='guide' id='guide-runtime-ui-menu-readme-md'><h1 id='guide-runtime-ui-menu-readme-md-menu'>Menu</h1>
 <p><code>GameQuitter</code> exposes a UnityEvent-friendly quit action. In the Editor it stops Play Mode;
 in a player build it requests application exit.</p>
@@ -130,7 +130,7 @@ screen-space meters. <code>WorldSpaceProgressBar</code> applies it directly, whi
 This keeps screen-space interaction meters visually consistent with world-space
 meters without changing where either one is rendered.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.UI.AudibleButton'><summary><code>AudibleButton</code> <span class='source'>QuietStatic.Toolkit.UI.AudibleButton</span></summary><div class='entry'>
 <code class='signature'>public sealed class AudibleButton : Button</code>
 <p class='source'><a href='../../../Runtime/UI/AudibleButton.cs'>Runtime/UI/AudibleButton.cs, line 9</a> · <a href='#api-QuietStatic.Toolkit.UI.AudibleButton'>Permalink</a></p>
@@ -161,25 +161,25 @@ meters without changing where either one is rendered.</p>
 <p class='source'><a href='../../../Runtime/UI/Menu/GameQuitter.cs'>Runtime/UI/Menu/GameQuitter.cs, line 17</a> · <a href='#api-GameQuitter'>Permalink</a></p>
 <p class='comment'>Provides a simple way to quit the game from either code, UI buttons, UnityEvents, or an optional keyboard shortcut.</p>
 <p class='comment'><strong>Remarks</strong> In a built player, this component calls Application.Quit(). In the Unity Editor, it stops Play Mode instead, which makes the same quit flow testable while developing. Attach this component to any scene object that should be able to quit the game. For menu usage, connect QuitGame to a UI Button&#39;s OnClick event.</p>
-<div class='member' id='api-GameQuitter-Runtime-UI-Menu-GameQuitter-cs-53-4'><code class='signature'>public void QuitGame()</code><p class='source'><a href='../../../Runtime/UI/Menu/GameQuitter.cs'>Source, line 53</a> · <a href='#api-GameQuitter-Runtime-UI-Menu-GameQuitter-cs-53-4'>Permalink</a></p>
+<div class='member' id='api-GameQuitter-Runtime-UI-Menu-GameQuitter-cs-56-4'><code class='signature'>public void QuitGame()</code><p class='source'><a href='../../../Runtime/UI/Menu/GameQuitter.cs'>Source, line 56</a> · <a href='#api-GameQuitter-Runtime-UI-Menu-GameQuitter-cs-56-4'>Permalink</a></p>
 <p class='comment'>Quits the application.</p>
 <p class='comment'><strong>Remarks</strong> Unity builds quit through Application.Quit(). The Unity Editor does not quit the editor application itself; instead, it exits Play Mode.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/MenuExitConfirmation.cs#L64'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/MenuExitConfirmation.cs, line 64</a></figcaption><pre><code>quitter?.QuitGame();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/UI/Menu/PauseMenuView.cs'>Runtime/UI/Menu/PauseMenuView.cs, line 84</a></figcaption><pre><code>gameQuitter?.QuitGame()</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.UI.HudVisibilityController'><summary><code>HudVisibilityController</code> <span class='source'>QuietStatic.Toolkit.UI.HudVisibilityController</span></summary><div class='entry'>
 <code class='signature'>public class HudVisibilityController : MonoBehaviour</code>
-<p class='source'><a href='../../../Runtime/UI/HudVisibilityController.cs'>Runtime/UI/HudVisibilityController.cs, line 13</a> · <a href='#api-QuietStatic.Toolkit.UI.HudVisibilityController'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/UI/HudVisibilityController.cs'>Runtime/UI/HudVisibilityController.cs, line 14</a> · <a href='#api-QuietStatic.Toolkit.UI.HudVisibilityController'>Permalink</a></p>
 <p class='comment'>Shows or hides a HUD element based on the current global game state.</p>
-<p class='comment'><strong>Remarks</strong> This component is generic and can control a crosshair, health bar, objective panel, interaction prompt, stamina display, or any other HUD object.</p>
-<div class='member' id='api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-30-8'><code class='signature'>public bool IsVisible { get; }</code><p class='source'><a href='../../../Runtime/UI/HudVisibilityController.cs'>Source, line 30</a> · <a href='#api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-30-8'>Permalink</a></p>
+<p class='comment'><strong>Remarks</strong> This component is generic and can control a crosshair, health bar, objective panel, interaction prompt, stamina display, or any other HUD object. Keep the controller on an object that stays enabled when the target is hidden.</p>
+<div class='member' id='api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-31-8'><code class='signature'>public bool IsVisible { get; }</code><p class='source'><a href='../../../Runtime/UI/HudVisibilityController.cs'>Source, line 31</a> · <a href='#api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-31-8'>Permalink</a></p>
 <p class='comment'>Gets whether the HUD target is currently visible.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-72-8'><code class='signature'>public void RefreshVisibility()</code><p class='source'><a href='../../../Runtime/UI/HudVisibilityController.cs'>Source, line 72</a> · <a href='#api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-72-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-62-8'><code class='signature'>public void RefreshVisibility()</code><p class='source'><a href='../../../Runtime/UI/HudVisibilityController.cs'>Source, line 62</a> · <a href='#api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-62-8'>Permalink</a></p>
 <p class='comment'>Refreshes the HUD based on the current global game state.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RefreshVisibility();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-86-8'><code class='signature'>public void SetVisible(bool visible)</code><p class='source'><a href='../../../Runtime/UI/HudVisibilityController.cs'>Source, line 86</a> · <a href='#api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-86-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-76-8'><code class='signature'>public void SetVisible(bool visible)</code><p class='source'><a href='../../../Runtime/UI/HudVisibilityController.cs'>Source, line 76</a> · <a href='#api-QuietStatic.Toolkit.UI.HudVisibilityController-Runtime-UI-HudVisibilityController-cs-76-8'>Permalink</a></p>
 <p class='comment'>Forces the HUD visible or hidden regardless of game state.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetVisible(visible);</code></pre></figure>
 </div>
@@ -199,7 +199,7 @@ meters without changing where either one is rendered.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ShowSettingsPage();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.UI.Menu.PauseMenuView-Runtime-UI-Menu-PauseMenuView-cs-83-8'><code class='signature'>public void Resume()</code><p class='source'><a href='../../../Runtime/UI/Menu/PauseMenuView.cs'>Source, line 83</a> · <a href='#api-QuietStatic.Toolkit.UI.Menu.PauseMenuView-Runtime-UI-Menu-PauseMenuView-cs-83-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs#L173'>Stolen &#183; Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs, line 173</a></figcaption><pre><code>view.Resume();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Resume();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.UI.Menu.PauseMenuView-Runtime-UI-Menu-PauseMenuView-cs-84-8'><code class='signature'>public void ExitGame()</code><p class='source'><a href='../../../Runtime/UI/Menu/PauseMenuView.cs'>Source, line 84</a> · <a href='#api-QuietStatic.Toolkit.UI.Menu.PauseMenuView-Runtime-UI-Menu-PauseMenuView-cs-84-8'>Permalink</a></p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ExitGame();</code></pre></figure>

@@ -84,16 +84,58 @@
   <main>
 <h1>Editor / Interactions</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Editor.Interactions.InteractionTargetColliderUtility'><code>QuietStatic.Toolkit.Editor.Interactions.InteractionTargetColliderUtility</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InteractionTargetColliderUtilityTests.cs'>Tests/EditMode/InteractionTargetColliderUtilityTests.cs, lines 29–31</a></figcaption><pre><code>Assert.That(
-    InteractionTargetColliderUtility.HasRaycastCollider(target),
-    Is.True);</code></pre></figure></section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterBuilderWindow'><code>QuietStatic.Toolkit.Editor.Interactions.ClutterBuilderWindow</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Editor/Interactions/ClutterMenu.cs'>Editor/Interactions/ClutterMenu.cs, line 9</a></figcaption><pre><code>ClutterBuilderWindow.Open()</code></pre></figure></section>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterBuilderWindow'><summary><code>ClutterBuilderWindow</code> <span class='source'>QuietStatic.Toolkit.Editor.Interactions.ClutterBuilderWindow</span></summary><div class='entry'>
+<code class='signature'>public sealed partial class ClutterBuilderWindow</code>
+<p class='source'><a href='../../../Editor/Interactions/ClutterBuilderAssetTab.cs'>Editor/Interactions/ClutterBuilderAssetTab.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterBuilderWindow'>Permalink</a></p>
+<code class='signature'>public sealed partial class ClutterBuilderWindow : EditorWindow</code>
+<p class='source'><a href='../../../Editor/Interactions/ClutterBuilderWindow.cs'>Editor/Interactions/ClutterBuilderWindow.cs, line 13</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterBuilderWindow'>Permalink</a></p>
+<p class='comment'>Assembles reusable clutter, places prefabs, and previews batch interaction setup.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterBuilderWindow-Editor-Interactions-ClutterBuilderWindow-cs-44-8'><code class='signature'>public static void Open()</code><p class='source'><a href='../../../Editor/Interactions/ClutterBuilderWindow.cs'>Source, line 44</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterBuilderWindow-Editor-Interactions-ClutterBuilderWindow-cs-44-8'>Permalink</a></p>
+<p class='comment'>Opens the authoring window from the Content Workspace.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Interactions/ClutterMenu.cs'>Editor/Interactions/ClutterMenu.cs, line 9</a></figcaption><pre><code>ClutterBuilderWindow.Open()</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterInteractableWindow'><summary><code>ClutterInteractableWindow</code> <span class='source'>QuietStatic.Toolkit.Editor.Interactions.ClutterInteractableWindow</span></summary><div class='entry'>
 <code class='signature'>public sealed class ClutterInteractableWindow : EditorWindow</code>
 <p class='source'><a href='../../../Editor/Interactions/ClutterInteractableWindow.cs'>Editor/Interactions/ClutterInteractableWindow.cs, line 13</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterInteractableWindow'>Permalink</a></p>
 <p class='comment'>Finds and authors lightweight flavor-text interactions in loaded scenes.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterInteractableWindow-Editor-Interactions-ClutterInteractableWindow-cs-20-8'><code class='signature'>public static void Open()</code><p class='source'><a href='../../../Editor/Interactions/ClutterInteractableWindow.cs'>Source, line 20</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterInteractableWindow-Editor-Interactions-ClutterInteractableWindow-cs-20-8'>Permalink</a></p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>ClutterInteractableWindow.Open();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode'><summary><code>ClutterPlacementMode</code> <span class='source'>QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode</span></summary><div class='entry'>
+<code class='signature'>public static class ClutterPlacementMode</code>
+<p class='source'><a href='../../../Editor/Interactions/ClutterSurfacePlacement.cs'>Editor/Interactions/ClutterSurfacePlacement.cs, line 761</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode'>Permalink</a></p>
+<p class='comment'>Controls the editor&#39;s repeatable Scene view mode for placing clutter prefabs and models.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-764-8'><code class='signature'>public static bool IsActive { get; }</code><p class='source'><a href='../../../Editor/Interactions/ClutterSurfacePlacement.cs'>Source, line 764</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-764-8'>Permalink</a></p>
+<p class='comment'>Whether the Scene view is currently in clutter placement mode.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-767-8'><code class='signature'>public static bool CanEnable { get; }</code><p class='source'><a href='../../../Editor/Interactions/ClutterSurfacePlacement.cs'>Source, line 767</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-767-8'>Permalink</a></p>
+<p class='comment'>Whether placement can start in the current editor context.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-770-8'><code class='signature'>public static void Enable()</code><p class='source'><a href='../../../Editor/Interactions/ClutterSurfacePlacement.cs'>Source, line 770</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-770-8'>Permalink</a></p>
+<p class='comment'>Starts the mode, using the current Project prefab or model selection when available.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Interactions/ClutterMenu.cs'>Editor/Interactions/ClutterMenu.cs, line 17</a></figcaption><pre><code>ClutterPlacementMode.Enable();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-773-8'><code class='signature'>public static void Enable(GameObject prefab)</code><p class='source'><a href='../../../Editor/Interactions/ClutterSurfacePlacement.cs'>Source, line 773</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-773-8'>Permalink</a></p>
+<p class='comment'>Starts placement with a prefab or model asset, or changes the prop in an active placement session.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Interactions/ClutterBuilderAssetTab.cs'>Editor/Interactions/ClutterBuilderAssetTab.cs, line 288</a></figcaption><pre><code>Run(() =&gt; ClutterPlacementMode.Enable(prefab));</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-776-8'><code class='signature'>public static void Disable()</code><p class='source'><a href='../../../Editor/Interactions/ClutterSurfacePlacement.cs'>Source, line 776</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementMode-Editor-Interactions-ClutterSurfacePlacement-cs-776-8'>Permalink</a></p>
+<p class='comment'>Ends the mode, leaving placed instances available through Unity&#39;s Undo history.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Interactions/ClutterMenu.cs'>Editor/Interactions/ClutterMenu.cs, line 15</a></figcaption><pre><code>ClutterPlacementMode.Disable();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementPrefab'><summary><code>ClutterPlacementPrefab</code> <span class='source'>QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementPrefab</span></summary><div class='entry'>
+<code class='signature'>public static class ClutterPlacementPrefab</code>
+<p class='source'><a href='../../../Editor/Interactions/ClutterPlacementPrefab.cs'>Editor/Interactions/ClutterPlacementPrefab.cs, line 13</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementPrefab'>Permalink</a></p>
+<p class='comment'>Creates and finds game-owned variants of prefab and model assets used as props.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementPrefab-Editor-Interactions-ClutterPlacementPrefab-cs-26-8'><code class='signature'>public static GameObject GetOrCreate(GameObject source)</code><p class='source'><a href='../../../Editor/Interactions/ClutterPlacementPrefab.cs'>Source, line 26</a> · <a href='#api-QuietStatic.Toolkit.Editor.Interactions.ClutterPlacementPrefab-Editor-Interactions-ClutterPlacementPrefab-cs-26-8'>Permalink</a></p>
+<p class='comment'>Gets the project variant to place, creating one reusable variant for the source asset when needed.</p>
+<p class='comment'><strong>source</strong> The root GameObject of a prefab or model asset.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ClutterPlacementPrefabTests.cs'>Tests/EditMode/ClutterPlacementPrefabTests.cs, line 133</a></figcaption><pre><code>Assert.That(ClutterPlacementPrefab.GetOrCreate(source), Is.EqualTo(variant));</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Interactions.InteractableEditor'><summary><code>InteractableEditor</code> <span class='source'>QuietStatic.Toolkit.Editor.Interactions.InteractableEditor</span></summary><div class='entry'>

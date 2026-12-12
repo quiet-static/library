@@ -78,7 +78,7 @@
     <input type="search" id="search">
     <div id="result" role="status"></div>
     <h2>On this page</h2>
-    <ul><li><a href='#guide-docs-guides-codebasegapaudit-md'>CodebaseGapAudit <small>docs/Guides/CodebaseGapAudit.md</small></a></li>
+    <ul><li><a href='#guide-docs-guides-architectureanddevelopment-md'>ArchitectureAndDevelopment <small>docs/Guides/ArchitectureAndDevelopment.md</small></a></li>
 <li><a href='#guide-docs-guides-editor-batchmaterialcreator-md'>BatchMaterialCreator <small>docs/Guides/Editor/BatchMaterialCreator.md</small></a></li>
 <li><a href='#guide-docs-guides-editor-gameobjectsetupmenu-md'>GameObjectSetupMenu <small>docs/Guides/Editor/GameObjectSetupMenu.md</small></a></li>
 <li><a href='#guide-docs-guides-editor-narrativeandvalidationtools-md'>NarrativeAndValidationTools <small>docs/Guides/Editor/NarrativeAndValidationTools.md</small></a></li>
@@ -112,7 +112,7 @@
 <li><a href='#guide-runtime-cinematics-cinematicbarsoverlaysetup-md'>CinematicBarsOverlaySetup <small>Runtime/Cinematics/CinematicBarsOverlaySetup.md</small></a></li>
 <li><a href='#guide-runtime-cinematics-readme-md'>Cinematics <small>Runtime/Cinematics/README.md</small></a></li>
 <li><a href='#guide-runtime-core-readme-md'>Core <small>Runtime/Core/README.md</small></a></li>
-<li><a href='#guide-runtime-deductions-deductions-readme-md'>Deductions <small>Runtime/Deductions/Deductions/README.md</small></a></li>
+<li><a href='#guide-runtime-deductions-readme-md'>Deductions <small>Runtime/Deductions/README.md</small></a></li>
 <li><a href='#guide-runtime-dialogue-readme-md'>Dialogue <small>Runtime/Dialogue/README.md</small></a></li>
 <li><a href='#guide-runtime-event-readme-md'>Event <small>Runtime/Event/README.md</small></a></li>
 <li><a href='#guide-runtime-flags-readme-md'>Flags <small>Runtime/Flags/README.md</small></a></li>
@@ -138,67 +138,142 @@
   </aside>
   <main>
 <h1>Guides</h1><p>Setup, authoring, and module notes for the Quiet Static Library.</p>
-<section class='guide' id='guide-docs-guides-codebasegapaudit-md'><h1 id='guide-docs-guides-codebasegapaudit-md-codebase-gap-audit'>Codebase Gap Audit</h1>
-<h2 id='guide-docs-guides-codebasegapaudit-md-current-strengths'>Current strengths</h2>
-<p>The library has clear runtime boundaries for persistent managers, scene handlers,
-ScriptableObject definitions, request channels, and stable string IDs. Scene flow,
-dialogue, objectives, saving, settings, input modes, horror tension, and jumpscares
-all expose UnityEvent-friendly entry points. Edit Mode coverage exercises the main
-data and manager contracts.</p>
-<h2 id='guide-docs-guides-codebasegapaudit-md-gaps-and-recommended-follow-up'>Gaps and recommended follow-up</h2>
-<h3 id='guide-docs-guides-codebasegapaudit-md-project-wiring-cannot-be-fully-supplied-by-the-package'>Project wiring cannot be fully supplied by the package</h3>
+<section class='guide' id='guide-docs-guides-architectureanddevelopment-md'><h1 id='guide-docs-guides-architectureanddevelopment-md-architecture-and-development'>Architecture and development</h1>
+<p>Quiet Static is a Unity 6.3 package. Install it through Package Manager, then use
+<strong>Quiet Static &gt; Setup &gt; Import and Open Executable Example</strong> to see a complete
+bootstrap, retained systems scene, and a content interaction that completes an
+objective. <a href='guides.html#guide-readme-md'>Package installation and dependencies</a></p>
+<h2 id='guide-docs-guides-architectureanddevelopment-md-code-state-and-communication'>Code, state, and communication</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Owner and normal entry points</th>
+<th>Lifetime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene flow and spawning</td>
+<td><code>SceneBootstrapper</code> starts a scene profile. <code>SceneFlowManager</code> handles transition requests and completion. <code>SpawnManager</code> places targets at authored spawn points.</td>
+<td>Retained systems coordinate additively loaded content scenes.</td>
+</tr>
+<tr>
+<td>State, input, time, and pause</td>
+<td><code>GameStateManager</code> owns the current mode. <code>InputModeManager</code> maps modes and temporary blocks to input groups. <code>GameClockManager</code> owns game minutes. <code>PauseManager</code> coordinates pause presentation.</td>
+<td>The systems scene owns shared instances. UI releases its input, time, or cursor claims during teardown.</td>
+</tr>
+<tr>
+<td>Flags, objectives, and narrative</td>
+<td><code>FlagManager</code> owns typed flags. <code>ObjectiveManager</code> evaluates configured requirements against the current source. <code>StorySequenceRunner</code> owns its own stage and progression.</td>
+<td>Definition assets configure initial values and rules. Session state lives in managers or runners.</td>
+</tr>
+<tr>
+<td>Dialogue</td>
+<td><code>DialogueTree</code> and resolver assets define content. <code>DialogueRunner</code> advances a session. <code>DialogueUIManager</code> presents the active session and relays choices.</td>
+<td>Each run has an identity. Presentation and camera recovery follow that run.</td>
+</tr>
+<tr>
+<td>Cinematics and cameras</td>
+<td><code>CutsceneManager</code> and <code>CutsceneSequenceRunner</code> start and advance sequences. <code>ScreenFader</code> handles fades. <code>CameraManager</code> and camera controllers own focus and framing.</td>
+<td>The sequence releases presentation control when it finishes or is interrupted.</td>
+</tr>
+<tr>
+<td>Characters, interaction, and gameplay</td>
+<td>Player and NPC components own local movement and behavior. <code>Interactor</code> selects and activates targets and owns its held object. <code>IInteractionTarget</code> is the entry point for custom targets.</td>
+<td>Scene components own per-object state and clean up their subscriptions on disable.</td>
+</tr>
+<tr>
+<td>Saving</td>
+<td><code>SaveManager</code> coordinates restores through scene flow and registered save participants. Slot storage owns disk I/O.</td>
+<td>A load has one result and releases its temporary state on failure or completion.</td>
+</tr>
+<tr>
+<td>Settings, audio, and UI</td>
+<td><code>SettingsManager</code> owns persisted settings. Audio managers own playback and mixer routing. Menu views and HUD components bind to their current state sources.</td>
+<td>Managers are retained and views can be loaded and unloaded independently.</td>
+</tr>
+</tbody>
+</table>
+<p>Use a direct method for an explicit operation on a known object, an instance event
+for state observers, and a ScriptableObject command channel when a scene object
+needs to reach a receiver in a retained scene. Keep project-specific flags,
+presentation, scene composition, and gameplay policy in the consuming project.
+Use the <a href='guides.html#guide-runtime-readme-md'>runtime module index</a> for APIs and setup recipes.</p>
+<h2 id='guide-docs-guides-architectureanddevelopment-md-repository-layout'>Repository layout</h2>
 <ul>
-<li>Input rebinding rows require each game's <code>InputActionReference</code> and binding index.</li>
-<li>Expose the mixer parameters used by your project. The starter menu uses <code>MasterVolume</code>,
-<code>MusicVolume</code>, and <code>SfxVolume</code>. The settings manager also supports <code>AmbienceVolume</code>
-and <code>DialogueVolume</code>.</li>
-<li>Scene references must be added to Build Settings and mapped by the project's
-<code>SceneFlowMap</code>.</li>
-<li>Dialogue UI, fonts, prompt styling, post-processing profiles, models, animation
-clips, and audio clips remain project-owned assets.</li>
+<li><code>Runtime/</code> contains reusable systems, assets, and shared manager prefabs.
+Each manager source file lives alongside its system. <code>Runtime/Managers/Prefabs</code>
+contains example compositions that combine managers from several systems.</li>
+<li><code>Editor/</code> contains custom inspectors, graphs, setup, import/export, and validation
+under the <code>QuietStatic.Core.Editor</code> assembly, which targets the Unity Editor.
+Add a tool there and reuse the workspace or the existing menu categories.</li>
+<li><code>Tests/EditMode</code> covers data, authoring, and architecture. <code>Tests/PlayMode</code> uses
+live components and scene transitions.</li>
+<li><code>Samples~/</code> contains the runnable example and separate composition references.</li>
+<li><code>docs/</code> contains Markdown sources and the offline HTML reference.</li>
 </ul>
-<p>These are intentional integration seams, not missing runtime behavior. The setup
-guides identify every required assignment.</p>
-<h3 id='guide-docs-guides-codebasegapaudit-md-authoring-validation-can-grow'>Authoring validation can grow</h3>
+<p><code>QuietStatic.Core.Runtime</code> is shared by player and Editor builds. The Editor and test
+assemblies consume runtime code. The runtime has no dependency on the Editor assembly,
+Stolen, or the standalone narrative authorer. Unity resolves package dependencies
+from <code>package.json</code>.</p>
+<h2 id='guide-docs-guides-architectureanddevelopment-md-validation-and-tests'>Validation and tests</h2>
+<p>Install Unity Test Framework in the host project and add <code>com.quietstatic.core</code> to
+the project's <code>Packages/manifest.json</code> <code>testables</code> array. In <strong>Window &gt; General &gt; Test
+Runner</strong>, run <strong>EditMode</strong> and <strong>PlayMode</strong>. Use a graphics-capable Editor for Play
+Mode coverage that exercises text, cameras, or rendering. The equivalent batch
+commands take the path to the Unity 6.3 executable and an initialized host project.</p>
+<pre><code class="language-powershell">&amp; $unity -batchmode -projectPath $project -runTests -testPlatform EditMode -testResults edit.xml -logFile edit.log
+&amp; $unity -batchmode -projectPath $project -runTests -testPlatform PlayMode -testResults play.xml -logFile play.log
+&amp; $unity -batchmode -projectPath $project -executeMethod QuietStatic.Toolkit.Editor.Validation.ArchitectureValidationBatch.Run -logFile validation.log
+</code></pre>
+<p>To validate a release, use <code>ArchitectureValidationBatch.RunRelease</code>. The batch
+checks write <code>Logs/ArchitectureValidationSummary.json</code> and exit with a failure code
+when there are errors. In a clean host project, import the executable sample, play
+its Bootstrap scene, interact with the objective target, then build the configured
+scenes to an empty output folder. The <a href='guides.html#guide-docs-guides-editor-workspaceandmenucontract-md'>Editor tool guide</a>
+describes project validation and sample setup.</p>
+<h2 id='guide-docs-guides-architectureanddevelopment-md-migrating-an-existing-project'>Migrating an existing project</h2>
 <ul>
-<li>Add build-time validation for missing mixer parameters and unassigned input
-actions; Unity does not expose every mixer detail cheaply during normal import.</li>
-<li>Add graph visualization for story stages similar to the scene-flow explorer.</li>
-<li>Add a consolidated accessibility preview window for subtitle sizes, contrast,
-flashing suppression, and motion suppression.</li>
-<li>Add save-data migration hooks before changing serialized save schema in a shipped
-game.</li>
+<li>Editor commands moved from <strong>Tools &gt; Quiet Static</strong> to the top-level <strong>Quiet Static</strong>
+menu. Update <code>EditorApplication.ExecuteMenuItem</code> callers to the
+<a href='guides.html#guide-docs-guides-editor-workspaceandmenucontract-md'>current paths</a>. Project and Hierarchy context
+commands still use the <strong>Quiet Static</strong> submenu.</li>
+<li>Manager and Editor script source paths changed. MonoScript GUIDs, public type names,
+and assembly names were preserved for these moves. Update hardcoded paths in
+scripts or docs that point to the old source locations.</li>
+<li>Projects that keep two copies of narrative JSON now opt in to mirror validation.
+Commit <code>ProjectSettings/QuietStaticNarrativeSources.json</code> with distinct folder paths
+relative to the project root. Stolen's configuration is shown below. The generated
+folder must contain <code>quiet-static.narrative-manifest.json</code>. Unity-native authoring and
+single-file import require no configuration.</li>
 </ul>
-<h3 id='guide-docs-guides-codebasegapaudit-md-test-coverage-still-worth-adding'>Test coverage still worth adding</h3>
-<ul>
-<li>End-to-end smoke coverage with a consuming game's authored pause UI, cinematic content,
-and scene-transition configuration.</li>
-<li>UI navigation tests driven through the EventSystem rather than direct method calls.</li>
-<li>AudioMixer integration tests inside a project containing a configured mixer.</li>
-<li>Build validation on at least one desktop player target.</li>
-</ul>
-<h3 id='guide-docs-guides-codebasegapaudit-md-documentation-maintenance'>Documentation maintenance</h3>
-<p>Each new Inspector-facing serialized field should have a tooltip, and every new
-top-level runtime folder should contain a short README. New samples should avoid
-game-specific names and explain which references intentionally remain empty.</p>
+<pre><code class="language-json">{
+  &quot;authoringFolder&quot;: &quot;Authoring/Narrative&quot;,
+  &quot;generatedFolder&quot;: &quot;Assets/Generated/NarrativeSources&quot;
+}
+</code></pre>
 </section>
 <section class='guide' id='guide-docs-guides-editor-batchmaterialcreator-md'><h1 id='guide-docs-guides-editor-batchmaterialcreator-md-batch-material-creator'>Batch Material Creator</h1>
-<p>Editor script used to bulk create materials from textures (like PNG images)</p>
-<p>Usage</p>
-<ul>
-<li>Select &quot;Batch Material Creator&quot; when selecting multiple materials</li>
-<li>Select shader (If applicable)</li>
-<li>Run</li>
-</ul>
-<hr />
-<p>See more:</p>
-<p><code>https://gist.github.com/mikelovesrobots/e526809506a17b4db65b</code></p>
+<ol>
+<li>Select the source textures in the Project window.</li>
+<li>Choose <strong>Quiet Static &gt; Utilities &gt; Materials &gt; Bulk Material Creator</strong>.</li>
+<li>Set <strong>Shader</strong> and <strong>Property Name</strong>. Use a texture property defined by your
+shader, such as <code>_BaseMap</code> for a URP Lit material. Set a suffix if needed.</li>
+<li>Run the wizard. Each generated <code>.mat</code> is placed next to its source texture.</li>
+</ol>
+<p>Choose a suffix that avoids existing material filenames. The wizard creates
+files outside the scene Undo history. <a href="https://gist.github.com/mikelovesrobots/e526809506a17b4db65b">Original script</a></p>
 </section>
 <section class='guide' id='guide-docs-guides-editor-gameobjectsetupmenu-md'><h1 id='guide-docs-guides-editor-gameobjectsetupmenu-md-hierarchy-component-setups'>Hierarchy component setups</h1>
 <p>Select one or more GameObjects in the Hierarchy, right-click, and choose
-<strong>Quiet Static &gt; Attach Setup</strong>. The same commands are available from the main
-<strong>GameObject &gt; Quiet Static &gt; Attach Setup</strong> menu. Commands attach to existing
-objects; they do not create replacement objects or persistent managers.</p>
+<strong>Quiet Static &gt; Choose Setup…</strong> to see what each recipe does and which Inspector
+fields to configure afterward. Choose <strong>Apply Setup</strong> to apply it to the objects
+listed in the picker. Use <strong>Quiet Static &gt; Attach Setup</strong> to apply a familiar
+recipe directly. Both commands also appear under <strong>GameObject &gt; Quiet Static</strong>.</p>
+<p>Choose <strong>Inspect Scene Content</strong> to open prompts, flavor text, and dialogue
+references for the clicked object and its children. <strong>Debug Tools</strong> contains
+the commands to create a dashboard or teleport area.</p>
 <table>
 <thead>
 <tr>
@@ -236,7 +311,7 @@ objects; they do not create replacement objects or persistent managers.</p>
 <tr>
 <td>Interactions</td>
 <td>Animated</td>
-<td>Basic plus Animator and InteractableUnlock, wired to success</td>
+<td>Basic plus InteractableUnlock, wired to success and assigned the object's Animator when present</td>
 </tr>
 <tr>
 <td>Interactions</td>
@@ -273,6 +348,11 @@ objects; they do not create replacement objects or persistent managers.</p>
 <td>Scene Exit Trigger</td>
 <td>SceneTransitionTrigger and a trigger collider</td>
 </tr>
+<tr>
+<td>Scene Objects</td>
+<td>Dialogue Trigger</td>
+<td>DialogueEventPlayer and a trigger collider</td>
+</tr>
 </tbody>
 </table>
 <p>Setups reuse existing components, fill empty local references, and append missing
@@ -292,6 +372,13 @@ conversation is kept instead of being hidden by an empty resolver. If movement
 is also present, dialogue pauses its movement behaviours and resumes them afterward.
 The look behaviour needs a controller target at runtime; follow NPCs also need
 that target. Moving NPCs need a baked NavMesh; waypoint NPCs need a route.</p>
+<p>Apply <strong>Dialogue Trigger</strong> to a standalone volume outside any manual interaction
+target's hierarchy. Assign the <strong>Dialogue Tree</strong> to the <strong>Dialogue Event Player</strong>
+and review the trigger bounds, <strong>Required Tag</strong>, and <strong>Trigger Once</strong>. Check
+<strong>Start On Trigger Enter</strong> when reusing an existing player component. For
+contextual selection, add and assign a <strong>Dialogue Tree Resolver</strong> and set up its
+rules and optional fallback. To react with an NPC, add <strong>Dialogue NPC Reaction</strong>
+to the volume, assign the NPC Controller, and choose its cues.</p>
 <p>Readable/message and scene-exit setup fills shared channel/map references only when
 one matching asset exists. If there are zero or multiple candidates, choose the
 correct one in the Inspector. The flavor setup follows the existing Clutter tool's
@@ -306,7 +393,7 @@ modes if a character needs several movement roles.</p>
 introduce new runtime managers, rewrite flag IDs, reorder dialogue nodes, or modify
 content during validation.</p>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-narrative-validation'>Narrative validation</h2>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Validate Project</strong>, then select <strong>Problems</strong>.</p>
+<p>Open <strong>Quiet Static &gt; Validation &gt; Validate Project</strong>, then select <strong>Problems</strong>.</p>
 <p>The scan checks:</p>
 <ul>
 <li>empty and duplicate flag identifiers;</li>
@@ -327,13 +414,39 @@ automatically, so component validation covers currently loaded scenes only. Flag
 reference detection is based on serialized property names containing <code>flag</code>; dynamic
 code-generated IDs cannot be discovered.</p>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-content-workspace'>Content Workspace</h2>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Workspace</strong>. Use the Flags, Objectives, Game States,
-Cinematics, Dialogue, Scene Flow, Readables, and Story Sequences catalogs for asset
-authoring. Scene Content and Dialogue Resolvers work with components in loaded scenes.
-The Workspace remembers the search for each tab. Asset catalogs offer contextual actions
-such as creation, duplication, guarded deletion, and dependency lookup.</p>
+<p>Open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong>. The navigation groups views by task.</p>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Views</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene</td>
+<td>Scene Content and Scene Flow</td>
+</tr>
+<tr>
+<td>Story</td>
+<td>Dialogue, Dialogue Resolvers, Readables, Cinematics, and Story Sequences</td>
+</tr>
+<tr>
+<td>Game Logic</td>
+<td>Flags, Objectives, and Game States</td>
+</tr>
+<tr>
+<td>Problems</td>
+<td>Project and loaded-scene validation results</td>
+</tr>
+</tbody>
+</table>
+<p>Scene Content and Dialogue Resolvers work on components in loaded scenes. The Workspace
+remembers each view's search. In asset views, <strong>Create Asset</strong> adds a supported asset
+type. The selected asset's <strong>Actions</strong> menu locates, finds references to, duplicates,
+or deletes it.</p>
 <p>Flags, objective definitions, game-state entries, and cinematic definitions expose a
-<strong>Safe ID Rename</strong> panel. Rename scans serialized assets, prefabs, and scenes, then shows
+<strong>Safe ID Rename</strong> foldout. Rename scans serialized assets, prefabs, and scenes, then shows
 an impact preview before applying an Undo-supported source and consumer update. Stale
 previews cannot be applied. The <strong>Problems</strong> tab combines narrative, synchronization,
 open-scene, package-reference, package-path, and build-configuration rules and links
@@ -349,10 +462,11 @@ value kind. IDs must be globally unique. Assign every runtime catalog explicitly
 the persistent FlagManager; editor discovery does not add runtime catalogs automatically.
 See the <a href='guides.html#guide-runtime-flags-readme-md'>typed flags guide</a> for values and comparisons.</p>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-scene-content'>Scene Content</h2>
-<p>Open the <strong>Scene Content</strong> tab when the editing question begins with “what belongs to
+<p>Open <strong>Scene &gt; Scene Content</strong> when the editing question begins with “what belongs to
 this scene or this object?” Choose a loaded scene, then optionally assign a GameObject
 scope or click <strong>Use Selection</strong>. A scope includes the selected object and every child,
-which makes it useful for a room, NPC, prop group, or encounter root.</p>
+which makes it useful for a room, NPC, prop group, or encounter root. You can also
+right-click the root in the Hierarchy and choose <strong>Quiet Static &gt; Inspect Scene Content</strong>.</p>
 <p>The tab exposes three focused groups: flavor interactions, <code>DialogueEventPlayer</code>
 references, and other <code>Interactable</code> targets. Flavor prompts and text can be edited
 inline. Dialogue rows expose their tree, speaker, and focus reference and can open the
@@ -362,8 +476,121 @@ GameObject scope are applied.</p>
 <p>This is a scene-object view rather than an asset ownership database. It only scans
 loaded scenes, does not infer runtime-created references, and does not claim that an
 asset referenced by a scene is exclusive to that scene.</p>
+<h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-cutscene-explorer-and-cinematic-launch-routes'>Cutscene Explorer and Cinematic Launch Routes</h2>
+<p>In <strong>Workspace &gt; Scene Tools &gt; Cutscene Explorer</strong>, choose all loaded scenes, a
+scene, or the Hierarchy selection. Search by scene, object, step, shot, character,
+Animator state, or trigger. Select a sequence to reorder and edit its steps, check
+missing references, and play the sequence or a single step in Play Mode. Use
+<strong>Dialogue Cues</strong> to edit the camera and character actions attached to named
+dialogue nodes.</p>
+<p>Open <strong>Cinematic Launch Routes</strong> from Scene Tools or the Cutscene Explorer. Choose
+a loaded <strong>Cinematic Scene Player</strong> and a definition. Each beat shows the scene
+bindings it uses, including missing or duplicate IDs. Choose <strong>Edit Steps</strong> beside
+a bound sequence to open it in the explorer. Use <strong>Edit Scene Bindings</strong> to edit
+the existing player. If you use scene launchers, open the destination scene to
+verify the location, channel, and cinematic ID together.</p>
+<h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-npc-animation--behaviors'>NPC Animation &amp; Behaviors</h2>
+<p>Open <strong>Workspace &gt; Scene Tools &gt; NPC Animation &amp; Behaviors</strong>. Choose all loaded
+scenes, one scene, or a Hierarchy subtree. In Prefab Mode, the view scopes to the
+prefab being edited. Expand an NPC to inspect its Animator, startup and movement
+behaviors, dialogue settings, and dialogue reactions that reference it. A reaction
+can live on a separate trigger volume, as Sam's does in House.</p>
+<p>Select the NPCs and choose one field in <strong>Batch Edit</strong>. Use <strong>Preview Changes</strong> to
+show current and proposed values and see which targets are compatible. <strong>Apply
+Compatible Changes</strong> applies the valid edits together with Undo. Animator names
+are checked against each target's controller. Startup modes are matched by name
+on each NPC. Locomotion settings skip motors with existing animation callbacks
+to the same Animator. Expand the component on a row for individual edits.</p>
+<h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-prop-management'>Prop Management</h2>
+<p>Open <strong>Quiet Static &gt; Authoring &gt; Props &gt; Prop Management</strong>. It is also available from the
+Workspace's <strong>Scene Tools</strong> menu.</p>
+<ol>
+<li>In <strong>Assets</strong>, choose a <strong>Search Folder</strong> or enter a <strong>Folder Path</strong> under
+<code>Assets</code> or <code>Packages</code>. The default is the Quiet Static Asset Library when
+installed and <code>Assets</code> otherwise. Open folder rows to browse the library, and
+use <strong>Up</strong> or <strong>Root</strong> to go back. Search finds prefabs and models by name or
+path in the current folder and its subfolders. Choose <strong>Place</strong> to start
+placing an asset or <strong>Queue</strong> to add it to <strong>Build Prefab</strong>.</li>
+<li>In <strong>Build Prefab</strong>, drop Hierarchy props or Project prefabs and models into the
+queue. You can also select objects and choose <strong>Queue Selection</strong>. <strong>Create
+Assembly</strong> groups scene props at their existing world poses and lays out assets
+as linked instances. Arrange the children with Unity's transform tools. Choose
+<strong>Save as Prefab</strong> to write a new asset under <code>Assets</code> and keep the staging group
+available for editing.</li>
+<li>In <strong>Batch Interactions</strong>, add the assembly root for a group inspection or add
+individual props from the scene or an editable project prefab. Choose <strong>Inspect
+(Flavor Text)</strong> or <strong>Pick Up</strong>, edit the rows, and <strong>Preview Setup</strong> before applying.
+Flavor text uses the selected Interaction UI Channel when a prop needs one.
+<strong>Fill Blank Fields</strong> applies shared text to rows with empty fields. Existing
+gameplay targets and conflicting hierarchies appear as skipped. Scene changes
+share one Undo action. Project prefab edits save to the asset and affect its
+instances. Use a project-owned prefab or variant for package and model sources.</li>
+<li>In <strong>Place and Snap</strong>, choose the prefab, set <strong>Prefab Scale</strong>, and enter
+<strong>Rotation</strong> angles in degrees for X, Y, and Z. Choose <strong>Start Placement</strong>,
+then click a surface in the Scene view to place one copy. <strong>Align to Surface</strong>
+starts checked so the preview follows the surface angle. Assign <strong>Mesh
+Surface</strong> to use rendered geometry such as a mattress when its collider
+differs from the visible surface.
+<strong>Snap Hierarchy Selection</strong> seats existing objects using the same
+placement rules. <strong>Resize Selection</strong> preserves the base height as objects
+grow or shrink.</li>
+</ol>
+<p>The first placement of an imported model, a regular project prefab, or a package
+prefab creates a game-owned prefab variant under <code>Assets/Generated/Props</code>. Later
+placements of the same source reuse that variant. Project prefab variants can be
+placed directly. Package variants inherit their meshes, materials, and textures
+from the package asset. Variants of models imported under <code>Assets</code> get editable
+material and texture copies beside the variant.
+Undo removes the scene instance and keeps the variant available for reuse.</p>
+<h3 id='guide-docs-guides-editor-narrativeandvalidationtools-md-prop-placement-mode'>Prop Placement Mode</h3>
+<p>Enable <strong>Quiet Static &gt; Authoring &gt; Props &gt; Prop Placement Mode</strong>, or start from an asset
+in <strong>Prop Management &gt; Assets</strong>. Select a prefab or model and hover over a
+surface. Each click places a linked instance and leaves the preview ready for the
+next placement. Undo removes one placement at a time. Drag the panel's title bar
+to move it within the Scene view.</p>
+<ul>
+<li>Set <strong>Rotation</strong> in X, Y, and Z degrees, or choose an axis and press <strong>Q</strong> or
+<strong>E</strong> for a 90° turn. Hold <strong>Shift</strong> for 15° turns. The default axis is <strong>Y</strong>.
+The turn axes stay fixed to the placement frame as you rotate the prop. <strong>Y</strong>
+turns around the frame's up axis and <strong>Z</strong> turns around its forward axis.</li>
+<li>Press right bracket <code>]</code> to grow the preview and left bracket <code>[</code> to shrink it
+in 1.1× steps. The <strong>Larger</strong> and <strong>Smaller</strong> buttons do the same. Enter an
+exact multiplier in <strong>Scale ×</strong>.</li>
+<li>Press <strong>K</strong> to lock or unlock the surface under the cursor. <strong>Align to Surface</strong>
+starts checked and aligns the placement frame to the surface. Clear it to use
+an upright placement frame.</li>
+<li>Press <strong>Esc</strong> to exit or toggle the mode off from the menu.</li>
+</ul>
+<h3 id='guide-docs-guides-editor-narrativeandvalidationtools-md-prop-selection-mode'>Prop Selection Mode</h3>
+<p>Enable <strong>Quiet Static &gt; Authoring &gt; Props &gt; Prop Selection Mode</strong> and hover over props to
+outline the current target. Press <strong>Page Down</strong> or <strong>Page Up</strong> to cycle through
+objects under the cursor, then click to select the outlined target. Press right
+bracket <code>]</code> to grow the selection and left bracket <code>[</code> to shrink it in 1.1× steps
+with Undo. Drag the panel's title bar to move it. Press <strong>Esc</strong> to exit.</p>
+<h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-shader--materials'>Shader &amp; Materials</h2>
+<p>Open <strong>Quiet Static &gt; Utilities &gt; Shader &amp; Materials</strong>. Choose <strong>Active Scene</strong> to
+find materials used by the active scene, or <strong>Entire Project</strong> to browse project
+materials. Search by material name or asset path, or filter by shader. Select
+materials individually or use <strong>Select Filtered</strong> to select all matches. You can
+keep your selection while switching shader filters to build a mixed-shader batch.</p>
+<ul>
+<li>Choose a replacement shader and apply it to the selected editable materials.
+The replacement shares one Undo step. Material edits apply wherever the assets
+are used, including outside the active scene.</li>
+<li>Use the material inspector to edit properties such as colors, textures, and
+shader settings. Unity can edit the properties of selected materials together
+when they share a shader. For a mixed-shader selection, you can set compatible
+numeric properties such as Color Depth across the selected materials. Editable
+materials are standalone project assets.</li>
+<li>To unpack embedded textures from supported sources, select their materials,
+choose an output folder under <code>Assets</code>, and use <strong>Unpack Textures</strong>. The
+unpacked textures are standalone assets in the chosen folder.</li>
+<li>To make embedded model materials editable, select their rows or select the
+imported model assets in the Project window. Use <strong>Extract Embedded Materials…</strong>
+to queue those models and review the extraction in the existing extractor.</li>
+</ul>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-clutter-interactables'>Clutter Interactables</h2>
-<p>Choose <strong>Clutter</strong> in the Workspace toolbar to open the clutter authoring tool. It
+<p>Choose <strong>Scene Tools &gt; Clutter Interactables</strong> in the Workspace to open the clutter authoring tool. It
 indexes <code>FlavorTextInteraction</code> components separately from story and gameplay
 interactables. Select scene objects and choose <strong>Set Up Selected Objects as Clutter
 Interactables</strong> to add or repair the standard interaction, highlight, trigger-collider,
@@ -372,7 +599,7 @@ layer, UI-channel, and flavor-text setup.</p>
 not own dialogue nodes, flags, objectives, or story state. Existing non-flavor targets
 are detection results only unless the author explicitly chooses <strong>Convert</strong>.</p>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-dialogue-catalog'>Dialogue catalog</h2>
-<p>Open the <strong>Dialogue</strong> tab in the Content Workspace or the <strong>Browse</strong> tab in the Dialogue
+<p>Open <strong>Story &gt; Dialogue</strong> in the Content Workspace or the <strong>Browse</strong> tab in the Dialogue
 Workspace.</p>
 <p>The browser provides a read-only, project-wide view of every <code>DialogueTree</code>. Search
 matches asset names, dialogue text, speaker names, choice text, and flags. Separate
@@ -386,14 +613,14 @@ prefabs, and ScriptableObjects without opening closed scenes.</p>
 <p>Edit node <strong>Presentation Tags</strong> in the Dialogue catalog or Graph tab. The tags are
 stored on the node and travel with it through Dialogue JSON import and export.</p>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-objective-catalog'>Objective catalog</h2>
-<p>Open the <strong>Objectives</strong> tab in the Content Workspace, or select an <code>ObjectiveDatabase</code>
+<p>Open <strong>Game Logic &gt; Objectives</strong> in the Content Workspace, or select an <code>ObjectiveDatabase</code>
 asset and click <strong>Open in Content Workspace</strong> in its Inspector.</p>
 <p>The explorer searches objective asset names, stable IDs, titles, and descriptions. Each
 database row edits its referenced <code>ObjectiveDefinition</code> asset directly, including its
 flag-based completion requirement. Summary and inline messages identify missing definitions,
 empty or duplicate IDs, and objectives without player-facing text.</p>
 <p>Use <strong>Create Asset</strong> to create databases or definition assets. Database membership remains
-an ordinary serialized list in the Inspector. <strong>References</strong> scans direct serialized
+an ordinary serialized list in the Inspector. <strong>Actions &gt; Find Asset References</strong> scans direct serialized
 dependencies and displays matching assets inline; runtime-created references cannot be
 detected.</p>
 <p>Use <strong>Export JSON</strong> to migrate the selected database, its ordered definitions, and both
@@ -401,18 +628,18 @@ activation and completion requirements to the narrative authorer. Original Unity
 paths are recorded so importing the edited JSON updates the same assets and preserves GUIDs.</p>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-narrative-authoring-migration'>Narrative authoring migration</h2>
 <p>Export selected flags, objectives, readables, and dialogue trees using the matching
-<strong>Assets &gt; Quiet Static</strong> commands. The Dialogue Workspace and contextual
-Flags/Objectives tab actions also expose <strong>Export JSON</strong>. Dialogue export preserves both its linear fallback and
+<strong>Assets &gt; Quiet Static &gt; Export JSON</strong> commands. The Dialogue Workspace exposes <strong>JSON &gt; Export JSON for In-place Migration…</strong>. The contextual
+Flags and Objectives tab actions also expose <strong>Export JSON</strong>. Dialogue export preserves both its linear fallback and
 conditional choices; missing legacy node IDs receive deterministic authoring IDs without
 changing the source asset.</p>
-<p>Choose <strong>Export Snapshot</strong> in the Content Workspace
+<p>Choose <strong>Narrative JSON &gt; Export Project Snapshot…</strong> in the Content Workspace
 to gather the project's narrative assets into one folder. Existing JSON is preserved by
 default to protect authorer-side edits. The public bulk API and command-line entry point can
 explicitly overwrite existing files when refreshing from Unity is intentional.</p>
 <p>Migration metadata may target only canonical <code>.asset</code> paths below <code>Assets</code>. Import preflight
 rejects traversal, wrong existing asset types, duplicate targets, and cross-document target
 collisions before changing assets. JSON without metadata continues to import below the
-normal generated folders. Batch import is available through <strong>Import Batch</strong> in the Content
+normal generated folders. Batch import is available through <strong>Narrative JSON &gt; Preview Batch Import…</strong> in the Content
 Workspace. The command opens a read-only preview grouped by
 source document. Review every asset that will be created, updated in place, regenerated, or
 deleted, then explicitly confirm the import. Regenerated and deleted objective definitions
@@ -420,7 +647,7 @@ are highlighted because their GUIDs can change. Confirmation runs preflight agai
 source or affected Unity asset changed while the window was open, the preview refreshes and
 must be reviewed again.</p>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-interactable-explorer'>Interactable Explorer</h2>
-<p>Choose <strong>Interactions</strong> in the Content Workspace toolbar.</p>
+<p>Choose <strong>Scene Tools &gt; Interaction Explorer</strong> in the Content Workspace.</p>
 <p>The explorer indexes one-shot, hold, and autonomous-progress interaction targets without
 creating a runtime database or duplicating scene state. Choose loaded scenes, project
 prefabs, or both; search by object, hierarchy, prompt, requirement flags, completion flags,
@@ -434,8 +661,8 @@ message, then the fallback. Removing a message callback preserves the other call
 <code>InteractionHighlighter</code>. Select a result to ping the real scene or prefab object, which
 remains the source of truth.</p>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-dialogue-workspace'>Dialogue Workspace</h2>
-<p>Open the Dialogue catalog from <strong>Tools &gt; Quiet Static &gt; Workspace</strong>, or select a
-<code>DialogueTree</code> and use <strong>Assets &gt; Open in Dialogue Workspace</strong>.</p>
+<p>Open <strong>Story &gt; Dialogue</strong> in the Content Workspace, or select a
+<code>DialogueTree</code> and use <strong>Assets &gt; Quiet Static &gt; Open Graph &gt; Dialogue</strong>.</p>
 <p>Use <strong>Add Node</strong>, the node picker, <strong>Set as Entry Node</strong>, and <strong>Save Tree</strong> in the catalog
 for inline authoring. Choose <strong>Open Graph</strong> for visual layout, edge editing, duplication,
 delete-impact previews, and export. In either editor you can edit the speaker, line,
@@ -444,12 +671,27 @@ Choose <strong>End Dialogue</strong> to finish the conversation, and use <strong
 for the path taken when no choice is available. In the graph you can also connect outputs
 to a node's <strong>In</strong> port. <strong>Path Preview</strong> accepts simulated flags and typed values and
 shows which choices are available without modifying runtime state. Generated JSON trees
-are read-only. Use <strong>Editable Copy</strong> to create a detached local asset.</p>
-<p>The Browse tab replaces the former standalone Dialogue Browser. It searches all dialogue
-assets by text, speaker, and flags, filters validation issues, and reports references without
-adding another nested tool window.</p>
+support node browsing and path preview. Use <strong>Editable Copy</strong> to author a separate native tree.</p>
+<p>The graph and Browse tab share validation for missing or duplicate IDs, unreachable
+nodes, invalid targets, malformed choice conditions, and unknown IDs in flag effects
+and conditions. Flag ID checks use the project's <code>FlagDatabase</code> assets when any are available.</p>
+<p>The <strong>JSON</strong> menu works from Unity with files on disk. <strong>Import Dialogue JSON…</strong>
+opens a version-one file from any folder and selects the resulting <code>DialogueTree</code>.
+The default destination is <code>Assets/Generated/Dialogue/&lt;treeId&gt;.asset</code>. Imports with
+an explicit <code>unityAssetPath</code> update that destination in place. Use <strong>Reimport Source</strong>
+to update the selected generated tree from its recorded source path while retaining
+its asset GUID. If the source is missing, locate it before reimporting. If the source
+names a different Unity asset, update its <code>unityAssetPath</code> before reimporting.</p>
+<p>Use <strong>Export Portable JSON…</strong> for exchange with another project or tool. Use <strong>Export JSON
+for In-place Migration…</strong> to include the saved Unity asset path. The exported JSON
+preserves ordered nodes and choices, speakers, lines, presentation tags, flags,
+Boolean requirements, typed comparisons, and linear fallback. Project-specific
+scene cues, UnityEvents, and visual layout stay in their owning assets. The Unity
+workspace creates and edits native <code>DialogueTree</code> assets without an external application.</p>
+<p>The <strong>Browse</strong> tab searches all dialogue assets by text, speaker, and flags. It can
+filter to assets with validation issues and shows their reference counts.</p>
 <h2 id='guide-docs-guides-editor-narrativeandvalidationtools-md-scene-setup-validation'>Scene setup validation</h2>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Validate Project</strong>, then select <strong>Problems</strong>.</p>
+<p>Open <strong>Quiet Static &gt; Validation &gt; Validate Project</strong>, then select <strong>Problems</strong>.</p>
 <p>The scan checks missing scripts, duplicate Quiet Static manager types, AudioListener
 count, EventSystem presence, game-state database duplicates and references, required
 command receivers, readable/fade capability, cross-scene manager references, package
@@ -468,48 +710,95 @@ view the chronological narrative trace.</p>
 Runtime components can use <code>FlagIdAttribute</code> on serialized fields. Its property drawer
 and the flag database asset postprocessor live in the editor assembly.</p>
 </section>
-<section class='guide' id='guide-docs-guides-editor-workspaceandmenucontract-md'><h1 id='guide-docs-guides-editor-workspaceandmenucontract-md-workspace-and-menu-contract'>Workspace and menu contract</h1>
-<h2 id='guide-docs-guides-editor-workspaceandmenucontract-md-approved-editor-entry-points'>Approved editor entry points</h2>
-<p>The primary <code>Tools &gt; Quiet Static</code> entries are</p>
-<ul>
-<li><strong>Workspace</strong> — content catalogs, visual graphs, Problems, narrative transfer,
-scene-scoped content editing, and operational explorers;</li>
-<li><strong>Validate Project</strong> — opens the Workspace Problems tab;</li>
-<li><strong>Project Setup</strong> — scene-flow setup and optional maintained generators;</li>
-<li><strong>Debug Dashboard</strong> — creates the runtime debugging surface;</li>
-<li><strong>Asset Utilities &gt; Materials</strong> — selection-oriented material operations;</li>
-<li><strong>Samples &gt; Import and Open Executable Example</strong> — imports and configures the runnable sample;</li>
-<li><strong>Cinematics &gt; Cinematic Trees</strong> — opens the tree authoring workspace;</li>
-<li><strong>Importers &gt; Import Dialogue JSON...</strong> — imports a dialogue source file.</li>
-</ul>
-<p>Use <strong>Assets &gt; Quiet Static</strong> for narrative transfer commands that act on the selected
-asset. Dialogue and Scene Flow graph commands are on the <strong>Assets</strong> menu. Use
-<strong>Assets &gt; Create</strong> for ScriptableObjects and <strong>GameObject &gt; Quiet Static</strong> for
-hierarchy setup recipes. Add new content authoring workflows to the Workspace when they
-fit an existing tab.</p>
+<section class='guide' id='guide-docs-guides-editor-workspaceandmenucontract-md'><h1 id='guide-docs-guides-editor-workspaceandmenucontract-md-editor-commands-and-workspace'>Editor commands and Workspace</h1>
+<h2 id='guide-docs-guides-editor-workspaceandmenucontract-md-quiet-static-menu'>Quiet Static menu</h2>
+<p>The main Unity menu has these entries. Context commands in the Project and Hierarchy
+windows retain their own <strong>Quiet Static</strong> submenus.</p>
+<table>
+<thead>
+<tr>
+<th>Unity menu path</th>
+<th>Use and result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quiet Static &gt; Authoring &gt; Workspace</td>
+<td>Browse catalogs, author Dialogue and Scene Flow graphs, work with loaded scene content, and open the scene analysis and narrative JSON tools. The <strong>Story &gt; Dialogue</strong> view can create a tree directly in Unity.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Authoring &gt; Cinematic Trees</td>
+<td>Create a tree or select one in the Project window. Edit or reorder beats, preview timing, validate IDs, and transfer JSON from the editor toolbar.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Authoring &gt; Props &gt; Prop Management</td>
+<td>Select a loaded scene or configure an Assets or Packages folder to find, place, and manage prefab instances.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Authoring &gt; Props &gt; Prop Placement Mode</td>
+<td>Open an editable scene, pick a prefab or model, then place it in the Scene view. The command shows its current checked state.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Authoring &gt; Props &gt; Prop Selection Mode</td>
+<td>Toggle picking for supported prop roots in the Scene view. This mode can be closed before entering Play Mode.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Setup &gt; Project Setup</td>
+<td>Create or configure scene-flow assets and use project setup generators. Assign the bootstrap profile and bind scenes before testing the result.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Setup &gt; Import and Open Executable Example</td>
+<td>Import the package's executable sample, configure its required build scenes, and open the sample bootstrap. Unity asks about unsaved scenes before proceeding.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Validation &gt; Validate Project</td>
+<td>Open the Workspace Problems view and use <strong>Refresh</strong> to rescan. Issues link to affected assets or scene objects where available.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Debugging &gt; Create Debug Dashboard</td>
+<td>Add the dashboard under the selected Hierarchy object or at the scene root. Enter Play Mode to inspect the running game.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Utilities &gt; Import Dialogue JSON...</td>
+<td>Choose a supported versioned JSON file. Unity uses its declared asset path or the default generated dialogue folder. Invalid connections and conflicting ownership are reported before changes are applied.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Utilities &gt; Shader &amp; Materials</td>
+<td>Select an active scene or material scope. Review matching shaders and properties before applying edits.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Utilities &gt; Materials &gt; Bulk Material Creator</td>
+<td>Select textures and configure a shader, texture property, and suffix. The wizard creates material assets beside the selected textures.</td>
+</tr>
+<tr>
+<td>Quiet Static &gt; Utilities &gt; Materials &gt; Batch Extract Materials</td>
+<td>Select model assets containing embedded materials, then choose how to extract them into editable material files and bind them back to the models.</td>
+</tr>
+</tbody>
+</table>
+<p>In the Project window, right-click an asset and use <strong>Quiet Static &gt; Import JSON</strong>,
+<strong>Export JSON</strong>, or <strong>Open Graph</strong>. Selection validation enables commands for supported
+assets. In the Hierarchy, use <strong>Quiet Static &gt; Choose Setup…</strong> for guided recipes,
+<strong>Attach Setup</strong> for direct application, or <strong>Inspect Scene Content</strong> to scope the
+Workspace to a selected object and its children. <a href='guides.html#guide-docs-guides-editor-narrativeandvalidationtools-md'>Detailed tool workflows</a></p>
 <h2 id='guide-docs-guides-editor-workspaceandmenucontract-md-content-tab-extension'>Content tab extension</h2>
-<p>Workspace tabs implement <code>IContentWorkspaceTab</code> in an editor-only assembly and carry
+<p>Workspace tabs implement <code>IContentWorkspaceTab</code> in an Editor assembly and carry
 <code>[ContentWorkspaceTab]</code>. The stable <code>Id</code> persists selection and filters, <code>DisplayName</code>
-labels the tab, and <code>Order</code> establishes deterministic placement. Implementations must:</p>
-<ol>
-<li>have a public parameterless constructor;</li>
-<li>keep runtime databases independent rather than merging schemas;</li>
-<li>use <code>SerializedObject</code>, Undo, dirty tracking, and explicit saves for mutations;</li>
-<li>implement deterministic, case-insensitive search;</li>
-<li>reuse canonical validation and reference services;</li>
-<li>require an impact preview for stable-ID changes or destructive operations;</li>
-<li>release editor resources in <code>OnDeselected</code>.</li>
-</ol>
-<p>Duplicate or blank tab IDs fail discovery. Unmarked types—including test fixtures—are
-never registered implicitly.</p>
+labels the tab, and <code>Order</code> establishes deterministic placement. Implementations must
+have a public parameterless constructor and deterministic, case-insensitive search.
+Use <code>SerializedObject</code>, Undo, dirty tracking, and explicit saves for mutations. Reuse
+validation and reference services, preview destructive operations, and release Editor
+resources in <code>OnDeselected()</code>.</p>
+<p>Duplicate or blank tab IDs fail discovery. Discovered tabs outside the built-in
+<strong>Scene</strong>, <strong>Story</strong>, <strong>Game Logic</strong>, and <strong>Problems</strong> navigation appear under <strong>More</strong>.</p>
 <h2 id='guide-docs-guides-editor-workspaceandmenucontract-md-graph-ownership'>Graph ownership</h2>
 <p>Dialogue and Scene Flow graph positions are stored in
 <code>ProjectSettings/QuietStaticGraphLayouts.asset</code>, keyed by asset GUID and stable node ID.
-Layout never changes runtime ordering or behavior. Graph mutations resolve through stable
-IDs and rewrite index-backed runtime links atomically.</p>
-<p>Generated dialogue assets are read-only because JSON is authoritative. Their source path
-is shown in the Dialogue Workspace; use <strong>Editable Copy</strong> to create a detached local tree.
-The copy clears generated ownership metadata while preserving dialogue semantics.</p>
+Graph mutations resolve through stable IDs and rewrite index-backed links together.
+The graph layout has no effect on playback.</p>
+<p>Imported source-managed dialogue assets are read-only in the graph. Edit their JSON
+and reimport, or use <strong>Editable Copy</strong> for a new editable tree with the same dialogue
+content and independent ownership.</p>
 </section>
 <section class='guide' id='guide-docs-guides-quietstaticgameguide-md'><h1 id='guide-docs-guides-quietstaticgameguide-md-making-a-game-with-the-quiet-static-toolkit'>Making a Game with the Quiet Static Toolkit</h1>
 <p>This is the end-to-end reference for building a Unity game with the Quiet Static
@@ -519,13 +808,8 @@ failures that most often look like &quot;nothing happened.&quot;</p>
 <p>The final section uses <strong>Stolen</strong> as a concrete case study. It describes the project's
 current scene architecture and GameObjects, explains why they are arranged that way,
 and separates working setup from content that is prepared but not yet connected.</p>
-<p>Links to Stolen-specific guides require the sibling <code>libraries/stolen</code> checkout;
-those guides are not included in the standalone toolkit package.</p>
-<p>This guide was verified against the toolkit and Stolen workspace on <strong>August 31,
-2026</strong>. The package is still evolving. When this guide and an Inspector tooltip
-disagree, inspect the current component source and serialized configuration first; a
-few older setup documents describe intended behavior that is not present in the current
-runtime.</p>
+<p>The Stolen examples are a case study in composing the toolkit. Project-specific
+details and their source material are maintained in the Stolen repository.</p>
 <h2 id='guide-docs-guides-quietstaticgameguide-md-contents'>Contents</h2>
 <ol>
 <li><a href='#guide-docs-guides-quietstaticgameguide-md-1-how-to-use-this-guide'>How to use this guide</a></li>
@@ -726,7 +1010,7 @@ Navigation package for <code>NavMeshSurface</code>. Confirm the project's render
 System, and any project-level navigation package are enabled before debugging those
 components.</p>
 <h3 id='guide-docs-guides-quietstaticgameguide-md-42-run-the-executable-sample-adapt-composition-references'>4.2 Run the executable sample; adapt composition references</h3>
-<p>Choose <strong>Tools &gt; Quiet Static &gt; Samples &gt; Import and Open Executable Example</strong>. The
+<p>Choose <strong>Quiet Static &gt; Setup &gt; Import and Open Executable Example</strong>. The
 command imports <strong>Executable Toolkit Example</strong> if needed, places its Bootstrap,
 persistent Systems/UI, and Content scenes first in Build Settings, and opens the
 bootstrap scene. Press Play and click <strong>Inspect sample</strong> to complete its flag-driven
@@ -1309,7 +1593,7 @@ unlock component.</p>
 props that should produce one brief observation. It sits beside an <code>Interactable</code> and
 sends its text through <code>InteractionUIChannel</code> after a successful inspection. It does
 not create dialogue state, set flags, or participate in objectives.</p>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Workspace</strong> and choose <strong>Clutter</strong>. Select one or more
+<p>Open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> and choose <strong>Scene Tools &gt; Clutter Interactables</strong>. Select one or more
 scene objects and run <strong>Set Up Selected Objects as Clutter Interactables</strong>. The tool
 adds or repairs the normal target, highlight, trigger collider, interaction layer,
 channel, and flavor component. Review generated collider bounds around unusual art.</p>
@@ -1472,13 +1756,12 @@ semantic identity of an important moment.</p>
 or arbitrary per-node command list. Keep localized/voiced presentation in a deliberate
 project integration, and use node flags, manager events, or cinematic cues for the
 supported side effects rather than encoding commands into display text.</p>
-<p>The package provides Dialogue <strong>Graph</strong> and <strong>Browse</strong> views through <strong>Tools &gt; Quiet Static &gt;
-Workspace</strong>. A versioned JSON importer is available through <strong>Assets &gt; Quiet Static &gt; Import
+<p>The package provides Dialogue <strong>Graph</strong> and <strong>Browse</strong> views through <strong>Quiet Static &gt; Authoring &gt; Workspace</strong>. A versioned JSON importer is available through <strong>Assets &gt; Quiet Static &gt; Import
 Dialogue JSON</strong>; select the source JSON before running it. Keep the source JSON beside or near
 the generated asset so future edits have an obvious source of truth.</p>
 <p>In Stolen, edit <code>Authoring/Narrative</code>, synchronize its import mirror under
 <code>Assets/Generated/NarrativeSources</code>, then preview
-<code>quiet-static.narrative-manifest.json</code> with <strong>Import Batch</strong> in the Content Workspace. The runtime definitions are generated under
+<code>quiet-static.narrative-manifest.json</code> with <strong>Narrative JSON &gt; Preview Batch Import…</strong> in the Content Workspace. The runtime definitions are generated under
 <code>Assets/Stolen/Data/Definitions/Narrative</code>; review the import plan before applying it.</p>
 <p>Schema v1 supports node-level <code>next</code> for linear flow and permits nodes with no choices.
 Each authored choice still requires its own <code>next</code>; use <code>null</code> to end that branch. Add a
@@ -1641,8 +1924,8 @@ scoped presentation is released on completion or cancellation. See the project
 deduction notes for remaining outcome presentation work.</p>
 <p>Further reading: <a href='guides.html#guide-runtime-objectives-readme-md'>objectives</a>,
 <a href='guides.html#guide-runtime-narrative-readme-md'>narrative sequences</a>,
-<a href='guides.html#guide-runtime-deductions-deductions-readme-md'>deductions</a>, and
-Stolen's <a href='../../../stolen/Docs/architecture/Deductions.md'>deductions notes</a>.</p>
+<a href='guides.html#guide-runtime-deductions-readme-md'>deductions</a>, and
+Stolen's <a href="https://github.com/quiet-static/stolen/blob/main/Docs/architecture/Deductions.md">deductions notes</a>.</p>
 <h2 id='guide-docs-guides-quietstaticgameguide-md-12-readables'>12. Readables</h2>
 <p>A readable displays longer authored text in a persistent overlay. It is separate from
 dialogue because it has different layout, input, and follow-up needs.</p>
@@ -1906,7 +2189,7 @@ not dialogue start or a fixed delay.</li>
 </ul>
 <p>Further reading: <a href='guides.html#guide-runtime-cinematics-readme-md'>cinematics module</a>,
 <a href='guides.html#guide-docs-guides-runtime-cinematicsandreadablessetup-md'>cinematics and readables setup</a>,
-and Stolen's <a href='../../../stolen/Docs/architecture/Cinematics.md'>cinematic scene guide</a>.</p>
+and Stolen's <a href="https://github.com/quiet-static/stolen/blob/main/Docs/architecture/Cinematics.md">cinematic scene guide</a>.</p>
 <h2 id='guide-docs-guides-quietstaticgameguide-md-15-npcs-and-navmesh-behavior'>15. NPCs and NavMesh behavior</h2>
 <p>NPC behavior is modular. Add only the components a character needs.</p>
 <pre><code class="language-text">Sam
@@ -2167,7 +2450,7 @@ or the active tension state owns the current music. Two independent owners can
 continually restart or replace each other's clip.</p>
 <h3 id='guide-docs-guides-quietstaticgameguide-md-192-jumpscare-composition'>19.2 Jumpscare composition</h3>
 <p>Start from <code>Runtime/Jumpscare/Prefabs/CustomJumpscare.prefab</code> or use
-<strong>Build Custom Jumpscare Prefab</strong> in <strong>Tools &gt; Quiet Static &gt; Project Setup</strong>. Make a project variant.</p>
+<strong>Build Custom Jumpscare Prefab</strong> in <strong>Quiet Static &gt; Setup &gt; Project Setup</strong>. Make a project variant.</p>
 <pre><code class="language-text">Hallway Scare
 |-- JumpscareEvent
 |   |-- Visual roots
@@ -2378,19 +2661,19 @@ categories/calls that make component warnings easier to locate than bare <code>D
 messages.</p>
 <p>Stolen adds a richer F3 dashboard with performance metrics, <code>DebugEventMonitor</code>, the
 bounded <code>DebugTrace</code>, and teleport-area support; see section 26 and
-<a href='../../../stolen/Docs/architecture/DebugTools.md'>Stolen debug tools</a>.</p>
+<a href="https://github.com/quiet-static/stolen/blob/main/Docs/architecture/DebugTools.md">Stolen debug tools</a>.</p>
 <h3 id='guide-docs-guides-quietstaticgameguide-md-214-editor-tools'>21.4 Editor tools</h3>
 <p>The task-oriented package entry points are:</p>
 <ul>
-<li><strong>Tools &gt; Quiet Static &gt; Workspace</strong>: content catalogs, Dialogue and Scene Flow graphs,
+<li><strong>Quiet Static &gt; Authoring &gt; Workspace</strong>: content catalogs, Dialogue and Scene Flow graphs,
 validation Problems, narrative transfer, interactions, cutscenes, and communication diagnostics.
 Its <strong>Scene Content</strong> tab filters interactions and dialogue references by loaded scene
 or GameObject subtree, while the <strong>Clutter</strong> toolbar action authors optional flavor text;</li>
-<li><strong>Tools &gt; Quiet Static &gt; Validate Project</strong>: opens the Workspace Problems tab;</li>
-<li><strong>Tools &gt; Quiet Static &gt; Project Setup</strong>: scene-flow setup and optional maintained generators;</li>
-<li><strong>Tools &gt; Quiet Static &gt; Debug Dashboard</strong> opens the toolkit's runtime debug surface.
-Stolen also adds <strong>Play Mode Isolation</strong> in its project;</li>
-<li><strong>Tools &gt; Quiet Static &gt; Asset Utilities &gt; Materials</strong>: bulk material creation and
+<li><strong>Quiet Static &gt; Validation &gt; Validate Project</strong>: opens the Workspace Problems tab;</li>
+<li><strong>Quiet Static &gt; Setup &gt; Project Setup</strong>: scene-flow setup and optional maintained generators;</li>
+<li><strong>Quiet Static &gt; Debugging &gt; Create Debug Dashboard</strong> adds the runtime debug surface to the scene.
+Stolen has its own <strong>Stolen &gt; Development &gt; Play Mode Isolation</strong> command;</li>
+<li><strong>Quiet Static &gt; Utilities &gt; Materials</strong>: bulk material creation and
 embedded-material extraction/remapping;</li>
 <li><strong>Assets &gt; Quiet Static</strong>: selection-specific narrative JSON import/export.</li>
 </ul>
@@ -2639,7 +2922,7 @@ system's implementation or unusual configuration.</p>
 <li><a href='guides.html#guide-readme-md'>Toolkit README</a></li>
 <li><a href='guides.html#guide-docs-guides-readme-md'>Guide index</a></li>
 <li><a href='guides.html#guide-runtime-readme-md'>Runtime module index</a></li>
-<li><a href='guides.html#guide-docs-guides-codebasegapaudit-md'>Known gap audit</a></li>
+<li><a href='guides.html#guide-docs-guides-architectureanddevelopment-md'>Architecture and development</a></li>
 <li><a href='guides.html#guide-docs-guides-runtime-commoncomponentrecipes-md'>Common component recipes</a></li>
 <li><a href='guides.html#guide-docs-guides-editor-narrativeandvalidationtools-md'>Narrative and validation editor tools</a></li>
 </ul>
@@ -2665,7 +2948,7 @@ system's implementation or unusual configuration.</p>
 <li><a href='guides.html#guide-runtime-cinematics-readme-md'>Cinematics</a></li>
 <li><a href='guides.html#guide-runtime-core-readme-md'>Core/game state</a></li>
 <li><a href='../index.html#api-QuietStatic.GameLogger'>Game logging API</a></li>
-<li><a href='guides.html#guide-runtime-deductions-deductions-readme-md'>Deductions</a></li>
+<li><a href='guides.html#guide-runtime-deductions-readme-md'>Deductions</a></li>
 <li><a href='guides.html#guide-runtime-dialogue-readme-md'>Dialogue</a></li>
 <li><a href='guides.html#guide-runtime-event-readme-md'>Cross-scene events</a></li>
 <li><a href='guides.html#guide-runtime-flags-readme-md'>Flags</a></li>
@@ -2714,7 +2997,7 @@ arrival behavior from that connection ID.</p>
 Cross-scene player activities communicate through <code>PlayerActivityChannel</code>, including held
 interaction state. Scoped deduction UI claims presentation through
 <code>DeductionUIPresentationChannel</code> and restores ordinary dialogue layout on release.</p>
-<p>Use <strong>Tools &gt; Quiet Static &gt; Workspace</strong> for content, graph, interaction, cutscene, and
+<p>Use <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> for content, graph, interaction, cutscene, and
 communication tooling. Use <strong>Validate Project</strong> for the combined release-facing problems
 view and <strong>Project Setup</strong> for maintained setup/generator actions. Historical project repair
 commands have been retired; committed scenes and assets are authoritative. Release preflight
@@ -2725,11 +3008,10 @@ scans every enabled build input before player construction.</p>
 standalone module pages, <strong>Assets</strong> catalogs bundled Unity assets and samples, and
 <strong>Guides</strong> contains the rendered setup and authoring documentation.</p>
 <p>To refresh the offline reference, run <code>pwsh -File docs/Reference/BuildReference.ps1</code>
-from the package root with PowerShell 7. When a sibling <code>stolen</code> Git checkout is
-available, the builder uses call sites from its unchanged, tracked C# files and links to the
-corresponding lines at the checked-out Git revision. Otherwise, it builds examples from
-the package sources, samples, and tests. Regenerate the HTML after editing Markdown,
-public APIs, or bundled assets.</p>
+from the package root with PowerShell 7. The builder uses examples from this package's
+sources, samples, and tests. Regenerate the HTML after editing Markdown, public APIs,
+or bundled assets, then run <code>pwsh -File docs/Reference/TestReference.ps1</code> to check
+local page, anchor, source, and asset links.</p>
 <p>These guides describe reusable setup patterns rather than one game's scene names,
 flags, input maps, or art. Start with the persistent systems guide, then follow the
 recipe for the feature being built.</p>
@@ -2744,7 +3026,7 @@ recipe for the feature being built.</p>
 <li><a href='guides.html#guide-docs-guides-setup-settingspauseaccessibility-md'>Settings, pause, and accessibility</a></li>
 <li><a href='guides.html#guide-docs-guides-setup-savingandrestoration-md'>Saving and restoration</a></li>
 </ul>
-<p>Use <strong>Tools &gt; Quiet Static &gt; Samples &gt; Import and Open Executable Example</strong> for the
+<p>Use <strong>Quiet Static &gt; Setup &gt; Import and Open Executable Example</strong> for the
 runnable <code>Samples~/ExecutableToolkitExample</code> vertical slice. The separate
 <code>Samples~/CompositionReferences</code> scenes are instructional patterns that should be
 adapted in a game's <code>Assets</code> folder before project-specific editing.</p>
@@ -2765,7 +3047,7 @@ adapted in a game's <code>Assets</code> folder before project-specific editing.<
 <li><a href='guides.html#guide-docs-guides-editor-gameobjectsetupmenu-md'>Hierarchy component setups</a></li>
 <li><a href='guides.html#guide-docs-guides-editor-workspaceandmenucontract-md'>Workspace and menu contract</a></li>
 <li><a href='guides.html#guide-docs-guides-editor-batchmaterialcreator-md'>Batch material creation</a></li>
-<li><a href='guides.html#guide-docs-guides-codebasegapaudit-md'>Codebase gap audit</a></li>
+<li><a href='guides.html#guide-docs-guides-architectureanddevelopment-md'>Architecture, migration, and development</a></li>
 </ul>
 </section>
 <section class='guide' id='guide-docs-guides-runtime-characters-animationcontroller-md'><h1 id='guide-docs-guides-runtime-characters-animationcontroller-md-animationcontroller-usage-guide'>AnimationController Usage Guide</h1>
@@ -3678,7 +3960,7 @@ CharacterController Slope Limit
 </section>
 <section class='guide' id='guide-docs-guides-runtime-cinematicsandreadablessetup-md'><h1 id='guide-docs-guides-runtime-cinematicsandreadablessetup-md-cinematics-scene-fades-and-readable-items'>Cinematics, Scene Fades, and Readable Items</h1>
 <h2 id='guide-docs-guides-runtime-cinematicsandreadablessetup-md-generate-the-examples'>Generate the examples</h2>
-<p>Choose <strong>Generate Cinematic and Readable Examples</strong> in <strong>Tools &gt; Quiet Static &gt; Project Setup</strong>. The generator creates
+<p>Choose <strong>Generate Cinematic and Readable Examples</strong> in <strong>Quiet Static &gt; Setup &gt; Project Setup</strong>. The generator creates
 shared channel assets, sample letter content, and four prefabs under
 <code>Assets/QuietStatic Examples/Cinematics and Readables</code>. Generation is repeatable and only
 updates assets with those example names.</p>
@@ -3699,7 +3981,7 @@ shot dropdown. For a generic UnityEvent, add <code>CutsceneCameraShotTrigger</co
 and wire the event to <code>Run()</code>.</p>
 <p>Dialogue cues reference shots exclusively by stable Shot ID. Every authored shot must have
 an explicit unique ID before it can be selected by a cue.</p>
-<p>Use <strong>Cutscenes</strong> in <strong>Tools &gt; Quiet Static &gt; Workspace</strong> to create a starter runner, search loaded
+<p>Use <strong>Cutscenes</strong> in <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> to create a starter runner, search loaded
 scenes, select its object, and preview the sequence or one step during Play Mode.</p>
 <p>For character actions, assign the step's <strong>Character Controller</strong> and add entries to
 <strong>Character Actions</strong>. The runner applies them after <strong>On Step Started</strong> and before the
@@ -3775,7 +4057,7 @@ All debug launches are recorded in Logs &amp; Events.</p>
 <section class='guide' id='guide-docs-guides-runtime-cinematictreessetup-md'><h1 id='guide-docs-guides-runtime-cinematictreessetup-md-cinematic-trees'>Cinematic trees</h1>
 <p><code>CinematicTree</code> stores an ordered sequence of text beats. Playback always starts at the first beat and moves forward through the list. Every beat has a stable ID, text, characters-per-second reveal speed, and a hold duration measured after typing finishes. There are no speaker names, choices, flags, or branch links.</p>
 <h2 id='guide-docs-guides-runtime-cinematictreessetup-md-authoring-tools'>Authoring tools</h2>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Cinematics &gt; Cinematic Trees</strong>, double-click a tree asset, or select the <strong>Cinematic Trees</strong> tab in <strong>Tools &gt; Quiet Static &gt; Workspace</strong> and choose <strong>Open Linear Graph</strong>.</p>
+<p>Open <strong>Quiet Static &gt; Authoring &gt; Cinematic Trees</strong>, double-click a tree asset, or select the <strong>Cinematic Trees</strong> tab in <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> and choose <strong>Open Linear Graph</strong>.</p>
 <p>The window provides a searchable asset browser, a left-to-right linear graph, a playback-order list, and the selected beat's fields. Use <strong>Create</strong>, <strong>Add Beat</strong>, <strong>Duplicate</strong>, the up/down buttons, and <strong>Delete</strong> to author the sequence. Changes support Undo/Redo. <strong>Save</strong> writes the asset; <strong>Validate</strong> checks text, IDs, and timing. <strong>Preview Text</strong> previews the selected beat's reveal without starting the game.</p>
 <p>Reordering preserves IDs; duplication generates a new ID. Keep IDs unchanged after scene cues refer to them. Deleting a beat or manually changing its ID requires updating the corresponding scene cues; missing cue IDs remain visible as <strong>Missing</strong> in the Inspector rather than silently remapping to a different beat.</p>
 <p>You can also create an asset through <strong>Assets &gt; Create &gt; Quiet Static Toolkit &gt; Cinematics &gt; Cinematic Tree</strong>. Use the workspace to add its first beat.</p>
@@ -3940,7 +4222,7 @@ matches, so place it last when it is being used as an in-list fallback.</p>
 <p>Use this for environmental details that deepen characterization or setting without
 entering dialogue or changing story state.</p>
 <ol>
-<li>Open <strong>Tools &gt; Quiet Static &gt; Workspace</strong> and choose <strong>Clutter</strong>.</li>
+<li>Open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> and choose <strong>Scene Tools &gt; Clutter Interactables</strong>.</li>
 <li>Select one or more rendered scene objects.</li>
 <li>Click <strong>Set Up Selected Objects as Clutter Interactables</strong>.</li>
 <li>Set a concise action prompt such as “Read diary” or “Inspect radio.”</li>
@@ -4677,43 +4959,47 @@ choices when flags exist; <code>NotAll</code> and <code>NotAny</code> support ch
 <li>Put <code>DialogueManager</code> and <code>DialogueUIManager</code> in the systems/UI scenes.</li>
 <li>Start dialogue from a <code>DialogueEventPlayer</code>, NPC behavior, or interaction event.</li>
 </ol>
-<p>Use <strong>Tools &gt; Quiet Static &gt; Workspace &gt; Dialogue</strong> for inline node editing or
+<p>Use <strong>Quiet Static &gt; Authoring &gt; Workspace</strong>, then <strong>Story &gt; Dialogue</strong> for inline node editing or
 <strong>Open Graph</strong> for visual connections and Path Preview. Generated trees can be updated
 through JSON or detached with <strong>Editable Copy</strong>. See the
 <a href='guides.html#guide-docs-guides-editor-narrativeandvalidationtools-md-dialogue-workspace'>Dialogue Workspace guide</a>.</p>
 <h2 id='guide-docs-guides-setup-dialogueandstory-md-importing-one-authored-dialogue'>Importing one authored dialogue</h2>
-<p>Save the JSON in the Narrative Authorer, then open <strong>Tools &gt; Quiet Static &gt;
-Workspace</strong> in Unity and click <strong>Import Dialogue JSON</strong>. Select the saved JSON
-directly, including a file in <code>Authoring/Narrative</code> outside <code>Assets</code>. You can also
-use <strong>Tools &gt; Quiet Static &gt; Importers &gt; Import Dialogue JSON...</strong>. No batch
-manifest or export step is required for this single-dialogue operation.</p>
+<p>In the Dialogue graph, open <strong>JSON &gt; Import Dialogue JSON…</strong> and choose a versioned
+dialogue JSON file. Unity can read files outside <code>Assets</code>. The same importer is
+available from <strong>Quiet Static &gt; Utilities &gt; Import Dialogue JSON...</strong> and the
+Workspace's <strong>Narrative JSON &gt; Import Single Dialogue…</strong> command.</p>
 <p>The importer uses <code>unityAssetPath</code> from the JSON when present. Otherwise it writes
 <code>Assets/Generated/Dialogue/&lt;treeId&gt;.asset</code>. Reimporting to the same target updates
 the asset in place and preserves scene references. For dialogues intended to live
 elsewhere, set <code>unityAssetPath</code> in the authorer's tree settings before importing;
 keep that path stable on future exports. Assign a new tree to the NPC/resolver once.</p>
 <p>This imports the dialogue only. If you add flags, import the updated flags catalog
-too (select its exported JSON and use <strong>Assets &gt; Quiet Static &gt; Import Narrative
-Content JSON</strong>), or use the author's <strong>Export to Unity</strong> and <strong>Import Batch</strong> to
+too (select its exported JSON and use <strong>Assets &gt; Quiet Static &gt; Import JSON &gt;
+Flags, Objectives, or Readables</strong>), or use the author's <strong>Export to Unity</strong> and
+<strong>Narrative JSON &gt; Preview Batch Import…</strong> to
 update linked content together. Existing exported dialogue JSON inside <code>Assets</code>
-can also be selected and imported using <strong>Assets &gt; Quiet Static &gt; Import Dialogue
-JSON</strong>. Authoring source remains the place to edit generated dialogue text.</p>
+can also be selected and imported using <strong>Assets &gt; Quiet Static &gt; Import JSON &gt;
+Dialogue</strong>. Authoring source remains the place to edit generated dialogue text.</p>
 <h2 id='guide-docs-guides-setup-dialogueandstory-md-selecting-npc-conversations-by-story-state'>Selecting NPC conversations by story state</h2>
-<p>To find and edit existing scene selectors together, open <strong>Tools &gt; Quiet Static &gt;
-Workspace &gt; Dialogue Resolvers</strong>. Choose one loaded scene or all loaded scenes;
+<p>To find and edit existing scene selectors together, open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong>, then choose <strong>Story &gt; Dialogue Resolvers</strong>. Choose one loaded scene or all loaded scenes;
 inactive objects are included. The workspace search matches hierarchy paths, rule
 labels, and assigned tree names. Expand each resolver to edit its ordered rules,
 flag conditions, and fallback directly, or use <strong>Select</strong> to locate its GameObject.
 Edits support Undo and prefab overrides; save the affected scenes afterward.</p>
 <p>Add <code>DialogueTreeResolver</code> to the NPC and assign it to the optional <strong>Dialogue
-Resolver</strong> field on <code>NPCDialogueBehaviour</code>. Keep the interaction event wired to
-<code>NPCDialogueBehaviour.StartDialogue</code> so movement, facing, focus, and lifecycle
-events continue to work. With no resolver assigned, the fixed Dialogue Tree works
-as before.</p>
+Resolver</strong> field on <code>NPCDialogueBehaviour</code>. With no resolver assigned, the NPC uses
+its fixed <strong>Dialogue Tree</strong>.</p>
+<p>For a dialogue-only NPC, assign its <code>NPCDialogueBehaviour</code> to <strong>Dialogue Action</strong> on
+the <code>Interactable</code>. The interaction prompt uses the same availability check as the
+dialogue start, and the interaction succeeds when the dialogue player accepts the
+request. Remove any <code>NPCDialogueBehaviour.StartDialogue</code> call from the interaction's
+success event when setting up <strong>Dialogue Action</strong> on an existing NPC. Scenes can
+also continue to call <code>StartDialogue</code> through their existing UnityEvents.</p>
 <p>The resolver checks its rules from top to bottom on each interaction. Each rule
-has a label, tree, required condition, and blocking condition. The first eligible
-tree wins. A required condition of <code>None</code> allows the rule; a blocking condition
-of <code>None</code> does not block it. Put specific conversations before general ones.
+has a label, tree, required flags, blocking flags, and optional live conditions.
+The first eligible tree wins. Flag mode <code>None</code> skips the Boolean flag check.
+Typed comparisons still apply, including in blocking requirements. Put specific
+conversations before general ones.
 Null rules and missing trees are skipped. When no rule matches, the resolver uses
 its optional fallback; an empty fallback means no dialogue starts (the NPC's fixed
 tree is not used when a resolver is assigned).</p>
@@ -4731,6 +5017,53 @@ set it on interaction success: the dialogue manager may reject a start. The
 existing dialogue-ended event also fires when stopped, so it does not by itself
 prove the conversation was completed. Rules use the normal saved story flags and
 do not need a separate conversation-history store.</p>
+<h3 id='guide-docs-guides-setup-dialogueandstory-md-live-player-conditions'>Live player conditions</h3>
+<p>Create an asset with <strong>Assets &gt; Create &gt; Quiet Static Toolkit &gt; Dialogue &gt;
+Conditions &gt; Player Holding Object</strong>. Set whether the player must be carrying
+an object or must be empty-handed. Add the asset to a rule's <strong>Context Conditions</strong>
+list. A rule can combine saved flags and live conditions, and every listed live
+condition must pass. For example, put a reminder to set an object down above a
+general greeting. The resolver selects a tree when the interaction starts, and
+later changes can affect the next conversation.</p>
+<p>For other game-specific facts, create a <code>DialogueContextCondition</code> asset type and
+implement <code>IsMet(GameObject player, Interactor interactor)</code> by reading the player's
+gameplay components. Keep the check side-effect-free so it can also be used to
+show interaction prompts. Return false when the required component is unavailable.
+With <strong>Dialogue Action</strong>, the initiating <code>Interactor</code> is passed even when it sits
+on a separate camera rig. Scene-local UnityEvent calls use the active player
+registered with <code>PlayerManager</code> and pass no <code>Interactor</code>.</p>
+<p>Expand <strong>Rule Preview</strong> in <strong>Story &gt; Dialogue Resolvers</strong> to try combinations of
+flags, typed values, and live condition results. The preview shows the selected
+tree or fallback and explains why earlier rules were skipped. Simulation leaves
+the scene, dialogue assets, and saved state untouched.</p>
+<h2 id='guide-docs-guides-setup-dialogueandstory-md-collider-triggered-dialogue'>Collider-triggered dialogue</h2>
+<ol>
+<li>Create a scene object for the volume, separate from any manual interaction.
+In the Hierarchy, choose <strong>Quiet Static &gt; Attach Setup &gt; Scene Objects &gt;
+Dialogue Trigger</strong>. Size its trigger collider to fit the intended area. Use a
+player with a Character Controller or a Rigidbody so the physics trigger can fire.</li>
+<li>Assign the <strong>Dialogue Tree</strong> on its <code>DialogueEventPlayer</code>. To select a different
+tree from flags or the entering player, assign a <strong>Dialogue Resolver</strong> and put the
+fallback on that resolver. Use <strong>Start Requirement</strong> for a flag gate shared by
+every tree. <strong>Trigger Once</strong> consumes the volume after a conversation starts.
+If the start is blocked, the volume can try again on the next entry.</li>
+<li>For an NPC response, add <strong>Dialogue NPC Reaction</strong> to the volume and assign the
+NPC. Turn on <strong>Look At Player</strong> if the NPC has <code>NPCLookAtBehaviour</code>. The NPC looks
+toward the entering player during dialogue and releases that look when it ends.</li>
+<li>To animate the NPC, enter Animator trigger names for <strong>Animation On Start</strong> or
+<strong>Animation On End</strong>. The NPC uses its existing <code>NPCAnimationTrigger</code>. For movement,
+enter an NPC mode name in <strong>Mode On Start</strong> or <strong>Mode On End</strong>. A mode that
+enables a managed waypoint-route behavior can send the NPC to a door after the
+conversation. If the end mode is blank, the prior mode resumes when the start
+mode is still active and there was a prior mode.</li>
+</ol>
+<p>Use the dialogue player's events for scene cues such as audio. Options on the end
+event and reaction also run when a conversation is stopped. For a custom sensor,
+call <code>TryStartDefaultDialogue(actor)</code> to use the same tree selection and reactions.</p>
+<p>Stolen's House uses this setup on <code>dialogues/sam_final</code>. The volume starts the
+missing-phone conversation, Sam looks at Piper during the exchange, and his
+reaction fires <code>idle</code> when it ends. The dialogue player's events handle ambient
+audio and the story flag.</p>
 <h2 id='guide-docs-guides-setup-dialogueandstory-md-story-progression'>Story progression</h2>
 <ol>
 <li>Create a <code>StorySequenceDefinition</code>.</li>
@@ -4783,7 +5116,7 @@ complete objectives, play audio, or request scene transitions.</li>
 <p>For portable props, see <a href='guides.html#guide-runtime-interactions-readme-md-grabbable-objects'>Grabbable objects</a>
 for the Inspector, input, and HUD setup and a throw-impact example.</p>
 <h2 id='guide-docs-guides-setup-interactionsandobjectives-md-editing-interaction-text-together'>Editing interaction text together</h2>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Workspace</strong>, then click <strong>Interactions</strong>. Each entry
+<p>Open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong>, then click <strong>Interactions</strong>. Each entry
 lets you edit its prompt, progress label (for hold/progress targets), flavor text,
 conditional rule messages and fallback, and static <code>InteractionUIChannel.ShowMessage</code>
 or <code>ShowPrompt</code> text in its interaction events. Callback labels show the owning
@@ -4809,7 +5142,7 @@ selects the last eligible definition when progression flags change.</li>
 <p>Keep objective identity stable after save files exist. Change display text freely;
 do not casually rename IDs used by saves, dialogue, or story stages.</p>
 <h2 id='guide-docs-guides-setup-interactionsandobjectives-md-clutter-and-flavor-text-interactions'>Clutter and flavor-text interactions</h2>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Workspace</strong>, then choose <strong>Clutter</strong> in the toolbar for optional environmental observations such as books, cups, photographs, and bedside objects. Select one or more scene objects and choose <strong>Set Up Selected Objects as Clutter Interactables</strong>. The tool adds the standard <code>Interactable</code>, <code>FlavorTextInteraction</code>, <code>InteractionHighlighter</code>, and a trigger collider when needed. It also applies the <code>Interactables</code> layer when that layer exists and assigns the first discoverable <code>InteractionUIChannel</code> when the component does not already have one.</p>
+<p>Open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong>, then choose <strong>Scene Tools &gt; Clutter Interactables</strong> for optional environmental observations such as books, cups, photographs, and bedside objects. Select one or more scene objects and choose <strong>Set Up Selected Objects as Clutter Interactables</strong>. The tool adds the standard <code>Interactable</code>, <code>FlavorTextInteraction</code>, <code>InteractionHighlighter</code>, and a trigger collider when needed. It also applies the <code>Interactables</code> layer when that layer exists and assigns the first discoverable <code>InteractionUIChannel</code> when the component does not already have one.</p>
 <p>The resulting <code>FlavorTextInteraction</code> publishes a temporary message through the interaction UI channel. It does not use dialogue trees, flags, objectives, or story progression. Existing non-flavor interaction targets appear in a separate read-only list so story and gameplay interactions are not modified accidentally.</p>
 <p>Use short observations that can be read without pausing for a conversation. Choose dialogue instead when the content needs speakers, multiple beats, choices, flags, camera focus, or lifecycle events. Choose a readable when the player should open and close a longer letter, journal page, or document.</p>
 <p>The setup command is safe to run again. It repairs missing targeting components without adding duplicates. Review the generated trigger bounds around unusually shaped or deeply nested art, and confirm that the player's interaction mask includes the assigned layer.</p>
@@ -4915,12 +5248,12 @@ from the singleton. Scene-local components can use <code>SettingsChangeRelay</co
 <p>These scripts add Unity Editor-only workflow commands and are excluded from builds.</p>
 <ul>
 <li>Game-facing authoring, setup, sample, and validation commands live under
-<code>Tools &gt; Quiet Static &gt; Workspace</code> and task-oriented companion entries.</li>
+<code>Quiet Static &gt; Authoring &gt; Workspace</code> and task-oriented companion entries.</li>
 <li>The Workspace <strong>Scene Content</strong> tab filters interactions and dialogue references by
 loaded scene or GameObject subtree. Its <strong>Clutter</strong> toolbar action opens the dedicated
 flavor-text interaction setup and repair tool.</li>
 <li><code>BatchExtractMaterials</code> extracts embedded materials from selected model assets under
-<code>Tools &gt; Quiet Static &gt; Asset Utilities &gt; Materials</code>.</li>
+<code>Quiet Static &gt; Utilities &gt; Materials</code>.</li>
 <li><code>BatchMaterialCreator</code> creates materials in bulk for selected textures under the same
 material-utilities menu.</li>
 </ul>
@@ -4936,6 +5269,12 @@ dialogue, cameras, audio, cutscenes, additive scene flow, and common UI.</p>
 <p>In Unity, open <strong>Window &gt; Package Management &gt; Package Manager</strong>, choose
 <strong>Install package from git URL</strong>, and enter:</p>
 <p><code>https://github.com/quiet-static/library.git</code></p>
+<p>The minimum supported editor is Unity 6.3 (6000.3). The package installs its
+Input System, URP, UGUI, and built-in module dependencies through Package Manager.
+Enable the Input System under <strong>Edit &gt; Project Settings &gt; Player &gt; Active Input
+Handling</strong> when using the toolkit's input components or executable sample.
+For projects using the TextMesh Pro UI prefabs, choose
+<strong>Window &gt; TextMeshPro &gt; Import TMP Essential Resources</strong> once per project.</p>
 <h2 id='guide-readme-md-workspace-development'>Workspace development</h2>
 <p>The canonical package source in the Quiet Static workspace is
 <code>libraries/library</code>. Do not copy the package into a project's <code>Assets</code>
@@ -4981,7 +5320,7 @@ events, or small service-facing components rather than directly finding managers
 Inspector-facing IDs should come from the provided databases.</p>
 <h2 id='guide-readme-md-getting-started'>Getting started</h2>
 <ol>
-<li>Choose <strong>Tools &gt; Quiet Static &gt; Samples &gt; Import and Open Executable Example</strong> to
+<li>Choose <strong>Quiet Static &gt; Setup &gt; Import and Open Executable Example</strong> to
 import the complete Bootstrap -&gt; persistent Systems/UI -&gt; Content sample, configure
 its three Build Settings scenes, and open its bootstrap scene.</li>
 <li>Import <strong>Composition References (Non-Runnable)</strong> from this package's Samples tab
@@ -4992,12 +5331,13 @@ only when you want diagram-like narrative, horror, and prefab composition exampl
 <li>Load content scenes additively through the Scene Flow components.</li>
 <li>Use the neutral TextMeshPro title, pause, and settings prefabs under
 <code>Runtime/UI/Prefabs</code>, then create prefab variants for game-specific presentation.</li>
-<li>Open <strong>Tools &gt; Quiet Static &gt; Workspace</strong> to browse project content. Use <strong>Scene
+<li>Open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> to browse project content. Use <strong>Scene
 Content</strong> to narrow interactions and dialogue to a loaded scene or GameObject subtree,
 and use <strong>Clutter</strong> to author optional flavor-text inspections.</li>
 </ol>
 <p>The <a href='guides.html#guide-runtime-readme-md'>runtime module index</a> links to setup and integration notes.
-API comments and Inspector tooltips document individual components and fields.</p>
+See <a href='guides.html#guide-docs-guides-architectureanddevelopment-md'>architecture and development</a>
+for state ownership, assembly boundaries, migration, and test commands.</p>
 <p>Open the <a href='../index.html'>offline Quiet Static Library reference</a> in your browser.
 The Code tab searches public APIs, Assets catalogs bundled Unity assets and samples,
 and Guides contains the rendered setup and authoring documentation. Build instructions
@@ -5202,7 +5542,7 @@ isolated beat previews; <code>Steps</code> and <code>CurrentStepIndex</code> exp
 The runner also implements <code>ICinematicWaitSource</code>, so a definition-based
 <code>CinematicScenePlayer</code> can select and await a complete scene-authored runner as one
 activity. Keep the runner's <strong>Play On Start</strong> disabled when the scene player owns startup.</p>
-<p>Use <strong>Cutscenes</strong> in <strong>Tools &gt; Quiet Static &gt; Workspace</strong> to create a starter runner, browse all
+<p>Use <strong>Scene Tools &gt; Cutscene Explorer</strong> in <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> to create a starter runner, browse all
 cutscenes in loaded scenes, inspect their steps, select their objects, and preview a whole
 sequence or individual step in Play Mode. Scene references remain on the runner so camera
 poses, dialogue runners, and character controllers are explicit and safe to serialize.</p>
@@ -5219,7 +5559,7 @@ Selecting a state stores its full path and layer, without changing the character
 the same scene. Prefab shots copy their current framing and lens into the assigned scene director
 with an independent marker and ID; prefab focus targets are baked into the copied framing.
 Use <strong>Edit Camera Shots</strong> to reframe a shot or create another one.</p>
-<p>Use <strong>Shots</strong> in the Workspace toolbar to open the <strong>Camera Shots</strong> editor (also available
+<p>Use <strong>Scene Tools &gt; Camera Shot Editor</strong> in the Workspace to open the <strong>Camera Shots</strong> editor (also available
 through <strong>Open Shot Editor</strong> on a camera director). Choose a cinematic camera from the loaded
 scenes, then create a named shot from the perspective Scene View or the current camera.
 New markers go in a shared <strong>Shots</strong> group beside the camera, so they do not move with it.
@@ -5303,7 +5643,7 @@ player is the convergence point: sequence events, typed beat-ID events, and opti
 per-beat UnityEvents are all configured there. This keeps reusable content out of scene
 objects while allowing local props, audio, lighting, and gameplay handlers to remain wired
 with UnityEvents.</p>
-<p>Use the <strong>Cinematics</strong> tab in <strong>Tools &gt; Quiet Static &gt; Workspace</strong> to create and search
+<p>Use the <strong>Cinematics</strong> tab in <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> to create and search
 definitions, select assets, and preview stable ID changes. Play definitions through the
 configured scene player. Existing
 <code>CutsceneSequenceRunner</code> scenes remain supported and can be migrated incrementally.</p>
@@ -5336,7 +5676,7 @@ searchable selector populated from the project's <code>GameStateDatabase</code>.
 values remain ordinary strings. Missing legacy values are retained and shown
 with a warning until an author explicitly changes them.</p>
 </section>
-<section class='guide' id='guide-runtime-deductions-deductions-readme-md'><h1 id='guide-runtime-deductions-deductions-readme-md-deductions'>Deductions</h1>
+<section class='guide' id='guide-runtime-deductions-readme-md'><h1 id='guide-runtime-deductions-readme-md-deductions'>Deductions</h1>
 <p>The reusable API lives in <code>QuietStatic.Toolkit.Deductions</code>; it has no dependency on a
 specific game's characters, evidence, endings, or scene names.</p>
 <p>Use the existing <code>DialogueTree</code> for questions and choices. Let each choice set one
@@ -5600,7 +5940,7 @@ prompt, progress-meter, and message methods remain suitable for UnityEvents.</p>
 clutter. It listens to the neighboring <code>Interactable</code> and publishes its text through
 <code>InteractionUIChannel</code> after a successful inspection. It contains no dialogue flow,
 flags, objective state, or progression behavior.</p>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Workspace</strong> and choose <strong>Clutter</strong> to set up selected
+<p>Open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> and choose <strong>Scene Tools &gt; Clutter Interactables</strong> to set up selected
 scene objects. The tool adds or repairs the interaction target, highlighter, trigger
 collider, interaction layer, UI channel, and flavor component without duplicating
 components. Prompts and flavor text can then be edited in that tool or in the
@@ -5786,7 +6126,9 @@ support cooldowns, activation limits, probability, and <code>ResetTrigger()</cod
 </section>
 <section class='guide' id='guide-runtime-managers-readme-md'><h1 id='guide-runtime-managers-readme-md-managers'>Managers</h1>
 <p>Managers coordinate persistent, shared systems. Each manager is focused on one
-concern and most derive from <code>ToolkitSingleton&lt;T&gt;</code>.</p>
+concern and most derive from <code>ToolkitSingleton&lt;T&gt;</code> in <code>Runtime/Core</code>. Manager
+source files live with their owning systems. This folder contains prefab compositions
+that bring several systems together.</p>
 <p>Use the provided prefabs:</p>
 <pre><code class="language-text">SystemManagers
 |-- SettingsManager
@@ -5907,7 +6249,7 @@ be combined without adopting every toolkit system.</p>
 <li><a href='guides.html#guide-runtime-core-readme-md'>Core</a>, <a href='guides.html#guide-runtime-managers-readme-md'>Managers</a>, <a href='guides.html#guide-runtime-handlers-readme-md'>Handlers</a>,
 and <a href='guides.html#guide-runtime-event-readme-md'>Events</a> provide global state and cross-scene communication.</li>
 <li><a href='guides.html#guide-runtime-flags-readme-md'>Flags</a>, <a href='guides.html#guide-runtime-objectives-readme-md'>Objectives</a>, <a href='guides.html#guide-runtime-dialogue-readme-md'>Dialogue</a>,
-<a href='guides.html#guide-runtime-narrative-readme-md'>Narrative</a>, and <a href='guides.html#guide-runtime-deductions-deductions-readme-md'>Deductions</a> provide narrative progression.</li>
+<a href='guides.html#guide-runtime-narrative-readme-md'>Narrative</a>, and <a href='guides.html#guide-runtime-deductions-readme-md'>Deductions</a> provide narrative progression.</li>
 <li><a href='guides.html#guide-runtime-characters-readme-md'>Characters</a>, <a href='guides.html#guide-runtime-input-readme-md'>Input</a>, <a href='guides.html#guide-runtime-cameras-readme-md'>Cameras</a>,
 <a href='guides.html#guide-runtime-interactions-readme-md'>Interactions</a>, and <a href='guides.html#guide-runtime-minigames-readme-md'>Minigames</a> provide player-facing gameplay.</li>
 <li><a href='guides.html#guide-runtime-sceneflow-readme-md'>Scene Flow</a>, <a href='guides.html#guide-runtime-spawning-readme-md'>Spawning</a>, and
@@ -5980,7 +6322,7 @@ replaceable additive content scenes.</p>
 <p>The preferred startup authority is a <code>SceneBootstrapProfile</code>. It defines ordered
 persistent scenes, the first active content scene, optional initial support/retained
 scenes, and whether unrelated scenes (including the tiny bootstrap scene) unload.</p>
-<p>Open <code>Tools &gt; Quiet Static &gt; Project Setup</code> to create a bootstrap profile, scene map,
+<p>Open <code>Quiet Static &gt; Setup &gt; Project Setup</code> to create a bootstrap profile, scene map,
 and request channel; locate and add referenced scenes to Build Settings; and create
 bootstrap or manager objects in the current scene.</p>
 <p>Recommended layout:</p>
@@ -6023,7 +6365,7 @@ nonpersistent content, and fades clear. Time scale does not affect either fade. 
 assigned or uniquely discoverable fader remains supported as the local fallback when the
 channel has no active handler.</p>
 <p>Create a <strong>Scene Flow Map</strong> from <code>Assets &gt; Create &gt; Quiet Static Toolkit &gt; Scene Flow</code>,
-then open the Scene Flow tab in <code>Tools &gt; Quiet Static &gt; Workspace</code>. Each connection has a stable ID,
+then open the Scene Flow tab in <code>Quiet Static &gt; Authoring &gt; Workspace</code>. Each connection has a stable ID,
 source, destination, optional support/retained scenes, and cleanup policy. Scene fields
 select from enabled Build Settings scenes. A mapped request carries its connection ID
 as the destination condition, so multiple routes into one scene remain distinguishable.
@@ -6078,7 +6420,10 @@ switches, subtitle sizing, speaker labels, and high-contrast prompt events.</p>
 replace <code>SettingsMenuView</code> when a project needs the manager's additional accessibility,
 resolution, brightness, ambience, or dialogue settings. The audio mixer may expose
 <code>AmbienceVolume</code> and <code>DialogueVolume</code> in addition to master, music, and SFX. Missing
-mixer parameters are harmless, allowing projects to adopt controls gradually.</p>
+mixer parameters are harmless, allowing projects to adopt controls gradually.
+Brightness is also optional. Add <strong>Color Adjustments</strong> to a Volume on the settings
+manager, or to an active global Volume in the persistent scene, to apply saved
+post-exposure. The manager updates a runtime copy of the selected profile.</p>
 <p>Moving the Master, Music, or SFX slider previews the volume on the assigned mixer
 immediately. <strong>Apply</strong> commits pending settings. <strong>Back</strong> discards pending changes and
 restores the committed mixer volumes. Disabling the view also restores the committed
@@ -6191,7 +6536,9 @@ objective UI.</li>
 persistent status UI.</li>
 </ol>
 <h2 id='guide-samples-executabletoolkitexample-readme-md-recommended-setup'>Recommended setup</h2>
-<p>Choose <strong>Tools &gt; Quiet Static &gt; Samples &gt; Import and Open Executable Example</strong>.
+<p>Enable the Input System in <strong>Edit &gt; Project Settings &gt; Player &gt; Active Input
+Handling</strong> before playing the sample. Restart Unity when prompted.</p>
+<p>Choose <strong>Quiet Static &gt; Setup &gt; Import and Open Executable Example</strong>.
 The command imports this sample if needed, requires every sample scene name to resolve
 exactly once, places Bootstrap, Systems, and Content first in Build Settings, and opens
 the Bootstrap scene. Press Play, then click <strong>Inspect sample</strong>.</p>
@@ -6199,8 +6546,10 @@ the Bootstrap scene. Press Play, then click <strong>Inspect sample</strong>.</p>
 tab, then run the same setup command. Existing imported sample files are not
 overwritten automatically.</p>
 <p>The <code>Data</code> folder contains the fully assigned bootstrap profile, flag database,
-objective definition/database, and scene-flow request channel. The sample intentionally
-uses only package assets, declared package dependencies, and Unity built-in resources.</p>
+objective definition/database, scene-flow request channel, and <strong>Sample UI</strong> material.
+The material includes Unity's UI shader in player builds. To update an earlier sample
+import, assign it to the <strong>Inspect Sample Button</strong> and <strong>Objective Status</strong> Images.
+The sample uses package assets, declared dependencies, and Unity built-in resources.</p>
 </section>
   </main>
 </div>

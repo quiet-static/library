@@ -84,7 +84,9 @@
   <main>
 <h1>Runtime / Objectives</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveDatabase'><code>QuietStatic.Toolkit.Objectives.ObjectiveDatabase</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/HouseNarrativeProgressionTests.cs#L483'>Stolen &#183; Assets/Tests/Editor/HouseNarrativeProgressionTests.cs, line 483</a></figcaption><pre><code>ObjectiveDefinition objective = database.FindById(objectiveId);</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveDatabase'><code>QuietStatic.Toolkit.Objectives.ObjectiveDatabase</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, lines 42–44</a></figcaption><pre><code>Assert.That(
+    database.FindById(&quot;house.find-key&quot;),
+    Is.SameAs(objective));</code></pre></figure></section>
 <section class='guide' id='guide-runtime-objectives-readme-md'><h1 id='guide-runtime-objectives-readme-md-objectives'>Objectives</h1>
 <p>Objectives use reusable definitions and a persistent lifecycle owner:</p>
 <pre><code class="language-text">GameplayManagers
@@ -109,7 +111,7 @@ when their flag requirement becomes true, and implements <code>ISaveParticipant<
 Use <code>ObjectivePresenter</code> for UI. It derives all displayed text from the manager's
 active definition and may show fallback text while no objective is active.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Objectives.ObjectiveDatabase'><summary><code>ObjectiveDatabase</code> <span class='source'>QuietStatic.Toolkit.Objectives.ObjectiveDatabase</span></summary><div class='entry'>
 <code class='signature'>public sealed class ObjectiveDatabase : ScriptableObject</code>
 <p class='source'><a href='../../../Runtime/Objectives/ObjectiveDatabase.cs'>Runtime/Objectives/ObjectiveDatabase.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveDatabase'>Permalink</a></p>
@@ -119,7 +121,9 @@ active definition and may show fallback text while no objective is active.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveDatabase-Runtime-Objectives-ObjectiveDatabase-cs-23-8'><code class='signature'>public ObjectiveDefinition FindById(string objectiveId)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveDatabase.cs'>Source, line 23</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveDatabase-Runtime-Objectives-ObjectiveDatabase-cs-23-8'>Permalink</a></p>
 <p class='comment'>Finds an objective by its stable ID.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/HouseNarrativeProgressionTests.cs#L483'>Stolen &#183; Assets/Tests/Editor/HouseNarrativeProgressionTests.cs, line 483</a></figcaption><pre><code>ObjectiveDefinition objective = database.FindById(objectiveId);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, lines 42–44</a></figcaption><pre><code>Assert.That(
+    database.FindById(&quot;house.find-key&quot;),
+    Is.SameAs(objective));</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveDatabase-Runtime-Objectives-ObjectiveDatabase-cs-48-8'><code class='signature'>public bool Contains(ObjectiveDefinition objective)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveDatabase.cs'>Source, line 48</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveDatabase-Runtime-Objectives-ObjectiveDatabase-cs-48-8'>Permalink</a></p>
 <p class='comment'>Returns whether the database contains the supplied definition.</p>
@@ -155,80 +159,85 @@ active definition and may show fallback text while no objective is active.</p>
     Is.True);</code></pre></figure>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Objectives.ObjectiveIdAttribute'><summary><code>ObjectiveIdAttribute</code> <span class='source'>QuietStatic.Toolkit.Objectives.ObjectiveIdAttribute</span></summary><div class='entry'>
+<code class='signature'>public sealed class ObjectiveIdAttribute : PropertyAttribute</code>
+<p class='source'><a href='../../../Runtime/Objectives/ObjectiveIdAttribute.cs'>Runtime/Objectives/ObjectiveIdAttribute.cs, line 6</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveIdAttribute'>Permalink</a></p>
+<p class='comment'>Marks a serialized string or string collection as references to objective definitions by ID.</p>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager'><summary><code>ObjectiveManager</code> <span class='source'>QuietStatic.Toolkit.Objectives.ObjectiveManager</span></summary><div class='entry'>
 <code class='signature'>public sealed class ObjectiveManager : ToolkitSingleton&lt;ObjectiveManager&gt;, ISaveParticipant</code>
 <p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Runtime/Objectives/ObjectiveManager.cs, line 19</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager'>Permalink</a></p>
 <p class='comment'>Owns the active objective and completed-objective history.</p>
 <p class='comment'><strong>Remarks</strong> Keep one instance in the persistent Systems scene. Scene objects should issue commands through QuietStatic.ObjectiveHandler or events.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-75-8'><code class='signature'>public event Action ObjectiveLifecycleChanged</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 75</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-75-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-76-8'><code class='signature'>public event Action ObjectiveLifecycleChanged</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 76</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-76-8'>Permalink</a></p>
 <p class='comment'>Raised after any objective lifecycle transition.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-78-8'><code class='signature'>public ObjectiveDefinition ActiveObjective { get; private set; }</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 78</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-78-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-79-8'><code class='signature'>public ObjectiveDefinition ActiveObjective { get; private set; }</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 79</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-79-8'>Permalink</a></p>
 <p class='comment'>Gets the currently active objective, if any.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-81-8'><code class='signature'>public IReadOnlyCollection&lt;string&gt; CompletedObjectiveIds { get; }</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 81</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-81-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-82-8'><code class='signature'>public IReadOnlyCollection&lt;string&gt; CompletedObjectiveIds { get; }</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 82</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-82-8'>Permalink</a></p>
 <p class='comment'>Gets completed stable objective IDs.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-85-8'><code class='signature'>public ObjectiveDatabase Database { get; }</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 85</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-85-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-86-8'><code class='signature'>public ObjectiveDatabase Database { get; }</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 86</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-86-8'>Permalink</a></p>
 <p class='comment'>Gets the configured objective database.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-88-8'><code class='signature'>public string SaveId { get; }</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 88</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-88-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-89-8'><code class='signature'>public string SaveId { get; }</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 89</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-89-8'>Permalink</a></p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-137-8'><code class='signature'>public bool HasCompleted(ObjectiveDefinition objective)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 137</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-137-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-147-8'><code class='signature'>public bool HasCompleted(ObjectiveDefinition objective)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 147</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-147-8'>Permalink</a></p>
 <p class='comment'>Returns whether the supplied objective has been completed.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.HasCompleted(objective);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-143-8'><code class='signature'>public bool HasCompleted(string objectiveId)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 143</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-143-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-153-8'><code class='signature'>public bool HasCompleted(string objectiveId)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 153</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-153-8'>Permalink</a></p>
 <p class='comment'>Returns whether an objective ID has been completed.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.HasCompleted(objectiveId);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-152-8'><code class='signature'>public bool ActivateObjective(ObjectiveDefinition objective)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 152</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-152-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-162-8'><code class='signature'>public bool ActivateObjective(ObjectiveDefinition objective)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 162</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-162-8'>Permalink</a></p>
 <p class='comment'>Makes a definition active. Completed objectives are rejected unless replay is enabled.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, lines 73–75</a></figcaption><pre><code>Assert.That(
     objectiveManager.ActivateObjective(completed),
     Is.True);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-179-8'><code class='signature'>public bool CompleteActiveObjective()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 179</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-179-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-192-8'><code class='signature'>public bool CompleteActiveObjective()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 192</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-192-8'>Permalink</a></p>
 <p class='comment'>Marks the active objective complete.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, lines 76–78</a></figcaption><pre><code>Assert.That(
     objectiveManager.CompleteActiveObjective(),
     Is.True);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-185-8'><code class='signature'>public bool CompleteObjective(ObjectiveDefinition objective)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 185</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-185-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-198-8'><code class='signature'>public bool CompleteObjective(ObjectiveDefinition objective)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 198</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-198-8'>Permalink</a></p>
 <p class='comment'>Marks a definition complete and deactivates it when necessary.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/ObjectiveHandler.cs'>Runtime/Handlers/ObjectiveHandler.cs, line 36</a></figcaption><pre><code>ObjectiveManager.Instance?.CompleteObjective(definition);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-210-8'><code class='signature'>public bool ClearActiveObjective()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 210</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-210-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-223-8'><code class='signature'>public bool ClearActiveObjective()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 223</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-223-8'>Permalink</a></p>
 <p class='comment'>Clears the active objective without marking it complete.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, line 87</a></figcaption><pre><code>objectiveManager.ClearActiveObjective();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-224-8'><code class='signature'>public void RefreshActiveObjective()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 224</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-224-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-237-8'><code class='signature'>public void RefreshActiveObjective()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 237</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-237-8'>Permalink</a></p>
 <p class='comment'>Notifies listeners to refresh the current objective.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/ObjectiveHandler.cs'>Runtime/Handlers/ObjectiveHandler.cs, line 54</a></figcaption><pre><code>ObjectiveManager.Instance?.RefreshActiveObjective();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-238-8'><code class='signature'>public void EvaluateActiveObjectiveCompletion()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 238</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-238-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-251-8'><code class='signature'>public void EvaluateActiveObjectiveCompletion()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 251</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-251-8'>Permalink</a></p>
 <p class='comment'>Completes the active objective when its configured flag rule is met.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.EvaluateActiveObjectiveCompletion();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-247-8'><code class='signature'>public void EvaluateActiveObjectiveCompletion(FlagManager flagManager)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 247</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-247-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-260-8'><code class='signature'>public void EvaluateActiveObjectiveCompletion(FlagManager flagManager)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 260</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-260-8'>Permalink</a></p>
 <p class='comment'>Completes the active objective against an explicit flag manager.</p>
 <p class='comment'><strong>flagManager</strong> Flag state used to evaluate the completion rule.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, line 144</a></figcaption><pre><code>objectiveManager.EvaluateActiveObjectiveCompletion(flagManager);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-261-8'><code class='signature'>public void RefreshObjectivesFromFlags()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 261</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-261-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-274-8'><code class='signature'>public void RefreshObjectivesFromFlags()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 274</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-274-8'>Permalink</a></p>
 <p class='comment'>Completes the current objective when appropriate, then selects the highest-priority incomplete database objective whose activation rule is met.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RefreshObjectivesFromFlags();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-270-8'><code class='signature'>public void RefreshObjectivesFromFlags(FlagManager flagManager)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 270</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-270-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-283-8'><code class='signature'>public void RefreshObjectivesFromFlags(FlagManager flagManager)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 283</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-283-8'>Permalink</a></p>
 <p class='comment'>Refreshes automatic objective lifecycle against an explicit flag manager.</p>
 <p class='comment'><strong>flagManager</strong> Flag state used for activation and completion rules.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, line 179</a></figcaption><pre><code>objectiveManager.RefreshObjectivesFromFlags(flagManager);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-320-8'><code class='signature'>public string CaptureSaveState()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 320</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-320-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/SaveResumePlayModeTests.cs#L79'>Stolen &#183; Assets/Tests/PlayMode/SaveResumePlayModeTests.cs, line 79</a></figcaption><pre><code>string objectives = ObjectiveManager.Instance.CaptureSaveState();</code></pre></figure>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-333-8'><code class='signature'>public string CaptureSaveState()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 333</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-333-8'>Permalink</a></p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, line 86</a></figcaption><pre><code>string json = objectiveManager.CaptureSaveState();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-333-8'><code class='signature'>public void RestoreSaveState(string json)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 333</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-333-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StolenSaveSession.cs#L286'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StolenSaveSession.cs, line 286</a></figcaption><pre><code>ObjectiveManager.Instance?.RestoreSaveState(string.Empty);</code></pre></figure>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-346-8'><code class='signature'>public void RestoreSaveState(string json)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveManager.cs'>Source, line 346</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveManager-Runtime-Objectives-ObjectiveManager-cs-346-8'>Permalink</a></p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, line 88</a></figcaption><pre><code>objectiveManager.RestoreSaveState(json);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Objectives.ObjectivePresenter'><summary><code>ObjectivePresenter</code> <span class='source'>QuietStatic.Toolkit.Objectives.ObjectivePresenter</span></summary><div class='entry'>
@@ -249,13 +258,14 @@ active definition and may show fallback text while no objective is active.</p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController'><summary><code>ObjectiveVisibilityController</code> <span class='source'>QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController</span></summary><div class='entry'>
 <code class='signature'>public class ObjectiveVisibilityController : MonoBehaviour</code>
-<p class='source'><a href='../../../Runtime/Objectives/ObjectiveVisibilityController.cs'>Runtime/Objectives/ObjectiveVisibilityController.cs, line 9</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Objectives/ObjectiveVisibilityController.cs'>Runtime/Objectives/ObjectiveVisibilityController.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController'>Permalink</a></p>
 <p class='comment'>Shows or hides an objective UI object based on configured game states.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController-Runtime-Objectives-ObjectiveVisibilityController-cs-75-8'><code class='signature'>public void RefreshVisibility()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveVisibilityController.cs'>Source, line 75</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController-Runtime-Objectives-ObjectiveVisibilityController-cs-75-8'>Permalink</a></p>
+<p class='comment'><strong>Remarks</strong> Keep the controller on an object that stays enabled when the target is hidden.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController-Runtime-Objectives-ObjectiveVisibilityController-cs-53-8'><code class='signature'>public void RefreshVisibility()</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveVisibilityController.cs'>Source, line 53</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController-Runtime-Objectives-ObjectiveVisibilityController-cs-53-8'>Permalink</a></p>
 <p class='comment'>Rechecks objective visibility using the current game state.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RefreshVisibility();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController-Runtime-Objectives-ObjectiveVisibilityController-cs-89-8'><code class='signature'>public void SetVisible(bool visible)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveVisibilityController.cs'>Source, line 89</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController-Runtime-Objectives-ObjectiveVisibilityController-cs-89-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController-Runtime-Objectives-ObjectiveVisibilityController-cs-67-8'><code class='signature'>public void SetVisible(bool visible)</code><p class='source'><a href='../../../Runtime/Objectives/ObjectiveVisibilityController.cs'>Source, line 67</a> · <a href='#api-QuietStatic.Toolkit.Objectives.ObjectiveVisibilityController-Runtime-Objectives-ObjectiveVisibilityController-cs-67-8'>Permalink</a></p>
 <p class='comment'>Forces the objective UI visible or hidden.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetVisible(visible);</code></pre></figure>
 </div>

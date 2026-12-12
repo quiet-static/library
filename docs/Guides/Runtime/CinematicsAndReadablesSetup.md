@@ -2,7 +2,7 @@
 
 ## Generate the examples
 
-Choose **Generate Cinematic and Readable Examples** in **Tools > Quiet Static > Project Setup**. The generator creates
+Choose **Generate Cinematic and Readable Examples** in **Quiet Static > Setup > Project Setup**. The generator creates
 shared channel assets, sample letter content, and four prefabs under
 `Assets/QuietStatic Examples/Cinematics and Readables`. Generation is repeatable and only
 updates assets with those example names.
@@ -28,7 +28,7 @@ and wire the event to `Run()`.
 Dialogue cues reference shots exclusively by stable Shot ID. Every authored shot must have
 an explicit unique ID before it can be selected by a cue.
 
-Use **Cutscenes** in **Tools > Quiet Static > Workspace** to create a starter runner, search loaded
+Use **Cutscenes** in **Quiet Static > Authoring > Workspace** to create a starter runner, search loaded
 scenes, select its object, and preview the sequence or one step during Play Mode.
 
 For character actions, assign the step's **Character Controller** and add entries to

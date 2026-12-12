@@ -103,7 +103,59 @@ Content Scene
 <p>Use <code>SpawnTarget</code> to self-register anything that save loading or scene flow must
 move. Use <code>SpawnHandler</code> on triggers and UnityEvent-facing scene objects.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<details data-entry id='api-QuietStatic.SpawnManager'><summary><code>SpawnManager</code> <span class='source'>QuietStatic.SpawnManager</span></summary><div class='entry'>
+<code class='signature'>public class SpawnManager : ToolkitSingleton&lt;SpawnManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Spawning/SpawnManager.cs'>Runtime/Spawning/SpawnManager.cs, line 19</a> · <a href='#api-QuietStatic.SpawnManager'>Permalink</a></p>
+<p class='comment'>Resolves spawn points, moves registered targets, and instantiates prefabs.</p>
+<p class='comment'><strong>Remarks</strong> This manager is useful for player characters, companions, enemies, cameras, vehicles, or any other object that needs safe repositioning after a scene load. Registered objects can live in additive scenes. They register when enabled and unregister when their scene unloads.</p>
+<div class='member' id='api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-32-8'><code class='signature'>public int RegisteredTargetCount { get; }</code><p class='source'><a href='../../../Runtime/Spawning/SpawnManager.cs'>Source, line 32</a> · <a href='#api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-32-8'>Permalink</a></p>
+<p class='comment'>Gets the number of live registered targets.</p>
+</div>
+<div class='member' id='api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-48-8'><code class='signature'>public void RegisterTarget(string targetId, Transform target)</code><p class='source'><a href='../../../Runtime/Spawning/SpawnManager.cs'>Source, line 48</a> · <a href='#api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-48-8'>Permalink</a></p>
+<p class='comment'>Registers a target that can later be moved using MoveRegisteredTargetToSpawn.</p>
+<p class='comment'><strong>targetId</strong> Unique identifier for this target, such as &quot;Player&quot;, &quot;Nerd&quot;, &quot;Jock&quot;, or &quot;Companion&quot;.</p>
+<p class='comment'><strong>target</strong> Transform to move when requested.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Spawning/SpawnTarget.cs'>Runtime/Spawning/SpawnTarget.cs, line 53</a></figcaption><pre><code>SpawnManager.Instance?.RegisterTarget(TargetId, Target);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-66-8'><code class='signature'>public void UnregisterTarget(string targetId, Transform target = null)</code><p class='source'><a href='../../../Runtime/Spawning/SpawnManager.cs'>Source, line 66</a> · <a href='#api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-66-8'>Permalink</a></p>
+<p class='comment'>Removes a registered target from the runtime registry.</p>
+<p class='comment'><strong>targetId</strong> Identifier used when the target was registered.</p>
+<p class='comment'><strong>target</strong> Optional target safety check. If supplied, the entry is removed only when it matches the currently registered transform.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Spawning/SpawnTarget.cs'>Runtime/Spawning/SpawnTarget.cs, line 59</a></figcaption><pre><code>SpawnManager.Instance?.UnregisterTarget(TargetId, Target);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-94-8'><code class='signature'>public bool MoveRegisteredTargetToSpawn(string targetId, string spawnId)</code><p class='source'><a href='../../../Runtime/Spawning/SpawnManager.cs'>Source, line 94</a> · <a href='#api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-94-8'>Permalink</a></p>
+<p class='comment'>Moves a registered target to a named spawn point.</p>
+<p class='comment'><strong>targetId</strong> Identifier of the previously registered target.</p>
+<p class='comment'><strong>spawnId</strong> Identifier of the spawn point to use.</p>
+<p class='comment'><strong>Returns</strong> True if the target was moved successfully.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SpawnManagerTests.cs'>Tests/EditMode/SpawnManagerTests.cs, lines 120–122</a></figcaption><pre><code>bool moved = manager.MoveRegisteredTargetToSpawn(
+    &quot;Player&quot;,
+    &quot;Checkpoint&quot;);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-108-8'><code class='signature'>public bool TryGetRegisteredTarget( string targetId, out Transform target)</code><p class='source'><a href='../../../Runtime/Spawning/SpawnManager.cs'>Source, line 108</a> · <a href='#api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-108-8'>Permalink</a></p>
+<p class='comment'>Resolves a registered target, discovering a matching enabled SpawnTarget when necessary.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Saving/SaveManager.cs'>Runtime/Saving/SaveManager.cs, line 417</a></figcaption><pre><code>SpawnManager.Instance.TryGetRegisteredTarget(playerTargetId, out Transform target)</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-155-8'><code class='signature'>public bool MoveToSpawn(Transform target, string spawnId)</code><p class='source'><a href='../../../Runtime/Spawning/SpawnManager.cs'>Source, line 155</a> · <a href='#api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-155-8'>Permalink</a></p>
+<p class='comment'>Moves any transform to a named spawn point.</p>
+<p class='comment'><strong>target</strong> Transform to reposition.</p>
+<p class='comment'><strong>spawnId</strong> Identifier of the spawn point to use.</p>
+<p class='comment'><strong>Returns</strong> True if the target was moved successfully.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SpawnManagerTests.cs'>Tests/EditMode/SpawnManagerTests.cs, lines 49–51</a></figcaption><pre><code>bool moved = manager.MoveToSpawn(
+    target.transform,
+    &quot; Entrance &quot;);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-186-8'><code class='signature'>public GameObject Spawn(GameObject prefab, string spawnId)</code><p class='source'><a href='../../../Runtime/Spawning/SpawnManager.cs'>Source, line 186</a> · <a href='#api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-186-8'>Permalink</a></p>
+<p class='comment'>Instantiates a prefab at a named spawn point, using the configured fallback point when the requested point is unavailable.</p>
+<p class='comment'><strong>Remarks</strong> If neither point exists, the prefab is still instantiated at its authored position and rotation so an optional spawn point cannot prevent spawning.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SpawnManagerTests.cs'>Tests/EditMode/SpawnManagerTests.cs, line 94</a></figcaption><pre><code>GameObject instance = manager.Spawn(prefab, &quot;Kitchen&quot;);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-212-8'><code class='signature'>public SpawnPoint FindSpawnPoint(string spawnId)</code><p class='source'><a href='../../../Runtime/Spawning/SpawnManager.cs'>Source, line 212</a> · <a href='#api-QuietStatic.SpawnManager-Runtime-Spawning-SpawnManager-cs-212-8'>Permalink</a></p>
+<p class='comment'>Finds the first loaded spawn point with a matching ID.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.FindSpawnPoint(spawnId);</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Spawning.SpawnPoint'><summary><code>SpawnPoint</code> <span class='source'>QuietStatic.Toolkit.Spawning.SpawnPoint</span></summary><div class='entry'>
 <code class='signature'>public class SpawnPoint : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Spawning/SpawnPoint.cs'>Runtime/Spawning/SpawnPoint.cs, line 15</a> · <a href='#api-QuietStatic.Toolkit.Spawning.SpawnPoint'>Permalink</a></p>

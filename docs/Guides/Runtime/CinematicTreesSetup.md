@@ -4,7 +4,7 @@
 
 ## Authoring tools
 
-Open **Tools > Quiet Static > Cinematics > Cinematic Trees**, double-click a tree asset, or select the **Cinematic Trees** tab in **Tools > Quiet Static > Workspace** and choose **Open Linear Graph**.
+Open **Quiet Static > Authoring > Cinematic Trees**, double-click a tree asset, or select the **Cinematic Trees** tab in **Quiet Static > Authoring > Workspace** and choose **Open Linear Graph**.
 
 The window provides a searchable asset browser, a left-to-right linear graph, a playback-order list, and the selected beat's fields. Use **Create**, **Add Beat**, **Duplicate**, the up/down buttons, and **Delete** to author the sequence. Changes support Undo/Redo. **Save** writes the asset; **Validate** checks text, IDs, and timing. **Preview Text** previews the selected beat's reveal without starting the game.
 

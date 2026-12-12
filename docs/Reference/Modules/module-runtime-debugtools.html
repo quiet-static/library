@@ -84,10 +84,8 @@
   <main>
 <h1>Runtime / DebugTools</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.GameLogger'><code>QuietStatic.GameLogger</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L205-L207'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, lines 205–207</a></figcaption><pre><code>GameLogger.Warning(
-    &quot;Dan&#39;s game-over presentation is unavailable after re-enabling the encounter. The pursuit will resume instead of remaining stuck.&quot;,
-    this);</code></pre></figure></section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.DebugTools.DebugTeleportArea'><code>QuietStatic.Toolkit.DebugTools.DebugTeleportArea</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/DebugTools/DebugDashboard.cs'>Runtime/DebugTools/DebugDashboard.cs, line 994</a></figcaption><pre><code>Transform destination = area.GetDestination(destinationIndex);</code></pre></figure></section>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.DebugTools.DebugDashboard'><summary><code>DebugDashboard</code> <span class='source'>QuietStatic.Toolkit.DebugTools.DebugDashboard</span></summary><div class='entry'>
 <code class='signature'>public sealed class DebugDashboard : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/DebugTools/DebugDashboard.cs'>Runtime/DebugTools/DebugDashboard.cs, line 32</a> · <a href='#api-QuietStatic.Toolkit.DebugTools.DebugDashboard'>Permalink</a></p>
@@ -204,24 +202,6 @@
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DebugTraceTests.cs'>Tests/EditMode/DebugTraceTests.cs, line 20</a></figcaption><pre><code>DebugTrace.Clear();</code></pre></figure>
 </div>
 </div></details>
-<details data-entry id='api-QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeBootstrapper'><summary><code>DevelopmentPlayModeBootstrapper</code> <span class='source'>QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeBootstrapper</span></summary><div class='entry'>
-<code class='signature'>public sealed class DevelopmentPlayModeBootstrapper : MonoBehaviour</code>
-<p class='source'><a href='../../../Runtime/DebugTools/DevelopmentPlayModeBootstrapper.cs'>Runtime/DebugTools/DevelopmentPlayModeBootstrapper.cs, line 48</a> · <a href='#api-QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeBootstrapper'>Permalink</a></p>
-<p class='comment'>Editor-only startup scene that loads one requested test scene plus the configured persistent support-scene list, without initializing unrelated open editor scenes.</p>
-<p class='comment'><strong>Remarks</strong> This component is compiled only in the Unity Editor, and its scene is intentionally absent from Build Settings. Standalone players continue to start through SceneBootstrapper. At startup it optionally loads every support scene additively, configures the scene-flow manager, loads and activates the requested test scene, and finally unloads its own temporary bootstrap scene.</p>
-</div></details>
-<details data-entry id='api-QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeSession'><summary><code>DevelopmentPlayModeSession</code> <span class='source'>QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeSession</span></summary><div class='entry'>
-<code class='signature'>public static class DevelopmentPlayModeSession</code>
-<p class='source'><a href='../../../Runtime/DebugTools/DevelopmentPlayModeBootstrapper.cs'>Runtime/DebugTools/DevelopmentPlayModeBootstrapper.cs, line 21</a> · <a href='#api-QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeSession'>Permalink</a></p>
-<p class='comment'>Session keys shared by the edit-mode guard and its Play Mode bootstrap scene.</p>
-<p class='comment'><strong>Remarks</strong> Unity&#39;s editor-only SessionState survives the Edit Mode to Play Mode switch without serializing test-only data into a scene or asset. The companion guard writes these values immediately before Play Mode; DevelopmentPlayModeBootstrapper then reads them from the temporary bootstrap scene.</p>
-<div class='member' id='api-QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeSession-Runtime-DebugTools-DevelopmentPlayModeBootstrapper-cs-27-8'><code class='signature'>public const string TargetScenePathKey = &quot;Stolen.DevelopmentPlayMode.TargetScenePath&quot;</code><p class='source'><a href='../../../Runtime/DebugTools/DevelopmentPlayModeBootstrapper.cs'>Source, line 27</a> · <a href='#api-QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeSession-Runtime-DebugTools-DevelopmentPlayModeBootstrapper-cs-27-8'>Permalink</a></p>
-<p class='comment'>Key for the project-relative path of the saved scene selected for the next isolated Play Mode session.</p>
-</div>
-<div class='member' id='api-QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeSession-Runtime-DebugTools-DevelopmentPlayModeBootstrapper-cs-33-8'><code class='signature'>public const string LoadPersistentScenesKey = &quot;Stolen.DevelopmentPlayMode.LoadPersistentScenes&quot;</code><p class='source'><a href='../../../Runtime/DebugTools/DevelopmentPlayModeBootstrapper.cs'>Source, line 33</a> · <a href='#api-QuietStatic.Toolkit.DebugTools.DevelopmentPlayModeSession-Runtime-DebugTools-DevelopmentPlayModeBootstrapper-cs-33-8'>Permalink</a></p>
-<p class='comment'>Key for whether the selected scene needs the project&#39;s persistent support scenes.</p>
-</div>
-</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.DebugTools.DebugTrace.Entry'><summary><code>Entry</code> <span class='source'>QuietStatic.Toolkit.DebugTools.DebugTrace.Entry</span></summary><div class='entry'>
 <code class='signature'>public readonly struct Entry</code>
 <p class='source'><a href='../../../Runtime/DebugTools/DebugTrace.cs'>Runtime/DebugTools/DebugTrace.cs, line 23</a> · <a href='#api-QuietStatic.Toolkit.DebugTools.DebugTrace.Entry'>Permalink</a></p>
@@ -275,15 +255,13 @@
 </div>
 <div class='member' id='api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-19-8'><code class='signature'>public static void Warning(string message, Object context = null)</code><p class='source'><a href='../../../Runtime/DebugTools/GameLogger.cs'>Source, line 19</a> · <a href='#api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-19-8'>Permalink</a></p>
 <p class='comment'>Writes a warning runtime message.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L205-L207'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, lines 205–207</a></figcaption><pre><code>GameLogger.Warning(
-    &quot;Dan&#39;s game-over presentation is unavailable after re-enabling the encounter. The pursuit will resume instead of remaining stuck.&quot;,
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCCrowdController.cs'>Runtime/Characters/NPC/NPCCrowdController.cs, lines 133–135</a></figcaption><pre><code>GameLogger.Warning(
+    $&quot;Cannot start NPC crowd &#39;{name}&#39; while its coordinator is disabled.&quot;,
     this);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-23-8'><code class='signature'>public static void Error(string message, Object context = null)</code><p class='source'><a href='../../../Runtime/DebugTools/GameLogger.cs'>Source, line 23</a> · <a href='#api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-23-8'>Permalink</a></p>
 <p class='comment'>Writes an error runtime message.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/CreditsSceneController.cs#L96-L98'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/CreditsSceneController.cs, lines 96–98</a></figcaption><pre><code>GameLogger.Error(
-    $&quot;{nameof(CreditsSceneController)} requires an authored title transition.&quot;,
-    this);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>GameLogger.Error(message, context);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-32-8'><code class='signature'>public static void Log(string callingClass, Object context, string message)</code><p class='source'><a href='../../../Runtime/DebugTools/GameLogger.cs'>Source, line 32</a> · <a href='#api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-32-8'>Permalink</a></p>
 <p class='comment'>Writes a contextual informational message with an explicit source label.</p>
@@ -298,10 +276,11 @@
 </div>
 <div class='member' id='api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-36-8'><code class='signature'>public static void Warning(string callingClass, Object context, string message)</code><p class='source'><a href='../../../Runtime/DebugTools/GameLogger.cs'>Source, line 36</a> · <a href='#api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-36-8'>Permalink</a></p>
 <p class='comment'>Writes a contextual warning with an explicit source label.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/DeductionRetryController.cs#L98-L101'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/DeductionRetryController.cs, lines 98–101</a></figcaption><pre><code>GameLogger.Warning(
-    nameof(TryRetry),
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/EventSound3D.cs'>Runtime/Audio/EventSound3D.cs, lines 67–71</a></figcaption><pre><code>GameLogger.Warning(
+    &quot;Play&quot;,
     this,
-    &quot;The deduction cannot be retried because no FlagManager is available.&quot;);</code></pre></figure>
+    $&quot;{nameof(EventSound3D)} tried to play a null AudioClip.&quot;
+);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-40-8'><code class='signature'>public static void Error(string callingClass, Object context, string message)</code><p class='source'><a href='../../../Runtime/DebugTools/GameLogger.cs'>Source, line 40</a> · <a href='#api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-40-8'>Permalink</a></p>
 <p class='comment'>Writes a contextual error with an explicit source label.</p>
@@ -312,27 +291,24 @@
 <p class='comment'><strong>exception</strong> Exception encountered while handling input, event, or state flow.</p>
 <p class='comment'><strong>operation</strong> What was being attempted when the exception occurred.</p>
 <p class='comment'><strong>context</strong> Unity context object to anchor this log entry.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L384'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 384</a></figcaption><pre><code>GameLogger.Exception(exception, &quot;starting Dan&#39;s station pursuit&quot;, this);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cinematics/ScreenFadeChannel.cs'>Runtime/Cinematics/ScreenFadeChannel.cs, lines 119–122</a></figcaption><pre><code>GameLogger.Exception(
+    exception,
+    $&quot;notifying a {nameof(ScreenFadeChannel)} observer&quot;,
+    this);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-67-8'><code class='signature'>public static void SafeExecute(string operation, Action action, Object context = null)</code><p class='source'><a href='../../../Runtime/DebugTools/GameLogger.cs'>Source, line 67</a> · <a href='#api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-67-8'>Permalink</a></p>
 <p class='comment'>Executes an action and logs a contextualized exception if the action throws.</p>
 <p class='comment'><strong>operation</strong> Name used in diagnostics if execution fails.</p>
 <p class='comment'><strong>action</strong> Invokable operation guarded by this method.</p>
 <p class='comment'><strong>context</strong> Unity context object to anchor this log entry.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/TitleMenuActions.cs#L103-L112'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/TitleMenuActions.cs, lines 103–112</a></figcaption><pre><code>GameLogger.SafeExecute(&quot;enabling TitleMenuActions&quot;, () =&gt;
-{
-    if (!showMenuCursor)
-    {
-        return;
-    }
-
-    Cursor.lockState = CursorLockMode.None;
-    Cursor.visible = true;
-}, this)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Runtime/Characters/NPC/NPCQueueController.cs, lines 999–1002</a></figcaption><pre><code>GameLogger.SafeExecute(
+    &quot;raising NPC queue movement-failed callbacks&quot;,
+    () =&gt; onMovementFailed?.Invoke(member, target),
+    this);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-89-8'><code class='signature'>public static void SafeInvoke(string operation, UnityEvent unityEvent, Object context = null)</code><p class='source'><a href='../../../Runtime/DebugTools/GameLogger.cs'>Source, line 89</a> · <a href='#api-QuietStatic.GameLogger-Runtime-DebugTools-GameLogger-cs-89-8'>Permalink</a></p>
 <p class='comment'>Invokes an event through a failure-safe wrapper so one failing subscriber cannot silently break gameplay flow.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L529'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 529</a></figcaption><pre><code>GameLogger.SafeInvoke(&quot;restoring retry music&quot;, onRetryStarted, this);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCQueueController.cs'>Runtime/Characters/NPC/NPCQueueController.cs, line 1074</a></figcaption><pre><code>GameLogger.SafeInvoke(&quot;raising NPC queue completion callbacks&quot;, onQueueCompleted, this);</code></pre></figure>
 </div>
 </div></details>
 </section>

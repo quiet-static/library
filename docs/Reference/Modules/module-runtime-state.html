@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime / State — API reference — Quiet Static Library</title>
+<style>
+  :root { color-scheme: light; --ink: #193245; --blue: #205777; --muted: #486171; --line: #ccdae2; --wash: #eef4f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; color: var(--ink); background: var(--wash); }
+  a { color: var(--blue); text-underline-offset: .18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #ad710e; outline-offset: 3px; }
+  .wrap { max-width: 82rem; margin: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+  header { background: #16415c; color: white; }
+  header p { margin: 0; padding-block: 1rem .65rem; font-size: 1.15rem; font-weight: 650; }
+  header small { margin-left: .65rem; color: #d1e4ef; font-weight: 400; }
+  nav ul { display: flex; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+  nav a { display: block; padding: .55rem 1.2rem; color: white; }
+  nav a[aria-current] { background: var(--wash); color: var(--ink); font-weight: 650; text-decoration: none; border-radius: .4rem .4rem 0 0; }
+  .layout { display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); padding-block: 1.5rem 3rem; }
+  main { min-width: 0; background: white; border: 1px solid var(--line); padding: clamp(1rem, 4vw, 2.5rem); }
+  h1, h2, h3 { line-height: 1.2; }
+  h1 { margin-top: 0; font-size: clamp(1.85rem, 4vw, 2.6rem); }
+  h2 { margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: .35rem; }
+  aside h2 { font-size: 1rem; margin: 1.2rem 0 .45rem; }
+  aside ul { padding-left: 1.25rem; margin-top: .25rem; }
+  aside li { margin-block: .18rem; }
+  input { width: 100%; padding: .55rem .65rem; background: white; border: 1px solid #7c96a6; border-radius: .25rem; font: inherit; }
+  label { display: block; font-weight: 650; margin-bottom: .3rem; }
+  details, .asset { margin: .65rem 0; border: 1px solid var(--line); border-radius: .25rem; }
+  summary { padding: .6rem .8rem; background: var(--wash); cursor: pointer; overflow-wrap: anywhere; }
+  details[open] summary { border-bottom: 1px solid var(--line); }
+  .entry, .asset { padding: .75rem .85rem; }
+  .asset h3 { margin: 0 0 .3rem; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .asset p, .source { margin-block: .35rem; }
+  .source, #result { color: var(--muted); }
+  .source { font-size: .9rem; overflow-wrap: anywhere; }
+  .member { margin-block: .75rem; border-top: 1px solid var(--line); padding-top: .75rem; }
+  .signature { display: block; padding: .4rem .55rem; background: var(--wash); overflow-wrap: anywhere; }
+  code, pre { font-family: ui-monospace, Consolas, monospace; }
+  pre { overflow: auto; }
+  section, [data-entry] { scroll-margin-block: 1rem; }
+  [data-entry]:target { outline: 2px solid #ad710e; outline-offset: 2px; }
+  .asset img { width: 3rem; padding: .35rem; background: var(--blue); border-radius: .25rem; }
+  .guide { overflow-wrap: anywhere; }
+  section.guide { margin-block: 1.35rem; }
+  details.guide > section { padding: .75rem 1rem; }
+  .guide h1 { font-size: 1.5rem; }
+  .guide h2 { font-size: 1.2rem; }
+  .guide table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; }
+  .guide th, .guide td { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; }
+  .guide th, .example pre, .guide pre { background: var(--wash); }
+  .guide pre, .example pre { padding: .65rem .8rem; }
+  .example { margin: .6rem 0 1rem; }
+  .example figcaption { font-size: .9rem; color: var(--muted); }
+  .example pre { margin: .25rem 0; }
+  .guide img { max-width: 100%; width: auto; padding: 0; background: transparent; }
+  .type-index { overflow-wrap: anywhere; padding-inline-start: 1.25rem; }
+  [hidden] { display: none !important; }
+  @media (max-width: 48rem) { .layout { grid-template-columns: minmax(0, 1fr); } aside ul { columns: 2; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p>Quiet Static Library <small>0.1.0</small></p>
+    <nav aria-label="Documentation tabs"><ul>
+      <li><a href="../../index.html" aria-current='page'>Code</a></li>
+      <li><a href="../assets.html">Assets</a></li>
+      <li><a href="../guides.html">Guides</a></li>
+    </ul></nav>
+  </div>
+</header>
+<div class="wrap layout">
+  <aside aria-label="Reference index">
+    <label for="search">Search this module</label>
+    <input type="search" id="search">
+    <div id="result" role="status"></div>
+    <h2>On this page</h2>
+    <ul><li><a href='#example'>Usage example</a></li>
+<li><a href='#api'>Public API</a></li></ul>
+  </aside>
+  <main>
+<h1>Runtime / State</h1>
+<p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager'><code>QuietStatic.Toolkit.Timekeeping.GameClockManager</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/GameClockTests.cs'>Tests/EditMode/GameClockTests.cs, line 12</a></figcaption><pre><code>clock.SetTotalMinutes(1439);</code></pre></figure></section>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<details data-entry id='api-QuietStatic.Toolkit.Timekeeping.GameClockChannel'><summary><code>GameClockChannel</code> <span class='source'>QuietStatic.Toolkit.Timekeeping.GameClockChannel</span></summary><div class='entry'>
+<code class='signature'>public sealed class GameClockChannel : ScriptableObject</code>
+<p class='source'><a href='../../../Runtime/State/GameClockChannel.cs'>Runtime/State/GameClockChannel.cs, line 6</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockChannel'>Permalink</a></p>
+<p class='comment'>Cross-scene facade. The manager owns all session state; this asset stores only a live service binding.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-11-8'><code class='signature'>public bool IsAvailable { get; }</code><p class='source'><a href='../../../Runtime/State/GameClockChannel.cs'>Source, line 11</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-11-8'>Permalink</a></p>
+<p class='comment'>Whether a loaded clock is available.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-13-8'><code class='signature'>public double MinuteOfDay { get; }</code><p class='source'><a href='../../../Runtime/State/GameClockChannel.cs'>Source, line 13</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-13-8'>Permalink</a></p>
+<p class='comment'>Current time of day, or zero when no receiver is loaded.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-15-8'><code class='signature'>public string DisplayTime { get; }</code><p class='source'><a href='../../../Runtime/State/GameClockChannel.cs'>Source, line 15</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-15-8'>Permalink</a></p>
+<p class='comment'>Current 12-hour text, or an unavailable placeholder.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-19-8'><code class='signature'>public void SetMinuteOfDay(float minutes)</code><p class='source'><a href='../../../Runtime/State/GameClockChannel.cs'>Source, line 19</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-19-8'>Permalink</a></p>
+<p class='comment'>Sets the time of day in minutes (0 is midnight).</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetMinuteOfDay(minutes);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-21-8'><code class='signature'>public void AdvanceMinutes(float minutes)</code><p class='source'><a href='../../../Runtime/State/GameClockChannel.cs'>Source, line 21</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-21-8'>Permalink</a></p>
+<p class='comment'>Advances or rewinds game minutes.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.AdvanceMinutes(minutes);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-23-8'><code class='signature'>public void PauseClock()</code><p class='source'><a href='../../../Runtime/State/GameClockChannel.cs'>Source, line 23</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-23-8'>Permalink</a></p>
+<p class='comment'>Pauses this clock.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.PauseClock();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-25-8'><code class='signature'>public void ResumeClock()</code><p class='source'><a href='../../../Runtime/State/GameClockChannel.cs'>Source, line 25</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockChannel-Runtime-State-GameClockChannel-cs-25-8'>Permalink</a></p>
+<p class='comment'>Resumes this clock.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ResumeClock();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager'><summary><code>GameClockManager</code> <span class='source'>QuietStatic.Toolkit.Timekeeping.GameClockManager</span></summary><div class='entry'>
+<code class='signature'>public sealed class GameClockManager : ToolkitSingleton&lt;GameClockManager&gt;</code>
+<p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Runtime/State/GameClockManager.cs, line 8</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager'>Permalink</a></p>
+<p class='comment'>Owns continuous game time in a retained systems scene. Respects Time.timeScale.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-17-8'><code class='signature'>public double TotalMinutes { get; }</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 17</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-17-8'>Permalink</a></p>
+<p class='comment'>Elapsed game minutes from day zero, including fractional minutes.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-19-8'><code class='signature'>public double MinuteOfDay { get; }</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 19</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-19-8'>Permalink</a></p>
+<p class='comment'>Time of day in the range [0,1440).</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-21-8'><code class='signature'>public int Day { get; }</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 21</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-21-8'>Permalink</a></p>
+<p class='comment'>Zero-based current day.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-23-8'><code class='signature'>public int Hour { get; }</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 23</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-23-8'>Permalink</a></p>
+<p class='comment'>Current 24-hour hour.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-25-8'><code class='signature'>public int Minute { get; }</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 25</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-25-8'>Permalink</a></p>
+<p class='comment'>Current minute within the hour.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-27-8'><code class='signature'>public string DisplayTime { get; }</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 27</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-27-8'>Permalink</a></p>
+<p class='comment'>Current time in 12-hour notation.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-29-8'><code class='signature'>public float SecondsPerGameMinute { get; set; }</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 29</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-29-8'>Permalink</a></p>
+<p class='comment'>Real seconds per game minute; can be changed during play.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-31-8'><code class='signature'>public event Action Changed</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 31</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-31-8'>Permalink</a></p>
+<p class='comment'>Raised on every time change, including explicit jumps.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-37-8'><code class='signature'>public void SetTotalMinutes(double minutes)</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 37</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-37-8'>Permalink</a></p>
+<p class='comment'>Sets total elapsed minutes, clamping before day zero. Rejects nonfinite input.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/GameClockTests.cs'>Tests/EditMode/GameClockTests.cs, line 12</a></figcaption><pre><code>clock.SetTotalMinutes(1439);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-39-8'><code class='signature'>public void AdvanceMinutes(double minutes)</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 39</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-39-8'>Permalink</a></p>
+<p class='comment'>Advances or rewinds the clock by game minutes.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/GameClockTests.cs'>Tests/EditMode/GameClockTests.cs, line 12</a></figcaption><pre><code>clock.AdvanceMinutes(1);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-41-8'><code class='signature'>public void SetTime(int hour, int minute)</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 41</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-41-8'>Permalink</a></p>
+<p class='comment'>Sets an hour and minute on the current day.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/GameClockTests.cs'>Tests/EditMode/GameClockTests.cs, line 14</a></figcaption><pre><code>clock.SetTime(12,0);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-43-8'><code class='signature'>public void PauseClock()</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 43</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-43-8'>Permalink</a></p>
+<p class='comment'>Pauses automatic clock advancement.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/State/GameClockChannel.cs'>Runtime/State/GameClockChannel.cs, line 23</a></figcaption><pre><code>owner.PauseClock();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-45-8'><code class='signature'>public void ResumeClock()</code><p class='source'><a href='../../../Runtime/State/GameClockManager.cs'>Source, line 45</a> · <a href='#api-QuietStatic.Toolkit.Timekeeping.GameClockManager-Runtime-State-GameClockManager-cs-45-8'>Permalink</a></p>
+<p class='comment'>Resumes automatic clock advancement.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/State/GameClockChannel.cs'>Runtime/State/GameClockChannel.cs, line 25</a></figcaption><pre><code>owner.ResumeClock();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.State.GameStateManager'><summary><code>GameStateManager</code> <span class='source'>QuietStatic.Toolkit.State.GameStateManager</span></summary><div class='entry'>
+<code class='signature'>public class GameStateManager : ToolkitSingleton&lt;GameStateManager&gt;</code>
+<p class='source'><a href='../../../Runtime/State/GameStateManager.cs'>Runtime/State/GameStateManager.cs, line 17</a> · <a href='#api-QuietStatic.Toolkit.State.GameStateManager'>Permalink</a></p>
+<p class='comment'>Stores the current high-level mode of the game.</p>
+<p class='comment'><strong>Remarks</strong> This manager does not decide what each mode means. Other systems can react to mode changes to enable input, pause gameplay, show UI, begin dialogue, or control scene transitions.</p>
+<div class='member' id='api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-41-8'><code class='signature'>public event Action&lt;string, string&gt; StateChanged</code><p class='source'><a href='../../../Runtime/State/GameStateManager.cs'>Source, line 41</a> · <a href='#api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-41-8'>Permalink</a></p>
+<p class='comment'>Raised whenever the global state changes. The first parameter is the previous state and the second is the new state.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-49-8'><code class='signature'>public string CurrentState { get; private set; }</code><p class='source'><a href='../../../Runtime/State/GameStateManager.cs'>Source, line 49</a> · <a href='#api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-49-8'>Permalink</a></p>
+<p class='comment'>Gets the current high-level game state.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-111-8'><code class='signature'>public bool SetState(string newState)</code><p class='source'><a href='../../../Runtime/State/GameStateManager.cs'>Source, line 111</a> · <a href='#api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-111-8'>Permalink</a></p>
+<p class='comment'>Changes the current game state.</p>
+<p class='comment'><strong>newState</strong> New non-empty state identifier.</p>
+<p class='comment'><strong>Returns</strong> True when the state actually changed.</p>
+<p class='comment'><strong>Remarks</strong> State requests made by a change listener are queued until the current notification finishes, preserving a consistent event order.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/GameStateManagerTests.cs'>Tests/EditMode/GameStateManagerTests.cs, line 48</a></figcaption><pre><code>bool changed = manager.SetState(&quot;  Playing  &quot;);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-175-8'><code class='signature'>public bool IsInState(string state)</code><p class='source'><a href='../../../Runtime/State/GameStateManager.cs'>Source, line 175</a> · <a href='#api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-175-8'>Permalink</a></p>
+<p class='comment'>Checks whether the manager is currently in a requested state.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Pause/PauseManager.cs'>Runtime/Pause/PauseManager.cs, line 64</a></figcaption><pre><code>gameStateManager.IsInState(pausedState)</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-184-8'><code class='signature'>public bool TrySetState(string expectedCurrentState, string newState)</code><p class='source'><a href='../../../Runtime/State/GameStateManager.cs'>Source, line 184</a> · <a href='#api-QuietStatic.Toolkit.State.GameStateManager-Runtime-State-GameStateManager-cs-184-8'>Permalink</a></p>
+<p class='comment'>Changes state only if the current state matches an expected one.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.TrySetState(expectedCurrentState, newState);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.State.GameStateManager.StringUnityEvent'><summary><code>StringUnityEvent</code> <span class='source'>QuietStatic.Toolkit.State.GameStateManager.StringUnityEvent</span></summary><div class='entry'>
+<code class='signature'>public class StringUnityEvent : UnityEvent&lt;string&gt;</code>
+<p class='source'><a href='../../../Runtime/State/GameStateManager.cs'>Runtime/State/GameStateManager.cs, line 19</a> · <a href='#api-QuietStatic.Toolkit.State.GameStateManager.StringUnityEvent'>Permalink</a></p>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.State.TimeScaleFreeze'><summary><code>TimeScaleFreeze</code> <span class='source'>QuietStatic.Toolkit.State.TimeScaleFreeze</span></summary><div class='entry'>
+<code class='signature'>public sealed class TimeScaleFreeze : IDisposable</code>
+<p class='source'><a href='../../../Runtime/State/TimeScaleFreeze.cs'>Runtime/State/TimeScaleFreeze.cs, line 7</a> · <a href='#api-QuietStatic.Toolkit.State.TimeScaleFreeze'>Permalink</a></p>
+<p class='comment'>Keeps game time frozen until all active owners release their handles.</p>
+<div class='member' id='api-QuietStatic.Toolkit.State.TimeScaleFreeze-Runtime-State-TimeScaleFreeze-cs-24-8'><code class='signature'>public static TimeScaleFreeze Acquire()</code><p class='source'><a href='../../../Runtime/State/TimeScaleFreeze.cs'>Source, line 24</a> · <a href='#api-QuietStatic.Toolkit.State.TimeScaleFreeze-Runtime-State-TimeScaleFreeze-cs-24-8'>Permalink</a></p>
+<p class='comment'>Freezes game time. Dispose the returned handle to release the freeze.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/PauseManagerPlayModeTests.cs'>Tests/PlayMode/PauseManagerPlayModeTests.cs, line 129</a></figcaption><pre><code>TimeScaleFreeze.Acquire()</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.State.TimeScaleFreeze-Runtime-State-TimeScaleFreeze-cs-27-8'><code class='signature'>public static void SetResumeScale(float scale)</code><p class='source'><a href='../../../Runtime/State/TimeScaleFreeze.cs'>Source, line 27</a> · <a href='#api-QuietStatic.Toolkit.State.TimeScaleFreeze-Runtime-State-TimeScaleFreeze-cs-27-8'>Permalink</a></p>
+<p class='comment'>Sets the game time scale to use once the active freezes end.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Pause/PauseManager.cs'>Runtime/Pause/PauseManager.cs, line 172</a></figcaption><pre><code>TimeScaleFreeze.SetResumeScale(1f);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.State.TimeScaleFreeze-Runtime-State-TimeScaleFreeze-cs-36-8'><code class='signature'>public void Dispose()</code><p class='source'><a href='../../../Runtime/State/TimeScaleFreeze.cs'>Source, line 36</a> · <a href='#api-QuietStatic.Toolkit.State.TimeScaleFreeze-Runtime-State-TimeScaleFreeze-cs-36-8'>Permalink</a></p>
+<p class='comment'>Releases this owner&#39;s freeze.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Pause/PauseManager.cs'>Runtime/Pause/PauseManager.cs, line 230</a></figcaption><pre><code>timeFreeze?.Dispose();</code></pre></figure>
+</div>
+</div></details>
+</section>
+  </main>
+</div>
+<script>
+  const search = document.querySelector('#search');
+  const sections = Array.from(document.querySelectorAll('.catalog')).map(section => ({
+    section,
+    link: document.querySelector('a[href="#' + section.id + '"]')?.closest('li'),
+    items: Array.from(section.querySelectorAll('[data-entry]')).map(entry => ({
+      entry,
+      text: (entry.textContent + ' ' + (entry.dataset.search || '')).toLowerCase()
+    }))
+  }));
+  if (!sections.length) search.closest('aside').querySelectorAll('label, input').forEach(item => item.hidden = true);
+  search.addEventListener('input', () => {
+    const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const { section, link, items } of sections) {
+      let matches = 0;
+      for (const { entry, text } of items) {
+        entry.hidden = !words.every(word => text.includes(word));
+        if (!entry.hidden) matches++;
+      }
+      section.hidden = matches === 0;
+      if (link) link.hidden = section.hidden;
+      count += matches;
+    }
+    document.querySelector('#result').textContent = words.length
+      ? (count ? count + (count === 1 ? ' match' : ' matches') : 'No matches.')
+      : '';
+  });
+
+  function revealTarget() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target) return;
+    if (target.closest('[hidden]')) {
+      search.value = '';
+      search.dispatchEvent(new Event('input'));
+    }
+    for (let details = target.closest('details'); details; details = details.parentElement.closest('details')) {
+      details.open = true;
+    }
+    target.scrollIntoView();
+  }
+
+  window.addEventListener('hashchange', revealTarget);
+  revealTarget();
+</script>
+</body>
+</html>

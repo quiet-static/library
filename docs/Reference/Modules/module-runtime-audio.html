@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Audio</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Audio.AudioEventPlayer'><code>QuietStatic.Toolkit.Audio.AudioEventPlayer</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationChaseMemory.cs#L115'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationChaseMemory.cs, line 115</a></figcaption><pre><code>gunshot?.Play();</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Audio.AudioEventPlayer'><code>QuietStatic.Toolkit.Audio.AudioEventPlayer</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/HoldAudioFeedback.cs'>Runtime/Interactions/HoldAudioFeedback.cs, line 56</a></figcaption><pre><code>audioPlayer?.PlayContinuously()</code></pre></figure></section>
 <section class='guide' id='guide-runtime-audio-readme-md'><h1 id='guide-runtime-audio-readme-md-audio'>Audio</h1>
 <p>Audio helpers cover global music/SFX and localized event-driven playback.</p>
 <pre><code class="language-text">AudioManagers
@@ -116,7 +116,11 @@ movement share the same cadence. Standing still, pausing, enabling an NPC, and l
 teleports reset the stride without playing a sound. Tune <code>stepDistance</code> for the gait;
 the default matches the player's walking cadence at 1.8 units per second.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<details data-entry id='api-QuietStatic.MusicManager.AudioClipUnityEvent'><summary><code>AudioClipUnityEvent</code> <span class='source'>QuietStatic.MusicManager.AudioClipUnityEvent</span></summary><div class='entry'>
+<code class='signature'>public class AudioClipUnityEvent : UnityEvent&lt;AudioClip&gt;</code>
+<p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Runtime/Audio/MusicManager.cs, line 55</a> · <a href='#api-QuietStatic.MusicManager.AudioClipUnityEvent'>Permalink</a></p>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Audio.AudioCommand'><summary><code>AudioCommand</code> <span class='source'>QuietStatic.Toolkit.Audio.AudioCommand</span></summary><div class='entry'>
 <code class='signature'>public readonly struct AudioCommand</code>
 <p class='source'><a href='../../../Runtime/Audio/AudioRequestChannel.cs'>Runtime/Audio/AudioRequestChannel.cs, line 26</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioCommand'>Permalink</a></p>
@@ -192,7 +196,7 @@ the default matches the player's walking cadence at 1.8 units per second.</p>
 <p class='comment'>Used for emitting sounds from game objects upon interaction, or otherwise</p>
 <div class='member' id='api-QuietStatic.Toolkit.Audio.AudioEventPlayer-Runtime-Audio-AudioEventPlayer-cs-77-8'><code class='signature'>public void Play()</code><p class='source'><a href='../../../Runtime/Audio/AudioEventPlayer.cs'>Source, line 77</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioEventPlayer-Runtime-Audio-AudioEventPlayer-cs-77-8'>Permalink</a></p>
 <p class='comment'>Plays one configured clip using the selected ordering mode.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationChaseMemory.cs#L115'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationChaseMemory.cs, line 115</a></figcaption><pre><code>gunshot?.Play();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Play();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Audio.AudioEventPlayer-Runtime-Audio-AudioEventPlayer-cs-87-8'><code class='signature'>public void PlayContinuously()</code><p class='source'><a href='../../../Runtime/Audio/AudioEventPlayer.cs'>Source, line 87</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioEventPlayer-Runtime-Audio-AudioEventPlayer-cs-87-8'>Permalink</a></p>
 <p class='comment'>Plays the configured audio continuously until Stop is called. Calling this again replaces the currently playing continuous sound.</p>
@@ -213,23 +217,23 @@ the default matches the player's walking cadence at 1.8 units per second.</p>
 <p class='comment'>Relays global music and sound-effect requests without referencing persistent managers.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-90-8'><code class='signature'>public void PlayMusic(AudioClip clip)</code><p class='source'><a href='../../../Runtime/Audio/AudioRequestChannel.cs'>Source, line 90</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-90-8'>Permalink</a></p>
 <p class='comment'>Requests immediate music playback.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs#L127'>Stolen &#183; Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs, line 127</a></figcaption><pre><code>requestChannel.PlayMusic(cue.clip);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/AudioHandler.cs'>Runtime/Handlers/AudioHandler.cs, line 87</a></figcaption><pre><code>requestChannel?.PlayMusic(clip);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-95-8'><code class='signature'>public void StopMusic()</code><p class='source'><a href='../../../Runtime/Audio/AudioRequestChannel.cs'>Source, line 95</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-95-8'>Permalink</a></p>
 <p class='comment'>Requests that music stop immediately.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs#L83'>Stolen &#183; Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs, line 83</a></figcaption><pre><code>requestChannel?.StopMusic();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/AudioHandler.cs'>Runtime/Handlers/AudioHandler.cs, line 93</a></figcaption><pre><code>requestChannel?.StopMusic();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-100-8'><code class='signature'>public void PlayWithFade(AudioClip clip)</code><p class='source'><a href='../../../Runtime/Audio/AudioRequestChannel.cs'>Source, line 100</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-100-8'>Permalink</a></p>
 <p class='comment'>Requests a faded transition to a music clip.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs#L126'>Stolen &#183; Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs, line 126</a></figcaption><pre><code>requestChannel.PlayWithFade(cue.clip);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/AudioHandler.cs'>Runtime/Handlers/AudioHandler.cs, line 99</a></figcaption><pre><code>requestChannel?.PlayWithFade(clip);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-107-8'><code class='signature'>public void StopWithFade()</code><p class='source'><a href='../../../Runtime/Audio/AudioRequestChannel.cs'>Source, line 107</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-107-8'>Permalink</a></p>
 <p class='comment'>Requests that music fade out and stop.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs#L120'>Stolen &#183; Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs, line 120</a></figcaption><pre><code>requestChannel.StopWithFade();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/AudioHandler.cs'>Runtime/Handlers/AudioHandler.cs, line 105</a></figcaption><pre><code>requestChannel?.StopWithFade();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-112-8'><code class='signature'>public void SetVolume(float volume)</code><p class='source'><a href='../../../Runtime/Audio/AudioRequestChannel.cs'>Source, line 112</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-112-8'>Permalink</a></p>
 <p class='comment'>Requests a normalized music volume.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs#L125'>Stolen &#183; Assets/Stolen/Scripts/Runtime/SceneBgmPlayer.cs, line 125</a></figcaption><pre><code>requestChannel.SetVolume(Mathf.Clamp01(cue.volume));</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/AudioHandler.cs'>Runtime/Handlers/AudioHandler.cs, line 112</a></figcaption><pre><code>requestChannel?.SetVolume(volume);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-119-8'><code class='signature'>public void PauseSpawnedSfx()</code><p class='source'><a href='../../../Runtime/Audio/AudioRequestChannel.cs'>Source, line 119</a> · <a href='#api-QuietStatic.Toolkit.Audio.AudioRequestChannel-Runtime-Audio-AudioRequestChannel-cs-119-8'>Permalink</a></p>
 <p class='comment'>Requests that managed sound effects pause.</p>
@@ -313,6 +317,61 @@ the default matches the player's walking cadence at 1.8 units per second.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioEventPlayer.cs'>Runtime/Audio/AudioEventPlayer.cs, line 106</a></figcaption><pre><code>continuousSound.Stop();</code></pre></figure>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.MusicManager'><summary><code>MusicManager</code> <span class='source'>QuietStatic.MusicManager</span></summary><div class='entry'>
+<code class='signature'>public class MusicManager : ToolkitSingleton&lt;MusicManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Runtime/Audio/MusicManager.cs, line 20</a> · <a href='#api-QuietStatic.MusicManager'>Permalink</a></p>
+<p class='comment'>Plays looping background music and optionally changes tracks based on global game state.</p>
+<p class='comment'><strong>Remarks</strong> This component is intentionally generic. It does not know about title screens, gameplay, dialogue, cutscenes, pause menus, or game-over flow. Configure state-to-track mappings in the Inspector, or call the public playback methods directly from other systems.</p>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-104-8'><code class='signature'>public AudioSource MusicSource { get; }</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 104</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-104-8'>Permalink</a></p>
+<p class='comment'>Gets the music source managed by this component.</p>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-109-8'><code class='signature'>public AudioClip CurrentClip { get; }</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 109</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-109-8'>Permalink</a></p>
+<p class='comment'>Gets the currently assigned music clip.</p>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-114-8'><code class='signature'>public bool IsPlaying { get; }</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 114</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-114-8'>Permalink</a></p>
+<p class='comment'>Gets whether music is currently playing.</p>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-117-8'><code class='signature'>public bool IsPaused { get; private set; }</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 117</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-117-8'>Permalink</a></p>
+<p class='comment'>Gets whether music playback is currently paused.</p>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-191-8'><code class='signature'>public void PlayMusic(AudioClip clip)</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 191</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-191-8'>Permalink</a></p>
+<p class='comment'>Plays a music clip immediately.</p>
+<p class='comment'><strong>clip</strong> Music clip to play.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 63</a></figcaption><pre><code>musicManager?.PlayMusic(command.Clip);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-217-8'><code class='signature'>public void PlayMusicWithFade(AudioClip clip)</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 217</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-217-8'>Permalink</a></p>
+<p class='comment'>Crossfades by fading current music out, swapping the clip, then fading in.</p>
+<p class='comment'><strong>clip</strong> Music clip to play.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 69</a></figcaption><pre><code>musicManager?.PlayMusicWithFade(command.Clip);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-236-8'><code class='signature'>public void StopMusic()</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 236</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-236-8'>Permalink</a></p>
+<p class='comment'>Stops music immediately.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 66</a></figcaption><pre><code>musicManager?.StopMusic();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-256-8'><code class='signature'>public void StopMusicWithFade()</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 256</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-256-8'>Permalink</a></p>
+<p class='comment'>Fades current music out and stops playback.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 72</a></figcaption><pre><code>musicManager?.StopMusicWithFade();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-274-8'><code class='signature'>public void PauseMusic()</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 274</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-274-8'>Permalink</a></p>
+<p class='comment'>Pauses the current music track while preserving its playback position.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 93</a></figcaption><pre><code>musicManager?.PauseMusic();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-287-8'><code class='signature'>public void ResumeMusic()</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 287</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-287-8'>Permalink</a></p>
+<p class='comment'>Resumes the current music track when it was previously paused.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 96</a></figcaption><pre><code>musicManager?.ResumeMusic();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-302-8'><code class='signature'>public void SetVolume(float volume)</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 302</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-302-8'>Permalink</a></p>
+<p class='comment'>Updates the default music volume.</p>
+<p class='comment'><strong>volume</strong> New volume from 0 to 1.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 75</a></figcaption><pre><code>musicManager?.SetVolume(command.Value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-317-8'><code class='signature'>public bool TryPlayMusicForState(string stateId)</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 317</a> · <a href='#api-QuietStatic.MusicManager-Runtime-Audio-MusicManager-cs-317-8'>Permalink</a></p>
+<p class='comment'>Attempts to play music configured for a given state.</p>
+<p class='comment'><strong>stateId</strong> Global state identifier to evaluate.</p>
+<p class='comment'><strong>Returns</strong> True if an entry was found and handled.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.TryPlayMusicForState(stateId);</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Audio.NPCFootsteps'><summary><code>NPCFootsteps</code> <span class='source'>QuietStatic.Toolkit.Audio.NPCFootsteps</span></summary><div class='entry'>
 <code class='signature'>public sealed class NPCFootsteps : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Audio/NPCFootsteps.cs'>Runtime/Audio/NPCFootsteps.cs, line 6</a> · <a href='#api-QuietStatic.Toolkit.Audio.NPCFootsteps'>Permalink</a></p>
@@ -344,6 +403,68 @@ the default matches the player's walking cadence at 1.8 units per second.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.End();</code></pre></figure>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.SfxManager'><summary><code>SfxManager</code> <span class='source'>QuietStatic.SfxManager</span></summary><div class='entry'>
+<code class='signature'>public class SfxManager : ToolkitSingleton&lt;SfxManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Runtime/Audio/SfxManager.cs, line 17</a> · <a href='#api-QuietStatic.SfxManager'>Permalink</a></p>
+<p class='comment'>Spawns reusable 3D one-shot sound prefabs in the world.</p>
+<p class='comment'><strong>Remarks</strong> This manager does not know about footsteps, doors, flags, characters, jumpscares, or any game-specific events. Other systems call its public methods when they need a positional sound.</p>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-40-8'><code class='signature'>public bool IsSpawningEnabled { get; private set; }</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 40</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-40-8'>Permalink</a></p>
+<p class='comment'>Gets whether this manager accepts new sound spawn requests.</p>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-43-8'><code class='signature'>public int SpawnedSoundCount { get; }</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 43</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-43-8'>Permalink</a></p>
+<p class='comment'>Gets the number of currently tracked spawned sounds.</p>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-58-8'><code class='signature'>public EventSound3D PlayAtPosition( AudioClip clip, Vector3 worldPosition )</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 58</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-58-8'>Permalink</a></p>
+<p class='comment'>Spawns and plays a 3D sound at a world position using default audio settings.</p>
+<p class='comment'><strong>clip</strong> Audio clip to play.</p>
+<p class='comment'><strong>worldPosition</strong> World position where the sound should originate.</p>
+<p class='comment'><strong>Returns</strong> The spawned EventSound3D instance, or null if playback failed.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.PlayAtPosition(clip, worldPosition);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-82-8'><code class='signature'>public EventSound3D PlayAtPosition( AudioClip clip, Vector3 worldPosition, float minDistance, float maxDistance, float volume, bool loop = false )</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 82</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-82-8'>Permalink</a></p>
+<p class='comment'>Spawns and plays a configurable 3D sound at a world position.</p>
+<p class='comment'><strong>clip</strong> Audio clip to play.</p>
+<p class='comment'><strong>worldPosition</strong> World position where the sound should originate.</p>
+<p class='comment'><strong>minDistance</strong> Distance where the sound is heard at full volume.</p>
+<p class='comment'><strong>maxDistance</strong> Distance where the sound becomes inaudible.</p>
+<p class='comment'><strong>volume</strong> Playback volume from 0 to 1.</p>
+<p class='comment'><strong>loop</strong> Whether playback should repeat until explicitly stopped.</p>
+<p class='comment'><strong>Returns</strong> The spawned EventSound3D instance, or null if playback failed.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/UtilityAudioLifecycleTests.cs'>Tests/PlayMode/UtilityAudioLifecycleTests.cs, line 76</a></figcaption><pre><code>EventSound3D owned = manager.PlayAtPosition(clip, Vector3.zero, 1f, 10f, 1f, true);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-136-8'><code class='signature'>public EventSound3D PlayAttached( AudioClip clip, Transform followTarget, float volume = 1f )</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 136</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-136-8'>Permalink</a></p>
+<p class='comment'>Spawns a sound at a transform and parents it so it follows that object.</p>
+<p class='comment'><strong>clip</strong> Audio clip to play.</p>
+<p class='comment'><strong>followTarget</strong> Transform the sound should follow.</p>
+<p class='comment'><strong>volume</strong> Playback volume from 0 to 1.</p>
+<p class='comment'><strong>Returns</strong> The spawned EventSound3D instance, or null if playback failed.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.PlayAttached(clip, followTarget, volume);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-164-8'><code class='signature'>public void PauseSpawnedSounds()</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 164</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-164-8'>Permalink</a></p>
+<p class='comment'>Pauses currently playing spawned sounds, preserving earlier pending resumes.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/UtilityAudioLifecycleTests.cs'>Tests/PlayMode/UtilityAudioLifecycleTests.cs, line 84</a></figcaption><pre><code>manager.PauseSpawnedSounds();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-181-8'><code class='signature'>public void ResumeSpawnedSounds()</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 181</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-181-8'>Permalink</a></p>
+<p class='comment'>Resumes sounds paused by this manager since its last resume request.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/UtilityAudioLifecycleTests.cs'>Tests/PlayMode/UtilityAudioLifecycleTests.cs, line 87</a></figcaption><pre><code>manager.ResumeSpawnedSounds();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-196-8'><code class='signature'>public void DespawnSpawnedSounds()</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 196</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-196-8'>Permalink</a></p>
+<p class='comment'>Stops and despawns every sound spawned by this manager.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 84</a></figcaption><pre><code>sfxManager?.DespawnSpawnedSounds();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-213-8'><code class='signature'>public void SetSpawningEnabled(bool enabled)</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 213</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-213-8'>Permalink</a></p>
+<p class='comment'>Enables or disables future sound spawn requests.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetSpawningEnabled(enabled);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-219-8'><code class='signature'>public void EnableSpawning()</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 219</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-219-8'>Permalink</a></p>
+<p class='comment'>Allows future sound spawn requests.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 87</a></figcaption><pre><code>sfxManager?.EnableSpawning();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-222-8'><code class='signature'>public void DisableSpawning()</code><p class='source'><a href='../../../Runtime/Audio/SfxManager.cs'>Source, line 222</a> · <a href='#api-QuietStatic.SfxManager-Runtime-Audio-SfxManager-cs-222-8'>Permalink</a></p>
+<p class='comment'>Rejects future sound spawn requests without stopping existing sounds.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Audio/AudioRequestChannelListener.cs'>Runtime/Audio/AudioRequestChannelListener.cs, line 90</a></figcaption><pre><code>sfxManager?.DisableSpawning();</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Audio.SimpleMusicPlayer'><summary><code>SimpleMusicPlayer</code> <span class='source'>QuietStatic.Toolkit.Audio.SimpleMusicPlayer</span></summary><div class='entry'>
 <code class='signature'>public class SimpleMusicPlayer : ToolkitSingleton&lt;SimpleMusicPlayer&gt;</code>
 <p class='source'><a href='../../../Runtime/Audio/SimpleMusicPlayer.cs'>Runtime/Audio/SimpleMusicPlayer.cs, line 16</a> · <a href='#api-QuietStatic.Toolkit.Audio.SimpleMusicPlayer'>Permalink</a></p>
@@ -369,6 +490,20 @@ the default matches the player's walking cadence at 1.8 units per second.</p>
 <p class='comment'>Sets the music volume.</p>
 <p class='comment'><strong>volume</strong> Desired volume from 0 to 1. Values outside this range are clamped before being applied.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetVolume(volume);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.MusicManager.StateMusicEntry'><summary><code>StateMusicEntry</code> <span class='source'>QuietStatic.MusicManager.StateMusicEntry</span></summary><div class='entry'>
+<code class='signature'>public class StateMusicEntry</code>
+<p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Runtime/Audio/MusicManager.cs, line 26</a> · <a href='#api-QuietStatic.MusicManager.StateMusicEntry'>Permalink</a></p>
+<p class='comment'>Associates a global state identifier with a music clip.</p>
+<div class='member' id='api-QuietStatic.MusicManager.StateMusicEntry-Runtime-Audio-MusicManager-cs-42-12'><code class='signature'>public string StateId { get; }</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 42</a> · <a href='#api-QuietStatic.MusicManager.StateMusicEntry-Runtime-Audio-MusicManager-cs-42-12'>Permalink</a></p>
+<p class='comment'>Gets the state identifier associated with this music entry.</p>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager.StateMusicEntry-Runtime-Audio-MusicManager-cs-47-12'><code class='signature'>public AudioClip MusicClip { get; }</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 47</a> · <a href='#api-QuietStatic.MusicManager.StateMusicEntry-Runtime-Audio-MusicManager-cs-47-12'>Permalink</a></p>
+<p class='comment'>Gets the music clip associated with this music entry.</p>
+</div>
+<div class='member' id='api-QuietStatic.MusicManager.StateMusicEntry-Runtime-Audio-MusicManager-cs-52-12'><code class='signature'>public bool KeepCurrentMusic { get; }</code><p class='source'><a href='../../../Runtime/Audio/MusicManager.cs'>Source, line 52</a> · <a href='#api-QuietStatic.MusicManager.StateMusicEntry-Runtime-Audio-MusicManager-cs-52-12'>Permalink</a></p>
+<p class='comment'>Gets whether entering this state should preserve current music.</p>
 </div>
 </div></details>
 </section>

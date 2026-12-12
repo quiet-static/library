@@ -13,7 +13,10 @@ This is a complete, consumer-independent vertical slice:
 
 ## Recommended setup
 
-Choose **Tools > Quiet Static > Samples > Import and Open Executable Example**.
+Enable the Input System in **Edit > Project Settings > Player > Active Input
+Handling** before playing the sample. Restart Unity when prompted.
+
+Choose **Quiet Static > Setup > Import and Open Executable Example**.
 The command imports this sample if needed, requires every sample scene name to resolve
 exactly once, places Bootstrap, Systems, and Content first in Build Settings, and opens
 the Bootstrap scene. Press Play, then click **Inspect sample**.
@@ -23,5 +26,7 @@ tab, then run the same setup command. Existing imported sample files are not
 overwritten automatically.
 
 The `Data` folder contains the fully assigned bootstrap profile, flag database,
-objective definition/database, and scene-flow request channel. The sample intentionally
-uses only package assets, declared package dependencies, and Unity built-in resources.
+objective definition/database, scene-flow request channel, and **Sample UI** material.
+The material includes Unity's UI shader in player builds. To update an earlier sample
+import, assign it to the **Inspect Sample Button** and **Objective Status** Images.
+The sample uses package assets, declared dependencies, and Unity built-in resources.

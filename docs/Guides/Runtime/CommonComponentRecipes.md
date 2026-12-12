@@ -105,7 +105,7 @@ matches, so place it last when it is being used as an in-list fallback.
 Use this for environmental details that deepen characterization or setting without
 entering dialogue or changing story state.
 
-1. Open **Tools > Quiet Static > Workspace** and choose **Scene Tools > Clutter Interactables**.
+1. Open **Quiet Static > Authoring > Workspace** and choose **Scene Tools > Clutter Interactables**.
 2. Select one or more rendered scene objects.
 3. Click **Set Up Selected Objects as Clutter Interactables**.
 4. Set a concise action prompt such as “Read diary” or “Inspect radio.”

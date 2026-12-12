@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Flags</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Flags.FlagRequirement'><code>QuietStatic.Toolkit.Flags.FlagRequirement</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/HouseCarSequenceController.cs#L22'>Stolen &#183; Assets/Stolen/Scripts/Runtime/HouseCarSequenceController.cs, line 22</a></figcaption><pre><code>new()</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Flags.FlagManager'><code>QuietStatic.Toolkit.Flags.FlagManager</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/FlagManagerTests.cs'>Tests/EditMode/FlagManagerTests.cs, line 92</a></figcaption><pre><code>Assert.That(manager.IsKnownFlag(&quot;known&quot;), Is.True);</code></pre></figure></section>
 <section class='guide' id='guide-runtime-flags-readme-md'><h1 id='guide-runtime-flags-readme-md-flags-and-relationship-values'>Flags and relationship values</h1>
 <p>Flags have globally unique string IDs and an explicit value kind: Boolean, Integer,
 Float, or String. <code>FlagDatabase</code> owns authored definitions and defaults; one persistent
@@ -164,7 +164,7 @@ compare exports when using authorers that predate typed values.</p>
 <p>Keep stable IDs, preview imports/renames, and use project-owned prefab variants.
 Do not use progression values for rapidly changing health, physics, or movement state.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Flags.FlagComparison'><summary><code>FlagComparison</code> <span class='source'>QuietStatic.Toolkit.Flags.FlagComparison</span></summary><div class='entry'>
 <code class='signature'>public sealed class FlagComparison</code>
 <p class='source'><a href='../../../Runtime/Flags/FlagComparison.cs'>Runtime/Flags/FlagComparison.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagComparison'>Permalink</a></p>
@@ -232,10 +232,127 @@ Do not use progression values for rapidly changing health, physics, or movement 
 <div class='member' id='api-QuietStatic.Toolkit.Flags.FlagDatabase.FlagDefinition-Runtime-Flags-FlagDatabase-cs-56-12'><code class='signature'>/// &lt;summary&gt;Editor-facing documentation for this flag.&lt;/summary&gt; public string description</code><p class='source'><a href='../../../Runtime/Flags/FlagDatabase.cs'>Source, line 56</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagDatabase.FlagDefinition-Runtime-Flags-FlagDatabase-cs-56-12'>Permalink</a></p>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Flags.FlagManager.FlagDependency'><summary><code>FlagDependency</code> <span class='source'>QuietStatic.Toolkit.Flags.FlagManager.FlagDependency</span></summary><div class='entry'>
+<code class='signature'>public class FlagDependency</code>
+<p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Runtime/Flags/FlagManager.cs, line 24</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager.FlagDependency'>Permalink</a></p>
+<p class='comment'>Describes a flag that is automatically set after all required flags are active.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager.FlagDependency-Runtime-Flags-FlagManager-cs-36-12'><code class='signature'>public string ResultFlag { get; }</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 36</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager.FlagDependency-Runtime-Flags-FlagManager-cs-36-12'>Permalink</a></p>
+<p class='comment'>Gets the flag set after all requirements become active.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager.FlagDependency-Runtime-Flags-FlagManager-cs-39-12'><code class='signature'>public IReadOnlyList&lt;string&gt; RequiredFlags { get; }</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 39</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager.FlagDependency-Runtime-Flags-FlagManager-cs-39-12'>Permalink</a></p>
+<p class='comment'>Gets the flags required by this dependency.</p>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Flags.FlagIdAttribute'><summary><code>FlagIdAttribute</code> <span class='source'>QuietStatic.Toolkit.Flags.FlagIdAttribute</span></summary><div class='entry'>
 <code class='signature'>public sealed class FlagIdAttribute : PropertyAttribute</code>
 <p class='source'><a href='../../../Runtime/Flags/FlagIdAttribute.cs'>Runtime/Flags/FlagIdAttribute.cs, line 8</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagIdAttribute'>Permalink</a></p>
 <p class='comment'>Displays a string flag id as a dropdown populated from all imported FlagDatabase catalogs.</p>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Flags.FlagManager'><summary><code>FlagManager</code> <span class='source'>QuietStatic.Toolkit.Flags.FlagManager</span></summary><div class='entry'>
+<code class='signature'>public partial class FlagManager : ToolkitSingleton&lt;FlagManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Runtime/Flags/FlagManager.cs, line 14</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager'>Permalink</a></p>
+<p class='comment'>Stores Boolean and typed progression state from explicitly assigned flag catalogs. Retains arbitrary Boolean IDs when no catalog is assigned.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-68-8'><code class='signature'>public event Action&lt;string&gt; FlagSet</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 68</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-68-8'>Permalink</a></p>
+<p class='comment'>Raised when a new flag is successfully added.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-73-8'><code class='signature'>public event Action&lt;string&gt; FlagCleared</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 73</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-73-8'>Permalink</a></p>
+<p class='comment'>Raised when an active flag is removed.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-78-8'><code class='signature'>public event Action FlagsChanged</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 78</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-78-8'>Permalink</a></p>
+<p class='comment'>Raised whenever the active flag collection changes.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-96-8'><code class='signature'>public FlagDatabase Database { get; }</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 96</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-96-8'>Permalink</a></p>
+<p class='comment'>Gets the assigned database, if one exists.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-101-8'><code class='signature'>public IReadOnlyCollection&lt;string&gt; ActiveFlags { get; }</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 101</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-101-8'>Permalink</a></p>
+<p class='comment'>Gets all currently active flags.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-141-8'><code class='signature'>public bool IsKnownFlag(string flagId)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 141</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-141-8'>Permalink</a></p>
+<p class='comment'>Returns whether the database contains a flag ID. When no database is assigned, any non-empty ID is considered valid.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/FlagManagerTests.cs'>Tests/EditMode/FlagManagerTests.cs, line 92</a></figcaption><pre><code>Assert.That(manager.IsKnownFlag(&quot;known&quot;), Is.True);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-177-8'><code class='signature'>public bool HasFlag(string flagId)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 177</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-177-8'>Permalink</a></p>
+<p class='comment'>Checks whether a specific flag is currently active.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DeductionTests.cs'>Tests/EditMode/DeductionTests.cs, line 46</a></figcaption><pre><code>Assert.That(flags.HasFlag(&quot;suspect.sam&quot;), Is.False);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-186-8'><code class='signature'>public bool HasAll(IEnumerable&lt;string&gt; flagIds)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 186</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-186-8'>Permalink</a></p>
+<p class='comment'>Checks whether every valid flag in a collection is active.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/StorySequenceRunnerTests.cs'>Tests/EditMode/StorySequenceRunnerTests.cs, lines 91–95</a></figcaption><pre><code>Assert.That(flags.HasAll(new[]
+{
+    &quot;opening.complete&quot;,
+    &quot;search.started&quot;,
+}), Is.True);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-201-8'><code class='signature'>public bool HasAny(IEnumerable&lt;string&gt; flagIds)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 201</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-201-8'>Permalink</a></p>
+<p class='comment'>Checks whether at least one valid flag in a collection is active.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Flags/FlagRequirement.cs'>Runtime/Flags/FlagRequirement.cs, line 103</a></figcaption><pre><code>flagSet.HasAny(flags)</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-216-8'><code class='signature'>public void SetFlag(string flagId)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 216</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-216-8'>Permalink</a></p>
+<p class='comment'>Activates a known flag and notifies listeners.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DeductionTests.cs'>Tests/EditMode/DeductionTests.cs, line 43</a></figcaption><pre><code>flags.SetFlag(&quot;suspect.sam&quot;);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-230-8'><code class='signature'>public void ClearFlag(string flagId)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 230</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-230-8'>Permalink</a></p>
+<p class='comment'>Removes an active known flag and notifies listeners.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/StorySequenceRunnerTests.cs'>Tests/EditMode/StorySequenceRunnerTests.cs, line 137</a></figcaption><pre><code>flags.ClearFlag(&quot;search.entered&quot;);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-265-8'><code class='signature'>public void ClearAllFlags()</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 265</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-265-8'>Permalink</a></p>
+<p class='comment'>Removes every active flag.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/TypedFlagTests.cs'>Tests/EditMode/TypedFlagTests.cs, line 140</a></figcaption><pre><code>manager.ClearAllFlags();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-285-8'><code class='signature'>public void RestoreFlags(IEnumerable&lt;string&gt; flagIds)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Source, line 285</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-cs-285-8'>Permalink</a></p>
+<p class='comment'>Replaces the active flag collection with restored save data.</p>
+<p class='comment'><strong>flagIds</strong> Flag IDs captured in a save snapshot.</p>
+<p class='comment'><strong>Remarks</strong> Unknown IDs are ignored through the normal database validation path. One collection-changed notification is raised after dependencies are applied.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/FlagManagerTests.cs'>Tests/EditMode/FlagManagerTests.cs, line 153</a></figcaption><pre><code>manager.RestoreFlags(new[] { &quot; start &quot;, &quot;start&quot;, &quot;unknown&quot;, &quot;&quot; });</code></pre></figure>
+</div>
+<code class='signature'>public partial class FlagManager</code>
+<p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Runtime/Flags/FlagManager.Values.cs, line 8</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-13-8'><code class='signature'>public IEnumerable&lt;FlagDatabase&gt; Databases { get; }</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 13</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-13-8'>Permalink</a></p>
+<p class='comment'>All explicitly assigned catalogs, including the legacy database, without repeats.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-16-8'><code class='signature'>public event Action&lt;string, FlagValue&gt; ValueChanged</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 16</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-16-8'>Permalink</a></p>
+<p class='comment'>Raised after a typed value changes; Boolean changes also retain their legacy events.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-22-8'><code class='signature'>public bool TryGetValue(string id, out FlagValue value)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 22</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-22-8'>Permalink</a></p>
+<p class='comment'>Reads the current value, or its catalog default. Uncatalogued IDs are Boolean only.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/FlagManagerTests.cs'>Tests/EditMode/FlagManagerTests.cs, line 103</a></figcaption><pre><code>Assert.That(manager.TryGetValue(&quot;uncatalogued&quot;, out _), Is.False);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-33-8'><code class='signature'>public bool SetValue(string id, FlagValue value)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 33</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-33-8'>Permalink</a></p>
+<p class='comment'>Sets a value of the declared type. Unknown IDs, type mismatches and nonfinite floats fail.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/FlagHandler.cs'>Runtime/Handlers/FlagHandler.cs, line 34</a></figcaption><pre><code>FlagManager.Instance.SetValue(entry.flagId, entry.value);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-49-8'><code class='signature'>public bool SetBoolean(string id, bool value)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 49</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-49-8'>Permalink</a></p>
+<p class='comment'>Sets a declared Boolean flag; returns false for invalid IDs, values, or kinds.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/FlagHandler.cs'>Runtime/Handlers/FlagHandler.cs, line 37</a></figcaption><pre><code>FlagManager.Instance?.SetBoolean(valueFlagId, value)</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-51-8'><code class='signature'>public bool SetInteger(string id, int value)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 51</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-51-8'>Permalink</a></p>
+<p class='comment'>Sets a declared Integer flag; returns false for invalid IDs, values, or kinds.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/TypedFlagTests.cs'>Tests/EditMode/TypedFlagTests.cs, line 88</a></figcaption><pre><code>Assert.That(manager.SetInteger(&quot;unknown&quot;, 2), Is.False);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-53-8'><code class='signature'>public bool SetFloat(string id, float value)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 53</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-53-8'>Permalink</a></p>
+<p class='comment'>Sets a declared Float flag; returns false for invalid IDs, values, or kinds.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/TypedFlagTests.cs'>Tests/EditMode/TypedFlagTests.cs, line 89</a></figcaption><pre><code>Assert.That(manager.SetFloat(&quot;npc.alex.affection&quot;, float.NaN), Is.False);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-55-8'><code class='signature'>public bool SetString(string id, string value)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 55</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-55-8'>Permalink</a></p>
+<p class='comment'>Sets a declared String flag; returns false for invalid IDs, values, or kinds.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/TypedFlagTests.cs'>Tests/EditMode/TypedFlagTests.cs, line 87</a></figcaption><pre><code>Assert.That(manager.SetString(&quot;npc.alex.trust&quot;, &quot;wrong&quot;), Is.False);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-57-8'><code class='signature'>public bool AddInteger(string id, int delta)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 57</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-57-8'>Permalink</a></p>
+<p class='comment'>Adds an integer delta without overflow or type conversion.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/TypedFlagTests.cs'>Tests/EditMode/TypedFlagTests.cs, line 92</a></figcaption><pre><code>Assert.That(manager.AddInteger(&quot;npc.alex.trust&quot;, 1), Is.False);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-64-8'><code class='signature'>public bool AddFloat(string id, float delta)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 64</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-64-8'>Permalink</a></p>
+<p class='comment'>Adds a float delta, rejecting nonfinite results.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/FlagHandler.cs'>Runtime/Handlers/FlagHandler.cs, line 47</a></figcaption><pre><code>FlagManager.Instance?.AddFloat(valueFlagId, delta)</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-68-8'><code class='signature'>public List&lt;FlagValueEntry&gt; CaptureValues()</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 68</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-68-8'>Permalink</a></p>
+<p class='comment'>Captures detached typed values, including defaults and Boolean false values.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/TypedFlagTests.cs'>Tests/EditMode/TypedFlagTests.cs, line 138</a></figcaption><pre><code>var data = new SaveGameData { activeFlags = manager.ActiveFlags.ToList(), flagValues = manager.CaptureValues() };</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-74-8'><code class='signature'>public void RestoreValues(IEnumerable&lt;string&gt; booleanFlags, IEnumerable&lt;FlagValueEntry&gt; values)</code><p class='source'><a href='../../../Runtime/Flags/FlagManager.Values.cs'>Source, line 74</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager-Runtime-Flags-FlagManager-Values-cs-74-8'>Permalink</a></p>
+<p class='comment'>Restores Boolean and typed values together before dependency evaluation and notification. Missing typed payloads in legacy saves use catalog defaults. Invalid entries are rejected.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/TypedFlagTests.cs'>Tests/EditMode/TypedFlagTests.cs, line 140</a></figcaption><pre><code>manager.RestoreValues(restored.activeFlags, restored.flagValues);</code></pre></figure>
+</div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Flags.FlagRequirement'><summary><code>FlagRequirement</code> <span class='source'>QuietStatic.Toolkit.Flags.FlagRequirement</span></summary><div class='entry'>
 <code class='signature'>public class FlagRequirement</code>
@@ -245,11 +362,16 @@ Do not use progression values for rapidly changing health, physics, or movement 
 <p class='comment'>Additional typed comparisons, combined using AND.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Flags.FlagRequirement-Runtime-Flags-FlagRequirement-cs-37-8'><code class='signature'>public FlagRequirement()</code><p class='source'><a href='../../../Runtime/Flags/FlagRequirement.cs'>Source, line 37</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagRequirement-Runtime-Flags-FlagRequirement-cs-37-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/HouseCarSequenceController.cs#L22'>Stolen &#183; Assets/Stolen/Scripts/Runtime/HouseCarSequenceController.cs, line 22</a></figcaption><pre><code>new()</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ObjectiveLifecycleTests.cs'>Tests/EditMode/ObjectiveLifecycleTests.cs, line 115</a></figcaption><pre><code>var requirement = new FlagRequirement();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Flags.FlagRequirement-Runtime-Flags-FlagRequirement-cs-42-8'><code class='signature'>public FlagRequirement(FlagRequirementMode mode, IEnumerable&lt;string&gt; flags) : this(mode, flags, null)</code><p class='source'><a href='../../../Runtime/Flags/FlagRequirement.cs'>Source, line 42</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagRequirement-Runtime-Flags-FlagRequirement-cs-42-8'>Permalink</a></p>
 <p class='comment'>Creates a Boolean requirement from a mode and stable IDs.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/StationCleaningTaskTests.cs#L85'>Stolen &#183; Assets/Tests/Editor/StationCleaningTaskTests.cs, line 85</a></figcaption><pre><code>Set(necklace, &quot;requirement&quot;, new FlagRequirement(FlagRequirementMode.All, new[] { &quot;station.cleaning.complete&quot; }));</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DeductionTests.cs'>Tests/EditMode/DeductionTests.cs, lines 61–66</a></figcaption><pre><code>DeductionResultDefinition specific = CreateResult(
+    &quot;specific&quot;,
+    10,
+    new FlagRequirement(
+        FlagRequirementMode.All,
+        new[] { &quot;suspect.coworker&quot; }));</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Flags.FlagRequirement-Runtime-Flags-FlagRequirement-cs-45-8'><code class='signature'>public FlagRequirement( FlagRequirementMode mode, IEnumerable&lt;string&gt; flags, IEnumerable&lt;FlagComparison&gt; comparisons)</code><p class='source'><a href='../../../Runtime/Flags/FlagRequirement.cs'>Source, line 45</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagRequirement-Runtime-Flags-FlagRequirement-cs-45-8'>Permalink</a></p>
 <p class='comment'>Creates a Boolean requirement with additional typed comparisons.</p>
@@ -363,6 +485,10 @@ Do not use progression values for rapidly changing health, physics, or movement 
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Flags.FlagValueType-Runtime-Flags-FlagValue-cs-7-69'><code class='signature'>String = 3</code><p class='source'><a href='../../../Runtime/Flags/FlagValue.cs'>Source, line 7</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagValueType-Runtime-Flags-FlagValue-cs-7-69'>Permalink</a></p>
 </div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Flags.FlagManager.StringUnityEvent'><summary><code>StringUnityEvent</code> <span class='source'>QuietStatic.Toolkit.Flags.FlagManager.StringUnityEvent</span></summary><div class='entry'>
+<code class='signature'>public class StringUnityEvent : UnityEvent&lt;string&gt;</code>
+<p class='source'><a href='../../../Runtime/Flags/FlagManager.cs'>Runtime/Flags/FlagManager.cs, line 16</a> · <a href='#api-QuietStatic.Toolkit.Flags.FlagManager.StringUnityEvent'>Permalink</a></p>
 </div></details>
 </section>
   </main>

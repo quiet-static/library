@@ -85,7 +85,263 @@
 <h1>Editor / Narrative</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
 <section id='example'><h2>Usage example</h2><p>Select a <code>StorySequenceDefinition</code> asset and edit a stage&#39;s next-stage ID. Check <strong>Sequence Validation</strong> in the Inspector for unresolved stage links. See <a href="../../../Editor/Narrative/StorySequenceDefinitionEditor.cs">StorySequenceDefinitionEditor.cs</a>, lines 13–31.</p></section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange'><summary><code>AssetChange</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange</span></summary><div class='entry'>
+<code class='signature'>public sealed class AssetChange</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 107</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange'>Permalink</a></p>
+<p class='comment'>One concrete Unity asset change resolved during batch preflight.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-130-12'><code class='signature'>public Document SourceDocument { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 130</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-130-12'>Permalink</a></p>
+<p class='comment'>The source document responsible for this change.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-133-12'><code class='signature'>public string ContentId { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 133</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-133-12'>Permalink</a></p>
+<p class='comment'>The catalog, tree, or item ID represented by the target asset.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-136-12'><code class='signature'>public string AssetPath { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 136</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-136-12'>Permalink</a></p>
+<p class='comment'>Canonical project-relative path of the affected Unity asset.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-139-12'><code class='signature'>public Type AssetType { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 139</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-139-12'>Permalink</a></p>
+<p class='comment'>Expected Unity object type at AssetPath.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-142-12'><code class='signature'>public AssetChangeKind Kind { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 142</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChange-Editor-Narrative-NarrativeBatchJsonImporter-cs-142-12'>Permalink</a></p>
+<p class='comment'>The preflighted effect on the asset.</p>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind'><summary><code>AssetChangeKind</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind</span></summary><div class='entry'>
+<code class='signature'>public enum AssetChangeKind</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 59</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind'>Permalink</a></p>
+<p class='comment'>The effect a reviewed batch import will have on a Unity asset.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-62-12'><code class='signature'>Create</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 62</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-62-12'>Permalink</a></p>
+<p class='comment'>No asset currently exists at the target path.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-65-12'><code class='signature'>Update</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 65</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-65-12'>Permalink</a></p>
+<p class='comment'>The existing asset will be updated in place and retain its GUID.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-68-12'><code class='signature'>Regenerate</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 68</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-68-12'>Permalink</a></p>
+<p class='comment'>The existing asset will be replaced with a newly generated asset.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-71-12'><code class='signature'>Delete</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 71</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.AssetChangeKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-71-12'>Permalink</a></p>
+<p class='comment'>The existing asset will be removed by a replacement import.</p>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document'><summary><code>Document</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document</span></summary><div class='entry'>
+<code class='signature'>public sealed class Document</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 75</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document'>Permalink</a></p>
+<p class='comment'>A preflighted source document, ordered for safe import.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document-Editor-Narrative-NarrativeBatchJsonImporter-cs-92-12'><code class='signature'>public string RelativePath { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 92</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document-Editor-Narrative-NarrativeBatchJsonImporter-cs-92-12'>Permalink</a></p>
+<p class='comment'>Forward-slash path relative to the manifest.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document-Editor-Narrative-NarrativeBatchJsonImporter-cs-95-12'><code class='signature'>public string SourcePath { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 95</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document-Editor-Narrative-NarrativeBatchJsonImporter-cs-95-12'>Permalink</a></p>
+<p class='comment'>Absolute path to the source JSON file.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document-Editor-Narrative-NarrativeBatchJsonImporter-cs-98-12'><code class='signature'>public DocumentKind Kind { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 98</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document-Editor-Narrative-NarrativeBatchJsonImporter-cs-98-12'>Permalink</a></p>
+<p class='comment'>Declared and verified document kind.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document-Editor-Narrative-NarrativeBatchJsonImporter-cs-101-12'><code class='signature'>public string Identity { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 101</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Document-Editor-Narrative-NarrativeBatchJsonImporter-cs-101-12'>Permalink</a></p>
+<p class='comment'>Stable catalog or tree identifier read from the document.</p>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind'><summary><code>DocumentKind</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind</span></summary><div class='entry'>
+<code class='signature'>public enum DocumentKind</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 49</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind'>Permalink</a></p>
+<p class='comment'>Supported document kinds in a narrative batch.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-51-12'><code class='signature'>Flags</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 51</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-51-12'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-52-12'><code class='signature'>Objectives</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 52</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-52-12'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-53-12'><code class='signature'>Readables</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 53</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-53-12'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-54-12'><code class='signature'>Dialogue</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 54</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-54-12'>Permalink</a></p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-55-12'><code class='signature'>Cinematic</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 55</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.DocumentKind-Editor-Narrative-NarrativeBatchJsonImporter-cs-55-12'>Permalink</a></p>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter'><summary><code>NarrativeAuthoringJsonExporter</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter</span></summary><div class='entry'>
+<code class='signature'>public static class NarrativeAuthoringJsonExporter</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeAuthoringJsonExporter.cs'>Editor/Narrative/NarrativeAuthoringJsonExporter.cs, line 17</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter'>Permalink</a></p>
+<p class='comment'>Coordinates a reviewable authoring snapshot of existing narrative assets.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-57-8'><code class='signature'>public static SnapshotResult ExportProjectSnapshot( string outputFolder, FlagDatabase flagDatabase = null, ObjectiveDatabase objectiveDatabase = null, IEnumerable&lt;ReadableContentDefinition&gt; readables = null, IEnumerable&lt;DialogueTree&gt; dialogues = null, bool overwriteExisting = false)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeAuthoringJsonExporter.cs'>Source, line 57</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-57-8'>Permalink</a></p>
+<p class='comment'>Exports supplied assets, or discovers their project-wide counterparts when omitted.</p>
+<p class='comment'><strong>Remarks</strong> All JSON is built and importer-validated before the first file is written. Existing JSON is preserved by default so app-side authoring edits remain the source of truth. Dialogue is written below dialogues/current and linked back to flags.json.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NarrativeJsonMigrationTests.cs'>Tests/EditMode/NarrativeJsonMigrationTests.cs, lines 142–148</a></figcaption><pre><code>NarrativeAuthoringJsonExporter.ExportProjectSnapshot(
+    outputFolder,
+    flags,
+    objectives,
+    new[] { readable },
+    new[] { dialogue },
+    overwriteExisting: true);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-123-8'><code class='signature'>public static void ExportProjectSnapshotFromCommandLine()</code><p class='source'><a href='../../../Editor/Narrative/NarrativeAuthoringJsonExporter.cs'>Source, line 123</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-123-8'>Permalink</a></p>
+<p class='comment'>Command-line entry point using -narrativeSnapshotOutput &lt;folder&gt;.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>NarrativeAuthoringJsonExporter.ExportProjectSnapshotFromCommandLine();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-149-8'><code class='signature'>public static void ExportProjectSnapshotWithFolderPanel()</code><p class='source'><a href='../../../Editor/Narrative/NarrativeAuthoringJsonExporter.cs'>Source, line 149</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-149-8'>Permalink</a></p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>NarrativeAuthoringJsonExporter.ExportProjectSnapshotWithFolderPanel();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeBatchImportWindow'><summary><code>NarrativeBatchImportWindow</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeBatchImportWindow</span></summary><div class='entry'>
+<code class='signature'>public sealed class NarrativeBatchImportWindow : EditorWindow</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeBatchImportWindow.cs'>Editor/Narrative/NarrativeBatchImportWindow.cs, line 13</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchImportWindow'>Permalink</a></p>
+<p class='comment'>Presents the fully validated effects of a narrative batch before the user confirms import.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchImportWindow-Editor-Narrative-NarrativeBatchImportWindow-cs-29-8'><code class='signature'>public static void Open( string manifestOrFolderPath, string narrativeFolder = NarrativeBatchJsonImporter.DefaultNarrativeOutputFolder, string dialogueFolder = NarrativeBatchJsonImporter.DefaultDialogueOutputFolder)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchImportWindow.cs'>Source, line 29</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchImportWindow-Editor-Narrative-NarrativeBatchImportWindow-cs-29-8'>Permalink</a></p>
+<p class='comment'>Opens a preview for a manifest or manifest-containing folder.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>NarrativeBatchImportWindow.Open(manifestOrFolderPath, narrativeFolder, dialogueFolder);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter'><summary><code>NarrativeBatchJsonImporter</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter</span></summary><div class='entry'>
+<code class='signature'>public static class NarrativeBatchJsonImporter</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 17</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter'>Permalink</a></p>
+<p class='comment'>Explicitly imports a complete dialogue-authoring export after validating its manifest.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-20-8'><code class='signature'>public const string ManifestFileName = &quot;quiet-static.narrative-manifest.json&quot;</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 20</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-20-8'>Permalink</a></p>
+<p class='comment'>Required filename for a dialogue-authoring export manifest.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-23-8'><code class='signature'>public const string DefaultNarrativeOutputFolder = &quot;Assets/Generated/Narrative&quot;</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 23</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-23-8'>Permalink</a></p>
+<p class='comment'>Default output folder used by NarrativeContentJsonImporter.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-26-8'><code class='signature'>public const string DefaultDialogueOutputFolder = &quot;Assets/Generated/Dialogue&quot;</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 26</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-26-8'>Permalink</a></p>
+<p class='comment'>Default output folder used by DialogueJsonImporter.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-266-8'><code class='signature'>public static Result Import( string manifestOrFolderPath, string narrativeOutputFolder = DefaultNarrativeOutputFolder, string dialogueOutputFolder = DefaultDialogueOutputFolder)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 266</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-266-8'>Permalink</a></p>
+<p class='comment'>Imports every document in a manifest, or in the supplied manifest-containing folder.</p>
+<p class='comment'><strong>Remarks</strong> All files are read and their manifest kind, JSON, schema, and top-level identity are checked before generated assets are changed. Flags are always imported before content that can refer to them, and dialogue is imported last.</p>
+<p class='comment'><strong>manifestOrFolderPath</strong> Absolute or project-relative path to the manifest or its containing folder.</p>
+<p class='comment'><strong>narrativeOutputFolder</strong> Assets folder for flags, objectives, and readables.</p>
+<p class='comment'><strong>dialogueOutputFolder</strong> Assets folder for dialogue trees.</p>
+<p class='comment'><strong>Returns</strong> The validated plan and its created or updated Unity assets.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NarrativeBatchJsonImporterTests.cs'>Tests/EditMode/NarrativeBatchJsonImporterTests.cs, lines 145–148</a></figcaption><pre><code>NarrativeBatchJsonImporter.Result first = NarrativeBatchJsonImporter.Import(
+    exportFolder,
+    narrativeOutputFolder,
+    dialogueOutputFolder);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-294-8'><code class='signature'>public static Result ImportReviewedPlan(Plan reviewedPlan)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 294</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-294-8'>Permalink</a></p>
+<p class='comment'>Imports a previously reviewed plan only when a fresh preflight produces the same sources, targets, and asset operations.</p>
+<p class='comment'><strong>reviewedPlan</strong> The exact plan shown to the user for confirmation.</p>
+<p class='comment'><strong>Returns</strong> The freshly validated plan and its created or updated Unity assets.</p>
+<p class='comment'><strong>Throws PreviewOutOfDateException</strong> Thrown when files or affected Unity assets changed after the preview was built.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NarrativeBatchJsonImporterTests.cs'>Tests/EditMode/NarrativeBatchJsonImporterTests.cs, lines 174–175</a></figcaption><pre><code>NarrativeBatchJsonImporter.Result second =
+    NarrativeBatchJsonImporter.ImportReviewedPlan(updatePlan);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-347-8'><code class='signature'>public static Plan Preflight( string manifestOrFolderPath, string narrativeOutputFolder = DefaultNarrativeOutputFolder, string dialogueOutputFolder = DefaultDialogueOutputFolder)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 347</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-347-8'>Permalink</a></p>
+<p class='comment'>Reads and validates a narrative batch without creating or changing generated assets.</p>
+<p class='comment'><strong>manifestOrFolderPath</strong> Absolute or project-relative path to the manifest or its containing folder.</p>
+<p class='comment'><strong>Returns</strong> An immutable plan in deterministic import order.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NarrativeBatchJsonImporterTests.cs'>Tests/EditMode/NarrativeBatchJsonImporterTests.cs, lines 98–101</a></figcaption><pre><code>NarrativeBatchJsonImporter.Plan plan = NarrativeBatchJsonImporter.Preflight(
+    exportFolder,
+    narrativeOutputFolder,
+    dialogueOutputFolder);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-494-8'><code class='signature'>public static void OpenImportPreview()</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 494</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter-Editor-Narrative-NarrativeBatchJsonImporter-cs-494-8'>Permalink</a></p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>NarrativeBatchJsonImporter.OpenImportPreview();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter'><summary><code>NarrativeContentJsonExporter</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter</span></summary><div class='entry'>
+<code class='signature'>public static class NarrativeContentJsonExporter</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonExporter.cs'>Editor/Narrative/NarrativeContentJsonExporter.cs, line 14</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter'>Permalink</a></p>
+<p class='comment'>Exports existing objective and readable assets to narrative-authorer JSON.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-87-8'><code class='signature'>public static IReadOnlyList&lt;string&gt; ValidateObjectives( ObjectiveDatabase database, string catalogId = null)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonExporter.cs'>Source, line 87</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-87-8'>Permalink</a></p>
+<p class='comment'>Validates an objective database for lossless authorer export.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = NarrativeContentJsonExporter.ValidateObjectives(database, catalogId);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-140-8'><code class='signature'>public static string BuildObjectivesJson( ObjectiveDatabase database, string catalogId = null, bool replaceObjectiveAssets = true)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonExporter.cs'>Source, line 140</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-140-8'>Permalink</a></p>
+<p class='comment'>Builds version-one objective-catalog JSON in database order. By default Unity replaces and groups the definition assets on import while preserving the database.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = NarrativeContentJsonExporter.BuildObjectivesJson(database, catalogId, replaceObjectiveAssets);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-175-8'><code class='signature'>public static string ExportObjectives( ObjectiveDatabase database, string outputPath, string catalogId = null, bool replaceObjectiveAssets = true)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonExporter.cs'>Source, line 175</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-175-8'>Permalink</a></p>
+<p class='comment'>Exports an objective database to a version-one JSON catalog.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = NarrativeContentJsonExporter.ExportObjectives(database, outputPath, catalogId, replaceObjectiveAssets);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-185-8'><code class='signature'>public static string ExportObjectivesWithSavePanel(ObjectiveDatabase database)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonExporter.cs'>Source, line 185</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-185-8'>Permalink</a></p>
+<p class='comment'>Prompts for a destination and exports an objective database.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Tooling/ContentWorkspaceCatalogTabs.cs'>Editor/Tooling/ContentWorkspaceCatalogTabs.cs, line 303</a></figcaption><pre><code>NarrativeContentJsonExporter.ExportObjectivesWithSavePanel(database);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-199-8'><code class='signature'>public static IReadOnlyList&lt;string&gt; ValidateReadables( IEnumerable&lt;ReadableContentDefinition&gt; definitions, string catalogId)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonExporter.cs'>Source, line 199</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-199-8'>Permalink</a></p>
+<p class='comment'>Validates readable assets for one authorer catalog.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = NarrativeContentJsonExporter.ValidateReadables(definitions, catalogId);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-233-8'><code class='signature'>public static string BuildReadablesJson( IEnumerable&lt;ReadableContentDefinition&gt; definitions, string catalogId)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonExporter.cs'>Source, line 233</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-233-8'>Permalink</a></p>
+<p class='comment'>Builds version-one readable-catalog JSON in supplied order.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NarrativeJsonMigrationTests.cs'>Tests/EditMode/NarrativeJsonMigrationTests.cs, lines 393–395</a></figcaption><pre><code>string json = NarrativeContentJsonExporter.BuildReadablesJson(
+    new[] { readable },
+    &quot;readables&quot;);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-249-8'><code class='signature'>public static string ExportReadables( IEnumerable&lt;ReadableContentDefinition&gt; definitions, string outputPath, string catalogId = null)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonExporter.cs'>Source, line 249</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-249-8'>Permalink</a></p>
+<p class='comment'>Exports readable assets to one version-one JSON catalog.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = NarrativeContentJsonExporter.ExportReadables(definitions, outputPath, catalogId);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-261-8'><code class='signature'>public static string ExportReadablesWithSavePanel( IEnumerable&lt;ReadableContentDefinition&gt; definitions)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonExporter.cs'>Source, line 261</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonExporter-Editor-Narrative-NarrativeContentJsonExporter-cs-261-8'>Permalink</a></p>
+<p class='comment'>Prompts for a destination and exports readable assets.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = NarrativeContentJsonExporter.ExportReadablesWithSavePanel(definitions);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonImporter'><summary><code>NarrativeContentJsonImporter</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeContentJsonImporter</span></summary><div class='entry'>
+<code class='signature'>public static class NarrativeContentJsonImporter</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonImporter.cs'>Editor/Narrative/NarrativeContentJsonImporter.cs, line 14</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonImporter'>Permalink</a></p>
+<p class='comment'>Imports versioned narrative content catalogs into the existing runtime ScriptableObjects.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonImporter-Editor-Narrative-NarrativeContentJsonImporter-cs-114-8'><code class='signature'>public static UnityEngine.Object Import(TextAsset source, string outputFolder = DefaultOutputFolder)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonImporter.cs'>Source, line 114</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonImporter-Editor-Narrative-NarrativeContentJsonImporter-cs-114-8'>Permalink</a></p>
+<p class='comment'>Validates and imports a flag, objective, or readable content catalog.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NarrativeImporterValidationTests.cs'>Tests/EditMode/NarrativeImporterValidationTests.cs, lines 57–58</a></figcaption><pre><code>ArgumentException exception = Assert.Throws&lt;ArgumentException&gt;(() =&gt;
+    NarrativeContentJsonImporter.Import(source, invalidOutputFolder));</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonImporter-Editor-Narrative-NarrativeContentJsonImporter-cs-144-8'><code class='signature'>public static void ValidateJson(string json, string sourcePath = &quot;&lt;input&gt;&quot;)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonImporter.cs'>Source, line 144</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonImporter-Editor-Narrative-NarrativeContentJsonImporter-cs-144-8'>Permalink</a></p>
+<p class='comment'>Fully validates narrative content JSON without changing assets.</p>
+<p class='comment'><strong>json</strong> Flag, objective, or readable catalog JSON.</p>
+<p class='comment'><strong>sourcePath</strong> Path or label included in validation messages.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>NarrativeContentJsonImporter.ValidateJson(json, sourcePath);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeContentJsonImporter-Editor-Narrative-NarrativeContentJsonImporter-cs-154-8'><code class='signature'>public static void PreflightImport( string json, string outputFolder = DefaultOutputFolder, string sourcePath = &quot;&lt;input&gt;&quot;)</code><p class='source'><a href='../../../Editor/Narrative/NarrativeContentJsonImporter.cs'>Source, line 154</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeContentJsonImporter-Editor-Narrative-NarrativeContentJsonImporter-cs-154-8'>Permalink</a></p>
+<p class='comment'>Validates narrative JSON and any existing Unity assets that a replacement import would remove, without changing the project.</p>
+<p class='comment'><strong>json</strong> Flag, objective, or readable catalog JSON.</p>
+<p class='comment'><strong>outputFolder</strong> Assets folder used to resolve generated targets.</p>
+<p class='comment'><strong>sourcePath</strong> Path or label included in validation messages.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>NarrativeContentJsonImporter.PreflightImport(json, outputFolder, sourcePath);</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan'><summary><code>Plan</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan</span></summary><div class='entry'>
+<code class='signature'>public sealed class Plan</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 150</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan'>Permalink</a></p>
+<p class='comment'>An immutable, fully preflighted import plan.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-167-12'><code class='signature'>public string ManifestPath { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 167</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-167-12'>Permalink</a></p>
+<p class='comment'>Absolute path to the validated manifest.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-170-12'><code class='signature'>public string NarrativeOutputFolder { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 170</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-170-12'>Permalink</a></p>
+<p class='comment'>Normalized output folder used for narrative content without explicit targets.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-173-12'><code class='signature'>public string DialogueOutputFolder { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 173</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-173-12'>Permalink</a></p>
+<p class='comment'>Normalized output folder used for dialogue without explicit targets.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-176-12'><code class='signature'>public IReadOnlyList&lt;Document&gt; Documents { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 176</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-176-12'>Permalink</a></p>
+<p class='comment'>Documents in flags, objectives, readables, then dialogue order.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-179-12'><code class='signature'>public IReadOnlyList&lt;AssetChange&gt; AssetChanges { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 179</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Plan-Editor-Narrative-NarrativeBatchJsonImporter-cs-179-12'>Permalink</a></p>
+<p class='comment'>Every created, updated, regenerated, or deleted Unity asset.</p>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.PreviewOutOfDateException'><summary><code>PreviewOutOfDateException</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.PreviewOutOfDateException</span></summary><div class='entry'>
+<code class='signature'>public sealed class PreviewOutOfDateException : InvalidOperationException</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 185</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.PreviewOutOfDateException'>Permalink</a></p>
+<p class='comment'>Thrown when a source file or affected Unity asset changed after a plan was reviewed.</p>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Result'><summary><code>Result</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Result</span></summary><div class='entry'>
+<code class='signature'>public sealed class Result</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Editor/Narrative/NarrativeBatchJsonImporter.cs, line 196</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Result'>Permalink</a></p>
+<p class='comment'>Imported assets paired with the plan that produced them.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Result-Editor-Narrative-NarrativeBatchJsonImporter-cs-205-12'><code class='signature'>public Plan Plan { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 205</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Result-Editor-Narrative-NarrativeBatchJsonImporter-cs-205-12'>Permalink</a></p>
+<p class='comment'>The plan validated before any generated asset was changed.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Result-Editor-Narrative-NarrativeBatchJsonImporter-cs-208-12'><code class='signature'>public IReadOnlyList&lt;UnityEngine.Object&gt; ImportedAssets { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeBatchJsonImporter.cs'>Source, line 208</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeBatchJsonImporter.Result-Editor-Narrative-NarrativeBatchJsonImporter-cs-208-12'>Permalink</a></p>
+<p class='comment'>Created or updated assets in the same order as Plan.Documents.</p>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter.SnapshotResult'><summary><code>SnapshotResult</code> <span class='source'>QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter.SnapshotResult</span></summary><div class='entry'>
+<code class='signature'>public sealed class SnapshotResult</code>
+<p class='source'><a href='../../../Editor/Narrative/NarrativeAuthoringJsonExporter.cs'>Editor/Narrative/NarrativeAuthoringJsonExporter.cs, line 20</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter.SnapshotResult'>Permalink</a></p>
+<p class='comment'>Paths written or deliberately preserved by one snapshot export.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter.SnapshotResult-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-31-12'><code class='signature'>public IReadOnlyList&lt;string&gt; WrittenPaths { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeAuthoringJsonExporter.cs'>Source, line 31</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter.SnapshotResult-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-31-12'>Permalink</a></p>
+<p class='comment'>Absolute JSON paths written by the export.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter.SnapshotResult-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-34-12'><code class='signature'>public IReadOnlyList&lt;string&gt; PreservedPaths { get; }</code><p class='source'><a href='../../../Editor/Narrative/NarrativeAuthoringJsonExporter.cs'>Source, line 34</a> · <a href='#api-QuietStatic.Toolkit.Editor.NarrativeAuthoringJsonExporter.SnapshotResult-Editor-Narrative-NarrativeAuthoringJsonExporter-cs-34-12'>Permalink</a></p>
+<p class='comment'>Existing source-of-truth paths left unchanged.</p>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Narrative.StorySequenceDefinitionEditor'><summary><code>StorySequenceDefinitionEditor</code> <span class='source'>QuietStatic.Toolkit.Editor.Narrative.StorySequenceDefinitionEditor</span></summary><div class='entry'>
 <code class='signature'>public sealed class StorySequenceDefinitionEditor : UnityEditor.Editor</code>
 <p class='source'><a href='../../../Editor/Narrative/StorySequenceDefinitionEditor.cs'>Editor/Narrative/StorySequenceDefinitionEditor.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Editor.Narrative.StorySequenceDefinitionEditor'>Permalink</a></p>

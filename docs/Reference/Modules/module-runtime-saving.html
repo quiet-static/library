@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Saving</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Saving.ISaveParticipant'><code>QuietStatic.Toolkit.Saving.ISaveParticipant</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/StationSequenceControllerTests.cs#L164'>Stolen &#183; Assets/Tests/Editor/StationSequenceControllerTests.cs, line 164</a></figcaption><pre><code>string json = participant.CaptureSaveState();</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant'><code>QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SavingTests.cs'>Tests/EditMode/SavingTests.cs, line 172</a></figcaption><pre><code>string json = participant.CaptureSaveState();</code></pre></figure></section>
 <section class='guide' id='guide-runtime-saving-readme-md'><h1 id='guide-runtime-saving-readme-md-saving'>Saving</h1>
 <p><code>SaveManager</code> writes versioned JSON slots beneath <code>Application.persistentDataPath</code>.
 It coordinates systems that already own authoritative state rather than replacing them.</p>
@@ -122,7 +122,7 @@ scene startup and during failure rollback. Unknown or mistyped version-2 entries
 restoration rather than coercing values. Changing an existing flag's kind requires a
 project migration, just as changing a stable ID does.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Saving.Checkpoint'><summary><code>Checkpoint</code> <span class='source'>QuietStatic.Toolkit.Saving.Checkpoint</span></summary><div class='entry'>
 <code class='signature'>public sealed class Checkpoint : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Saving/Checkpoint.cs'>Runtime/Saving/Checkpoint.cs, line 8</a> · <a href='#api-QuietStatic.Toolkit.Saving.Checkpoint'>Permalink</a></p>
@@ -146,11 +146,11 @@ project migration, just as changing a stable ID does.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Saving.ISaveParticipant-Runtime-Saving-ISaveParticipant-cs-16-8'><code class='signature'>string CaptureSaveState()</code><p class='source'><a href='../../../Runtime/Saving/ISaveParticipant.cs'>Source, line 16</a> · <a href='#api-QuietStatic.Toolkit.Saving.ISaveParticipant-Runtime-Saving-ISaveParticipant-cs-16-8'>Permalink</a></p>
 <p class='comment'>Captures this participant&#39;s state as JSON.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/StationSequenceControllerTests.cs#L164'>Stolen &#183; Assets/Tests/Editor/StationSequenceControllerTests.cs, line 164</a></figcaption><pre><code>string json = participant.CaptureSaveState();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.CaptureSaveState();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Saving.ISaveParticipant-Runtime-Saving-ISaveParticipant-cs-19-8'><code class='signature'>void RestoreSaveState(string json)</code><p class='source'><a href='../../../Runtime/Saving/ISaveParticipant.cs'>Source, line 19</a> · <a href='#api-QuietStatic.Toolkit.Saving.ISaveParticipant-Runtime-Saving-ISaveParticipant-cs-19-8'>Permalink</a></p>
 <p class='comment'>Restores a previously captured JSON payload.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/StationSequenceControllerTests.cs#L168'>Stolen &#183; Assets/Tests/Editor/StationSequenceControllerTests.cs, line 168</a></figcaption><pre><code>participant.RestoreSaveState(json);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RestoreSaveState(json);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant'><summary><code>ObjectStateSaveParticipant</code> <span class='source'>QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant</span></summary><div class='entry'>
@@ -160,10 +160,10 @@ project migration, just as changing a stable ID does.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant-Runtime-Saving-ObjectStateSaveParticipant-cs-28-8'><code class='signature'>public string SaveId { get; }</code><p class='source'><a href='../../../Runtime/Saving/ObjectStateSaveParticipant.cs'>Source, line 28</a> · <a href='#api-QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant-Runtime-Saving-ObjectStateSaveParticipant-cs-28-8'>Permalink</a></p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant-Runtime-Saving-ObjectStateSaveParticipant-cs-36-8'><code class='signature'>public string CaptureSaveState()</code><p class='source'><a href='../../../Runtime/Saving/ObjectStateSaveParticipant.cs'>Source, line 36</a> · <a href='#api-QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant-Runtime-Saving-ObjectStateSaveParticipant-cs-36-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SavingTests.cs'>Tests/EditMode/SavingTests.cs, line 135</a></figcaption><pre><code>string json = participant.CaptureSaveState();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SavingTests.cs'>Tests/EditMode/SavingTests.cs, line 172</a></figcaption><pre><code>string json = participant.CaptureSaveState();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant-Runtime-Saving-ObjectStateSaveParticipant-cs-48-8'><code class='signature'>public void RestoreSaveState(string json)</code><p class='source'><a href='../../../Runtime/Saving/ObjectStateSaveParticipant.cs'>Source, line 48</a> · <a href='#api-QuietStatic.Toolkit.Saving.ObjectStateSaveParticipant-Runtime-Saving-ObjectStateSaveParticipant-cs-48-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SavingTests.cs'>Tests/EditMode/SavingTests.cs, line 137</a></figcaption><pre><code>participant.RestoreSaveState(json);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SavingTests.cs'>Tests/EditMode/SavingTests.cs, line 174</a></figcaption><pre><code>participant.RestoreSaveState(json);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Saving.SaveCommand'><summary><code>SaveCommand</code> <span class='source'>QuietStatic.Toolkit.Saving.SaveCommand</span></summary><div class='entry'>
@@ -200,7 +200,7 @@ project migration, just as changing a stable ID does.</p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Saving.SaveManager.SaveErrorUnityEvent'><summary><code>SaveErrorUnityEvent</code> <span class='source'>QuietStatic.Toolkit.Saving.SaveManager.SaveErrorUnityEvent</span></summary><div class='entry'>
 <code class='signature'>public sealed class SaveErrorUnityEvent : UnityEvent&lt;int, string&gt;</code>
-<p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Runtime/Saving/SaveManager.cs, line 24</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager.SaveErrorUnityEvent'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Runtime/Saving/SaveManager.cs, line 27</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager.SaveErrorUnityEvent'>Permalink</a></p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Saving.SaveGameData'><summary><code>SaveGameData</code> <span class='source'>QuietStatic.Toolkit.Saving.SaveGameData</span></summary><div class='entry'>
 <code class='signature'>public sealed class SaveGameData</code>
@@ -233,56 +233,60 @@ project migration, just as changing a stable ID does.</p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Saving.SaveManager'><summary><code>SaveManager</code> <span class='source'>QuietStatic.Toolkit.Saving.SaveManager</span></summary><div class='entry'>
 <code class='signature'>public sealed class SaveManager : ToolkitSingleton&lt;SaveManager&gt;</code>
-<p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Runtime/Saving/SaveManager.cs, line 18</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Runtime/Saving/SaveManager.cs, line 19</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager'>Permalink</a></p>
 <p class='comment'>Coordinates versioned save slots using the existing flag, scene-flow, and spawn systems.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-59-8'><code class='signature'>public bool IsLoading { get; private set; }</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 59</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-59-8'>Permalink</a></p>
-<p class='comment'>Whether a save restoration is currently running.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-62-8'><code class='signature'>public bool IsLoading { get; }</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 62</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-62-8'>Permalink</a></p>
+<p class='comment'>Whether a load owns the save manager, including validation and restoration.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-62-8'><code class='signature'>public Func&lt;SaveGameData, string&gt; ValidateCheckpoint { get; set; }</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 62</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-62-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-65-8'><code class='signature'>public Func&lt;SaveGameData, string&gt; ValidateCheckpoint { get; set; }</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 65</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-65-8'>Permalink</a></p>
 <p class='comment'>Optional game-owned validation. Return an explanation to reject a checkpoint.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-64-8'><code class='signature'>public string LastError { get; private set; }</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 64</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-64-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-67-8'><code class='signature'>public string LastError { get; private set; }</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 67</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-67-8'>Permalink</a></p>
 <p class='comment'>Last operation failure, suitable for menu feedback.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-65-8'><code class='signature'>public event Action&lt;int, bool, string&gt; LoadCompleted</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 65</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-65-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-69-8'><code class='signature'>public bool LastLoadRecoveryIncomplete { get; private set; }</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 69</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-69-8'>Permalink</a></p>
+<p class='comment'>Whether the last failed load could restore only part of the previous world.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-67-8'><code class='signature'>public event Action LoadStarted</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 67</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-67-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-71-8'><code class='signature'>public event Action&lt;int, bool, string&gt; LoadCompleted</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 71</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-71-8'>Permalink</a></p>
+<p class='comment'>Reports a load result. Requests received while a load owns the manager only log a warning.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-73-8'><code class='signature'>public event Action LoadStarted</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 73</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-73-8'>Permalink</a></p>
 <p class='comment'>Raised after preflight succeeds and before destination loading begins.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-90-8'><code class='signature'>public void SetRequestChannel(SaveRequestChannel value)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 90</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-90-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-99-8'><code class='signature'>public void SetRequestChannel(SaveRequestChannel value)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 99</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-99-8'>Permalink</a></p>
 <p class='comment'>Changes the cross-scene channel and updates its live subscription.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs#L201'>Stolen &#183; Assets/Tests/PlayMode/StolenPauseMenuIntegrationTests.cs, line 201</a></figcaption><pre><code>saveManager.SetRequestChannel(channel);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetRequestChannel(value);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-100-8'><code class='signature'>public bool SaveSlot(int slot, string arrivalSpawnId = &quot;&quot;)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 100</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-100-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-109-8'><code class='signature'>public bool SaveSlot(int slot, string arrivalSpawnId = &quot;&quot;)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 109</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-109-8'>Permalink</a></p>
 <p class='comment'>Saves the current world state to a slot.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/SaveResumeContractTests.cs#L67'>Stolen &#183; Assets/Tests/Editor/SaveResumeContractTests.cs, line 67</a></figcaption><pre><code>Assert.That(manager.SaveSlot(0, &quot;&quot;), Is.False);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SavingTests.cs'>Tests/EditMode/SavingTests.cs, line 91</a></figcaption><pre><code>Assert.That(manager.SaveSlot(0, &quot;FirstSpawn&quot;), Is.True);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-135-8'><code class='signature'>public void SaveSlot(int slot)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 135</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-135-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-143-8'><code class='signature'>public void SaveSlot(int slot)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 143</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-143-8'>Permalink</a></p>
 <p class='comment'>UnityEvent-friendly overload that saves without an arrival spawn.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SaveSlot(slot);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-138-8'><code class='signature'>public void LoadSlot(int slot)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 138</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-138-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-146-8'><code class='signature'>public void LoadSlot(int slot)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 146</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-146-8'>Permalink</a></p>
 <p class='comment'>Begins restoring a save slot.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/TitleMenuActions.cs#L61'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/TitleMenuActions.cs, line 61</a></figcaption><pre><code>SaveManager.Instance.LoadSlot(0);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/SaveRestorationFailureTests.cs'>Tests/PlayMode/SaveRestorationFailureTests.cs, line 88</a></figcaption><pre><code>manager.LoadSlot(1);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-161-8'><code class='signature'>public bool DeleteSlot(int slot)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 161</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-161-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-177-8'><code class='signature'>public bool DeleteSlot(int slot)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 177</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-177-8'>Permalink</a></p>
 <p class='comment'>Deletes a save slot if it exists.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/SaveResumeContractTests.cs#L76'>Stolen &#183; Assets/Tests/Editor/SaveResumeContractTests.cs, line 76</a></figcaption><pre><code>manager.DeleteSlot(0);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SavingTests.cs'>Tests/EditMode/SavingTests.cs, line 109</a></figcaption><pre><code>Assert.That(manager.DeleteSlot(0), Is.True);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-194-8'><code class='signature'>public bool HasSave(int slot)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 194</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-194-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-199-8'><code class='signature'>public bool HasSave(int slot)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 199</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-199-8'>Permalink</a></p>
 <p class='comment'>Returns whether a valid slot file exists.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/SaveResumeContractTests.cs#L72'>Stolen &#183; Assets/Tests/Editor/SaveResumeContractTests.cs, line 72</a></figcaption><pre><code>Assert.That(manager.HasSave(0), Is.False, &quot;File existence alone must not enable Continue.&quot;);</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.HasSave(slot);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-202-8'><code class='signature'>public bool TryGetSlotMetadata( int slot, out SaveSlotMetadata metadata, out string error)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 202</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-202-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-207-8'><code class='signature'>public bool TryGetSlotMetadata( int slot, out SaveSlotMetadata metadata, out string error)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 207</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-207-8'>Permalink</a></p>
 <p class='comment'>Reads lightweight slot information without changing gameplay state.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/UI/TitleMenuActions.cs#L47-L48'>Stolen &#183; Assets/Stolen/Scripts/Runtime/UI/TitleMenuActions.cs, lines 47–48</a></figcaption><pre><code>bool available = SaveManager.Instance != null &amp;&amp;
-    SaveManager.Instance.TryGetSlotMetadata(0, out _, out error);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/SavingTests.cs'>Tests/EditMode/SavingTests.cs, lines 97–100</a></figcaption><pre><code>bool found = manager.TryGetSlotMetadata(
+    0,
+    out SaveSlotMetadata metadata,
+    out string error);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-406-8'><code class='signature'>public static IEnumerator RunGuarded( IEnumerator routine, Action&lt;Exception&gt; onException)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 406</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-406-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-521-8'><code class='signature'>public static IEnumerator RunGuarded( IEnumerator routine, Action&lt;Exception&gt; onException)</code><p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Source, line 521</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager-Runtime-Saving-SaveManager-cs-521-8'>Permalink</a></p>
 <p class='comment'>Runs nested restoration/recovery iterators and reports exceptions to the caller.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StolenSaveSession.cs#L327-L329'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StolenSaveSession.cs, lines 327–329</a></figcaption><pre><code>SaveManager.RunGuarded(
-SceneFlowManager.Instance.TransitionToSceneRoutine(new SceneTransitionRequest(&quot;Intro&quot;)),
-exception =&gt; ShowNotice(&quot;Recovery failed. Restart the game to retry Continue. &quot; + exception.Message))</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = SaveManager.RunGuarded(routine, onException);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Saving.SaveParticipantData'><summary><code>SaveParticipantData</code> <span class='source'>QuietStatic.Toolkit.Saving.SaveParticipantData</span></summary><div class='entry'>
@@ -357,7 +361,7 @@ exception =&gt; ShowNotice(&quot;Recovery failed. Restart the game to retry Cont
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Saving.SaveManager.SlotUnityEvent'><summary><code>SlotUnityEvent</code> <span class='source'>QuietStatic.Toolkit.Saving.SaveManager.SlotUnityEvent</span></summary><div class='entry'>
 <code class='signature'>public sealed class SlotUnityEvent : UnityEvent&lt;int&gt;</code>
-<p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Runtime/Saving/SaveManager.cs, line 21</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager.SlotUnityEvent'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Saving/SaveManager.cs'>Runtime/Saving/SaveManager.cs, line 24</a> · <a href='#api-QuietStatic.Toolkit.Saving.SaveManager.SlotUnityEvent'>Permalink</a></p>
 </div></details>
 </section>
   </main>

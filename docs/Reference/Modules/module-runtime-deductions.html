@@ -89,7 +89,7 @@
         new[] { fallback, specific },
         flags),
     Is.SameAs(specific));</code></pre></figure></section>
-<section class='guide' id='guide-runtime-deductions-deductions-readme-md'><h1 id='guide-runtime-deductions-deductions-readme-md-deductions'>Deductions</h1>
+<section class='guide' id='guide-runtime-deductions-readme-md'><h1 id='guide-runtime-deductions-readme-md-deductions'>Deductions</h1>
 <p>The reusable API lives in <code>QuietStatic.Toolkit.Deductions</code>; it has no dependency on a
 specific game's characters, evidence, endings, or scene names.</p>
 <p>Use the existing <code>DialogueTree</code> for questions and choices. Let each choice set one
@@ -107,39 +107,39 @@ binding.</p>
 remain selected. <code>DeductionEvaluator.FindResult</code> can also be called directly for projects
 that provide their own flow or UI. Higher priority wins, and array order breaks ties.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category'><summary><code>Category</code> <span class='source'>QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category</span></summary><div class='entry'>
 <code class='signature'>public sealed class Category</code>
-<p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionCategoryController.cs'>Runtime/Deductions/Deductions/DeductionCategoryController.cs, line 17</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Deductions/DeductionCategoryController.cs'>Runtime/Deductions/DeductionCategoryController.cs, line 17</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category'>Permalink</a></p>
 <p class='comment'>Defines the answer flags that belong to one deduction question.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category-Runtime-Deductions-Deductions-DeductionCategoryController-cs-28-12'><code class='signature'>public string Name { get; }</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionCategoryController.cs'>Source, line 28</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category-Runtime-Deductions-Deductions-DeductionCategoryController-cs-28-12'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category-Runtime-Deductions-DeductionCategoryController-cs-28-12'><code class='signature'>public string Name { get; }</code><p class='source'><a href='../../../Runtime/Deductions/DeductionCategoryController.cs'>Source, line 28</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category-Runtime-Deductions-DeductionCategoryController-cs-28-12'>Permalink</a></p>
 <p class='comment'>Gets the designer-facing category name.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category-Runtime-Deductions-Deductions-DeductionCategoryController-cs-31-12'><code class='signature'>public string[] AnswerFlags { get; }</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionCategoryController.cs'>Source, line 31</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category-Runtime-Deductions-Deductions-DeductionCategoryController-cs-31-12'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category-Runtime-Deductions-DeductionCategoryController-cs-31-12'><code class='signature'>public string[] AnswerFlags { get; }</code><p class='source'><a href='../../../Runtime/Deductions/DeductionCategoryController.cs'>Source, line 31</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController.Category-Runtime-Deductions-DeductionCategoryController-cs-31-12'>Permalink</a></p>
 <p class='comment'>Gets the answer flags in this category.</p>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Deductions.DeductionCategoryController'><summary><code>DeductionCategoryController</code> <span class='source'>QuietStatic.Toolkit.Deductions.DeductionCategoryController</span></summary><div class='entry'>
 <code class='signature'>public sealed class DeductionCategoryController : MonoBehaviour</code>
-<p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionCategoryController.cs'>Runtime/Deductions/Deductions/DeductionCategoryController.cs, line 12</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Deductions/DeductionCategoryController.cs'>Runtime/Deductions/DeductionCategoryController.cs, line 12</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController'>Permalink</a></p>
 <p class='comment'>Keeps each configured deduction category mutually exclusive while continuing to use FlagManager as the authoritative state store.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionCategoryController-Runtime-Deductions-Deductions-DeductionCategoryController-cs-62-8'><code class='signature'>public void SelectAnswer(string answerFlag)</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionCategoryController.cs'>Source, line 62</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController-Runtime-Deductions-Deductions-DeductionCategoryController-cs-62-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionCategoryController-Runtime-Deductions-DeductionCategoryController-cs-62-8'><code class='signature'>public void SelectAnswer(string answerFlag)</code><p class='source'><a href='../../../Runtime/Deductions/DeductionCategoryController.cs'>Source, line 62</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionCategoryController-Runtime-Deductions-DeductionCategoryController-cs-62-8'>Permalink</a></p>
 <p class='comment'>Selects an answer through the existing flag manager. This is useful for buttons or UnityEvents; dialogue choices may continue setting flags directly.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SelectAnswer(answerFlag);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Deductions.DeductionEvaluator'><summary><code>DeductionEvaluator</code> <span class='source'>QuietStatic.Toolkit.Deductions.DeductionEvaluator</span></summary><div class='entry'>
 <code class='signature'>public sealed class DeductionEvaluator : MonoBehaviour</code>
-<p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionEvaluator.cs'>Runtime/Deductions/Deductions/DeductionEvaluator.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Deductions/DeductionEvaluator.cs'>Runtime/Deductions/DeductionEvaluator.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator'>Permalink</a></p>
 <p class='comment'>Selects the highest-priority deduction result matching current flags.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-Deductions-DeductionEvaluator-cs-28-8'><code class='signature'>public DeductionResultDefinition CurrentResult { get; private set; }</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionEvaluator.cs'>Source, line 28</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-Deductions-DeductionEvaluator-cs-28-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-DeductionEvaluator-cs-28-8'><code class='signature'>public DeductionResultDefinition CurrentResult { get; private set; }</code><p class='source'><a href='../../../Runtime/Deductions/DeductionEvaluator.cs'>Source, line 28</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-DeductionEvaluator-cs-28-8'>Permalink</a></p>
 <p class='comment'>Gets the most recently evaluated result.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-Deductions-DeductionEvaluator-cs-31-8'><code class='signature'>public void Evaluate()</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionEvaluator.cs'>Source, line 31</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-Deductions-DeductionEvaluator-cs-31-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-DeductionEvaluator-cs-31-8'><code class='signature'>public void Evaluate()</code><p class='source'><a href='../../../Runtime/Deductions/DeductionEvaluator.cs'>Source, line 31</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-DeductionEvaluator-cs-31-8'>Permalink</a></p>
 <p class='comment'>Evaluates current flags, stores the winner, and invokes result events.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Evaluate();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-Deductions-DeductionEvaluator-cs-46-8'><code class='signature'>public static DeductionResultDefinition FindResult( DeductionResultDefinition[] candidates, FlagManager flagManager = null)</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionEvaluator.cs'>Source, line 46</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-Deductions-DeductionEvaluator-cs-46-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-DeductionEvaluator-cs-46-8'><code class='signature'>public static DeductionResultDefinition FindResult( DeductionResultDefinition[] candidates, FlagManager flagManager = null)</code><p class='source'><a href='../../../Runtime/Deductions/DeductionEvaluator.cs'>Source, line 46</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator-Runtime-Deductions-DeductionEvaluator-cs-46-8'>Permalink</a></p>
 <p class='comment'>Returns the highest-priority matching definition.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DeductionTests.cs'>Tests/EditMode/DeductionTests.cs, lines 70–74</a></figcaption><pre><code>Assert.That(
     DeductionEvaluator.FindResult(
@@ -150,44 +150,44 @@ that provide their own flow or UI. Higher priority wins, and array order breaks 
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition'><summary><code>DeductionResultDefinition</code> <span class='source'>QuietStatic.Toolkit.Deductions.DeductionResultDefinition</span></summary><div class='entry'>
 <code class='signature'>public sealed class DeductionResultDefinition : ScriptableObject</code>
-<p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultDefinition.cs'>Runtime/Deductions/Deductions/DeductionResultDefinition.cs, line 9</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Deductions/DeductionResultDefinition.cs'>Runtime/Deductions/DeductionResultDefinition.cs, line 9</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition'>Permalink</a></p>
 <p class='comment'>Data-driven conclusion selected from the current gameplay flags.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-36-8'><code class='signature'>public string Id { get; }</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultDefinition.cs'>Source, line 36</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-36-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-36-8'><code class='signature'>public string Id { get; }</code><p class='source'><a href='../../../Runtime/Deductions/DeductionResultDefinition.cs'>Source, line 36</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-36-8'>Permalink</a></p>
 <p class='comment'>Gets the stable result identifier.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-39-8'><code class='signature'>public int Priority { get; }</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultDefinition.cs'>Source, line 39</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-39-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-39-8'><code class='signature'>public int Priority { get; }</code><p class='source'><a href='../../../Runtime/Deductions/DeductionResultDefinition.cs'>Source, line 39</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-39-8'>Permalink</a></p>
 <p class='comment'>Gets the result priority.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-42-8'><code class='signature'>public string Title { get; }</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultDefinition.cs'>Source, line 42</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-42-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-42-8'><code class='signature'>public string Title { get; }</code><p class='source'><a href='../../../Runtime/Deductions/DeductionResultDefinition.cs'>Source, line 42</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-42-8'>Permalink</a></p>
 <p class='comment'>Gets the player-facing title.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-45-8'><code class='signature'>public string FlavorText { get; }</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultDefinition.cs'>Source, line 45</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-45-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-45-8'><code class='signature'>public string FlavorText { get; }</code><p class='source'><a href='../../../Runtime/Deductions/DeductionResultDefinition.cs'>Source, line 45</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-45-8'>Permalink</a></p>
 <p class='comment'>Gets the player-facing conclusion.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-48-8'><code class='signature'>public string ReasoningHint { get; }</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultDefinition.cs'>Source, line 48</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-48-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-48-8'><code class='signature'>public string ReasoningHint { get; }</code><p class='source'><a href='../../../Runtime/Deductions/DeductionResultDefinition.cs'>Source, line 48</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-48-8'>Permalink</a></p>
 <p class='comment'>Gets the optional reasoning hint.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-51-8'><code class='signature'>public bool Matches(FlagManager flagManager = null)</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultDefinition.cs'>Source, line 51</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-Deductions-DeductionResultDefinition-cs-51-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-51-8'><code class='signature'>public bool Matches(FlagManager flagManager = null)</code><p class='source'><a href='../../../Runtime/Deductions/DeductionResultDefinition.cs'>Source, line 51</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultDefinition-Runtime-Deductions-DeductionResultDefinition-cs-51-8'>Permalink</a></p>
 <p class='comment'>Returns whether every configured requirement matches current flags.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/DeductionTests.cs'>Tests/EditMode/DeductionTests.cs, line 99</a></figcaption><pre><code>Assert.That(result.Matches(flags), Is.True);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter'><summary><code>DeductionResultPresenter</code> <span class='source'>QuietStatic.Toolkit.Deductions.DeductionResultPresenter</span></summary><div class='entry'>
 <code class='signature'>public sealed class DeductionResultPresenter : MonoBehaviour</code>
-<p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultPresenter.cs'>Runtime/Deductions/Deductions/DeductionResultPresenter.cs, line 9</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Deductions/DeductionResultPresenter.cs'>Runtime/Deductions/DeductionResultPresenter.cs, line 9</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter'>Permalink</a></p>
 <p class='comment'>Presents a deduction result without owning evaluation or ending flow.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter-Runtime-Deductions-Deductions-DeductionResultPresenter-cs-37-8'><code class='signature'>public void Present(DeductionResultDefinition result)</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultPresenter.cs'>Source, line 37</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter-Runtime-Deductions-Deductions-DeductionResultPresenter-cs-37-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter-Runtime-Deductions-DeductionResultPresenter-cs-37-8'><code class='signature'>public void Present(DeductionResultDefinition result)</code><p class='source'><a href='../../../Runtime/Deductions/DeductionResultPresenter.cs'>Source, line 37</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter-Runtime-Deductions-DeductionResultPresenter-cs-37-8'>Permalink</a></p>
 <p class='comment'>Updates the configured UI from a selected result.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Present(result);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter-Runtime-Deductions-Deductions-DeductionResultPresenter-cs-47-8'><code class='signature'>public void Hide()</code><p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionResultPresenter.cs'>Source, line 47</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter-Runtime-Deductions-Deductions-DeductionResultPresenter-cs-47-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter-Runtime-Deductions-DeductionResultPresenter-cs-47-8'><code class='signature'>public void Hide()</code><p class='source'><a href='../../../Runtime/Deductions/DeductionResultPresenter.cs'>Source, line 47</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionResultPresenter-Runtime-Deductions-DeductionResultPresenter-cs-47-8'>Permalink</a></p>
 <p class='comment'>Hides the optional result root.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Hide();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Deductions.DeductionEvaluator.ResultUnityEvent'><summary><code>ResultUnityEvent</code> <span class='source'>QuietStatic.Toolkit.Deductions.DeductionEvaluator.ResultUnityEvent</span></summary><div class='entry'>
 <code class='signature'>public sealed class ResultUnityEvent : UnityEvent&lt;DeductionResultDefinition&gt;</code>
-<p class='source'><a href='../../../Runtime/Deductions/Deductions/DeductionEvaluator.cs'>Runtime/Deductions/Deductions/DeductionEvaluator.cs, line 15</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator.ResultUnityEvent'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Deductions/DeductionEvaluator.cs'>Runtime/Deductions/DeductionEvaluator.cs, line 15</a> · <a href='#api-QuietStatic.Toolkit.Deductions.DeductionEvaluator.ResultUnityEvent'>Permalink</a></p>
 <p class='comment'>UnityEvent carrying the selected deduction result.</p>
 </div></details>
 </section>

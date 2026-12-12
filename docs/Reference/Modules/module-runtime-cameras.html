@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Cameras</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Cameras.CameraController'><code>QuietStatic.Toolkit.Cameras.CameraController</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CameraManager.cs'>Runtime/Managers/CameraManager.cs, line 142</a></figcaption><pre><code>cameraController.SetTarget(newTarget);</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Cameras.CameraController'><code>QuietStatic.Toolkit.Cameras.CameraController</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraManager.cs'>Runtime/Cameras/CameraManager.cs, line 142</a></figcaption><pre><code>cameraController.SetTarget(newTarget);</code></pre></figure></section>
 <section class='guide' id='guide-runtime-cameras-readme-md'><h1 id='guide-runtime-cameras-readme-md-cameras'>Cameras</h1>
 <p>Camera components separate input-driven rotation, focus targets, authored poses, and
 simple orbit behavior.</p>
@@ -99,7 +99,7 @@ Cutscene Camera
 <p>Use the first/third-person rig prefabs as references. Scene sequences should request poses
 or focus through directors/managers rather than directly rewriting a gameplay camera.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Cameras.CameraController'><summary><code>CameraController</code> <span class='source'>QuietStatic.Toolkit.Cameras.CameraController</span></summary><div class='entry'>
 <code class='signature'>public class CameraController : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Runtime/Cameras/CameraController.cs, line 11</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController'>Permalink</a></p>
@@ -112,11 +112,11 @@ or focus through directors/managers rather than directly rewriting a gameplay ca
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-137-8'><code class='signature'>public void SetTarget(Transform newTarget)</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 137</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-137-8'>Permalink</a></p>
 <p class='comment'>Sets the transform this camera follows.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CameraManager.cs'>Runtime/Managers/CameraManager.cs, line 142</a></figcaption><pre><code>cameraController.SetTarget(newTarget);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraManager.cs'>Runtime/Cameras/CameraManager.cs, line 142</a></figcaption><pre><code>cameraController.SetTarget(newTarget);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-145-8'><code class='signature'>public void SetDistance(float newDistance)</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 145</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-145-8'>Permalink</a></p>
 <p class='comment'>Sets the third-person follow distance.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CameraManager.cs'>Runtime/Managers/CameraManager.cs, line 162</a></figcaption><pre><code>cameraController.SetDistance(currentDistance);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraManager.cs'>Runtime/Cameras/CameraManager.cs, line 162</a></figcaption><pre><code>cameraController.SetDistance(currentDistance);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-153-8'><code class='signature'>public void SetFirstPersonAnchor(Transform newAnchor)</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 153</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-153-8'>Permalink</a></p>
 <p class='comment'>Sets the first-person camera anchor.</p>
@@ -128,21 +128,21 @@ or focus through directors/managers rather than directly rewriting a gameplay ca
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-169-8'><code class='signature'>public void SetFirstPersonMode(bool enabled)</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 169</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-169-8'>Permalink</a></p>
 <p class='comment'>Changes between first-person and third-person camera behavior.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CameraManager.cs'>Runtime/Managers/CameraManager.cs, line 264</a></figcaption><pre><code>cameraController.SetFirstPersonMode(enabled);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraManager.cs'>Runtime/Cameras/CameraManager.cs, line 264</a></figcaption><pre><code>cameraController.SetFirstPersonMode(enabled);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-182-8'><code class='signature'>public void SnapToTarget()</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 182</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-182-8'>Permalink</a></p>
 <p class='comment'>Immediately snaps the camera to its current desired position and rotation. Useful after loading a scene, swapping characters, or changing camera mode.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CameraManager.cs'>Runtime/Managers/CameraManager.cs, line 146</a></figcaption><pre><code>cameraController.SnapToTarget();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraManager.cs'>Runtime/Cameras/CameraManager.cs, line 146</a></figcaption><pre><code>cameraController.SnapToTarget();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-220-8'><code class='signature'>public void FaceTarget(Transform focusTarget)</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 220</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-220-8'>Permalink</a></p>
 <p class='comment'>Rotates the camera&#39;s internal yaw and pitch values so it faces a target.</p>
 <p class='comment'><strong>Remarks</strong> This only changes the internal camera angles. The normal camera update continues to handle movement and rotation afterward.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CameraManager.cs'>Runtime/Managers/CameraManager.cs, line 189</a></figcaption><pre><code>cameraController.FaceTarget(focusTarget);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraManager.cs'>Runtime/Cameras/CameraManager.cs, line 189</a></figcaption><pre><code>cameraController.FaceTarget(focusTarget);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-286-8'><code class='signature'>public void SnapFaceTarget(Transform focusTarget)</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 286</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-286-8'>Permalink</a></p>
 <p class='comment'>Immediately turns and positions the camera to face a target.</p>
 <p class='comment'><strong>Remarks</strong> Use this for cutscenes or scripted moments where you do not want third-person rotation smoothing to delay the camera turn.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CameraManager.cs'>Runtime/Managers/CameraManager.cs, line 185</a></figcaption><pre><code>cameraController.SnapFaceTarget(focusTarget);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraManager.cs'>Runtime/Cameras/CameraManager.cs, line 185</a></figcaption><pre><code>cameraController.SnapFaceTarget(focusTarget);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-296-8'><code class='signature'>public void BeginLookConstraint( Transform focusTarget, float horizontalRange, float verticalRange, bool snapImmediately = true)</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 296</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-296-8'>Permalink</a></p>
 <p class='comment'>Faces a target and limits subsequent player look input around that direction. Movement and camera input remain independently controllable.</p>
@@ -159,31 +159,97 @@ or focus through directors/managers rather than directly rewriting a gameplay ca
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-339-8'><code class='signature'>public void SetCameraControlEnabled(bool enabled)</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 339</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-339-8'>Permalink</a></p>
 <p class='comment'>Enables or disables normal camera updating.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraFocusController.cs'>Runtime/Cameras/CameraFocusController.cs, line 83</a></figcaption><pre><code>cameraController.SetCameraControlEnabled(false);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraFocusController.cs'>Runtime/Cameras/CameraFocusController.cs, line 87</a></figcaption><pre><code>cameraController.SetCameraControlEnabled(false);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-348-8'><code class='signature'>public void SyncAnglesFromCurrentRotation()</code><p class='source'><a href='../../../Runtime/Cameras/CameraController.cs'>Source, line 348</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraController-Runtime-Cameras-CameraController-cs-348-8'>Permalink</a></p>
 <p class='comment'>Synchronizes the internal look angles with the camera&#39;s current rotation. Prevents snapping when normal camera control resumes.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraFocusController.cs'>Runtime/Cameras/CameraFocusController.cs, line 102</a></figcaption><pre><code>cameraController.SyncAnglesFromCurrentRotation();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Cameras/CameraFocusController.cs'>Runtime/Cameras/CameraFocusController.cs, line 107</a></figcaption><pre><code>cameraController.SyncAnglesFromCurrentRotation();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Cameras.CameraFocusController'><summary><code>CameraFocusController</code> <span class='source'>QuietStatic.Toolkit.Cameras.CameraFocusController</span></summary><div class='entry'>
 <code class='signature'>public class CameraFocusController : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Cameras/CameraFocusController.cs'>Runtime/Cameras/CameraFocusController.cs, line 9</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraFocusController'>Permalink</a></p>
 <p class='comment'>Temporarily takes control of the camera and smoothly rotates it toward a world-space target.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-27-8'><code class='signature'>public bool IsFocusing { get; }</code><p class='source'><a href='../../../Runtime/Cameras/CameraFocusController.cs'>Source, line 27</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-27-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-28-8'><code class='signature'>public bool IsFocusing { get; }</code><p class='source'><a href='../../../Runtime/Cameras/CameraFocusController.cs'>Source, line 28</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-28-8'>Permalink</a></p>
 <p class='comment'>Gets whether scripted focus currently owns the camera.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-71-8'><code class='signature'>public void BeginFocus(Transform newFocusTarget)</code><p class='source'><a href='../../../Runtime/Cameras/CameraFocusController.cs'>Source, line 71</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-71-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-72-8'><code class='signature'>public void BeginFocus(Transform newFocusTarget)</code><p class='source'><a href='../../../Runtime/Cameras/CameraFocusController.cs'>Source, line 72</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-72-8'>Permalink</a></p>
 <p class='comment'>Begins smoothly focusing the camera on a target.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CameraManager.cs'>Runtime/Managers/CameraManager.cs, line 278</a></figcaption><pre><code>focusController.BeginFocus(focusTarget);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueRunnerIntegrationTests.cs'>Tests/PlayMode/DialogueRunnerIntegrationTests.cs, line 376</a></figcaption><pre><code>focus.BeginFocus(target);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-90-8'><code class='signature'>public void EndFocus()</code><p class='source'><a href='../../../Runtime/Cameras/CameraFocusController.cs'>Source, line 90</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-90-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-94-8'><code class='signature'>public void EndFocus()</code><p class='source'><a href='../../../Runtime/Cameras/CameraFocusController.cs'>Source, line 94</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-94-8'>Permalink</a></p>
 <p class='comment'>Stops scripted focus and returns control to the normal camera.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Managers/CameraManager.cs'>Runtime/Managers/CameraManager.cs, line 291</a></figcaption><pre><code>focusController.EndFocus();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueRunnerIntegrationTests.cs'>Tests/PlayMode/DialogueRunnerIntegrationTests.cs, line 379</a></figcaption><pre><code>focus.EndFocus();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-110-8'><code class='signature'>public void SnapToFocus()</code><p class='source'><a href='../../../Runtime/Cameras/CameraFocusController.cs'>Source, line 110</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-110-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-120-8'><code class='signature'>public void SnapToFocus()</code><p class='source'><a href='../../../Runtime/Cameras/CameraFocusController.cs'>Source, line 120</a> · <a href='#api-QuietStatic.Toolkit.Cameras.CameraFocusController-Runtime-Cameras-CameraFocusController-cs-120-8'>Permalink</a></p>
 <p class='comment'>Immediately faces the current focus target.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SnapToFocus();</code></pre></figure>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.CameraManager'><summary><code>CameraManager</code> <span class='source'>QuietStatic.CameraManager</span></summary><div class='entry'>
+<code class='signature'>public class CameraManager : ToolkitSingleton&lt;CameraManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Runtime/Cameras/CameraManager.cs, line 16</a> · <a href='#api-QuietStatic.CameraManager'>Permalink</a></p>
+<p class='comment'>Global helper for controlling the active CameraController.</p>
+<p class='comment'><strong>Remarks</strong> This class intentionally does not know about characters, dialogue, cutscenes, or any specific gameplay system. Other systems can call its public methods to change camera focus, temporarily override its target, or restore the previous camera state.</p>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-51-8'><code class='signature'>public CameraController Controller { get; }</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 51</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-51-8'>Permalink</a></p>
+<p class='comment'>Gets the controlled camera controller.</p>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-56-8'><code class='signature'>public Transform ActiveTarget { get; }</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 56</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-56-8'>Permalink</a></p>
+<p class='comment'>Gets the currently tracked follow target.</p>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-101-8'><code class='signature'>public void EnableMainCamera()</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 101</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-101-8'>Permalink</a></p>
+<p class='comment'>Enables the Unity Camera component used for rendering gameplay.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.EnableMainCamera();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-114-8'><code class='signature'>public void DisableMainCamera()</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 114</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-114-8'>Permalink</a></p>
+<p class='comment'>Disables the Unity Camera component used for rendering gameplay.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.DisableMainCamera();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-131-8'><code class='signature'>public void SetCameraTarget( Transform newTarget, bool snapImmediately = false )</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 131</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-131-8'>Permalink</a></p>
+<p class='comment'>Changes the transform followed by the active camera.</p>
+<p class='comment'><strong>newTarget</strong> Transform the camera should follow.</p>
+<p class='comment'><strong>snapImmediately</strong> Whether the camera should immediately move to its new desired pose.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetCameraTarget(newTarget, snapImmediately);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-154-8'><code class='signature'>public void SetCameraDistance(float newDistance)</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 154</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-154-8'>Permalink</a></p>
+<p class='comment'>Changes the camera follow distance.</p>
+<p class='comment'><strong>newDistance</strong> New desired camera distance.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetCameraDistance(newDistance);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-173-8'><code class='signature'>public void FaceTarget( Transform focusTarget, bool snapImmediately = false )</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 173</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-173-8'>Permalink</a></p>
+<p class='comment'>Rotates the camera toward a world-space focus target while keeping its current follow target unchanged.</p>
+<p class='comment'><strong>focusTarget</strong> Transform the camera should look toward.</p>
+<p class='comment'><strong>snapImmediately</strong> Whether the camera should immediately rotate to face the target.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.FaceTarget(focusTarget, snapImmediately);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-196-8'><code class='signature'>public void SaveCurrentCameraState()</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 196</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-196-8'>Permalink</a></p>
+<p class='comment'>Saves the current camera state so it can later be restored with RestoreSavedCameraState.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SaveCurrentCameraState();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-214-8'><code class='signature'>public void EnterFocusMode( Transform focusTarget, float focusDistance = -1f, bool snapImmediately = false )</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 214</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-214-8'>Permalink</a></p>
+<p class='comment'>Saves the current camera state, optionally changes its distance, and rotates it toward a target.</p>
+<p class='comment'><strong>focusTarget</strong> Transform the camera should face.</p>
+<p class='comment'><strong>focusDistance</strong> Distance to use during this focus mode. Pass a negative value to leave the current distance unchanged.</p>
+<p class='comment'><strong>snapImmediately</strong> Whether the camera should immediately turn toward the focus target.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.EnterFocusMode(focusTarget, focusDistance, snapImmediately);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-236-8'><code class='signature'>public void RestoreSavedCameraState(bool snapImmediately = false)</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 236</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-236-8'>Permalink</a></p>
+<p class='comment'>Restores the target and distance saved before entering focus mode.</p>
+<p class='comment'><strong>snapImmediately</strong> Whether the camera should immediately move to the restored pose.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.RestoreSavedCameraState(snapImmediately);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-257-8'><code class='signature'>public void SetFirstPersonMode(bool enabled)</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 257</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-257-8'>Permalink</a></p>
+<p class='comment'>Changes whether the managed controller uses first-person behavior.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.SetFirstPersonMode(enabled);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-269-8'><code class='signature'>public void BeginFocus(Transform focusTarget)</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 269</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-269-8'>Permalink</a></p>
+<p class='comment'>Delegates scripted camera focus to the managed focus controller.</p>
+<p class='comment'><strong>focusTarget</strong> World transform the camera should face.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/DialogueRunnerIntegrationTests.cs'>Tests/PlayMode/DialogueRunnerIntegrationTests.cs, line 387</a></figcaption><pre><code>camera.BeginFocus(target);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-288-8'><code class='signature'>public void EndFocus()</code><p class='source'><a href='../../../Runtime/Cameras/CameraManager.cs'>Source, line 288</a> · <a href='#api-QuietStatic.CameraManager-Runtime-Cameras-CameraManager-cs-288-8'>Permalink</a></p>
+<p class='comment'>Ends scripted focus and restores normal camera control.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.EndFocus();</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.CameraTools.CameraPoseDirector'><summary><code>CameraPoseDirector</code> <span class='source'>QuietStatic.Toolkit.CameraTools.CameraPoseDirector</span></summary><div class='entry'>

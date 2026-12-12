@@ -170,6 +170,9 @@ namespace QuietStatic.Tests.EditMode
                 systems);
             StringAssert.Contains("InputSystemUIInputModule", systems);
             StringAssert.Contains("Sample complete", systems);
+            string uiMaterial = "guid: " + ReadGuid(Path.Combine(data, "Sample UI.mat"));
+            StringAssert.Contains(uiMaterial, systems);
+            StringAssert.Contains(uiMaterial, content);
             StringAssert.DoesNotContain(
                 "m_LocalScale: {x: 0, y: 0, z: 0}",
                 systems);

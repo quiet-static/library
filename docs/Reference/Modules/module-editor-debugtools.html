@@ -84,13 +84,13 @@
   <main>
 <h1>Editor / DebugTools</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>During Play Mode, open <strong>Tools → Quiet Static → Debug Dashboard</strong> to inspect the current session. The menu command is defined in <a href="../../../Editor/DebugTools/DebugToolsMenu.cs">DebugToolsMenu.cs</a>, line 27.</p></section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section id='example'><h2>Usage example</h2><p>In Edit Mode, choose <strong>Quiet Static → Debugging → Create Debug Dashboard</strong>. Enter Play Mode to inspect the current session. See <a href="../../../Editor/DebugTools/DebugToolsMenu.cs">DebugToolsMenu.cs</a> for the menu commands.</p></section>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.DebugTools.Editor.DebugToolsMenu'><summary><code>DebugToolsMenu</code> <span class='source'>QuietStatic.Toolkit.DebugTools.Editor.DebugToolsMenu</span></summary><div class='entry'>
 <code class='signature'>public static class DebugToolsMenu</code>
 <p class='source'><a href='../../../Editor/DebugTools/DebugToolsMenu.cs'>Editor/DebugTools/DebugToolsMenu.cs, line 18</a> · <a href='#api-QuietStatic.Toolkit.DebugTools.Editor.DebugToolsMenu'>Permalink</a></p>
 <p class='comment'>Provides Unity menu shortcuts for adding debug tooling components to a scene.</p>
-<p class='comment'><strong>Remarks</strong> Each helper is exposed both in the project Tools menu and in the GameObject creation menu. Creation is registered with Unity&#39;s Undo system, so a user can undo the entire new object in one step. GameObjectUtility.SetParentAndAlign(GameObject, GameObject) also gives context-menu creations the selected parent and the same alignment behavior as native Unity GameObject commands.</p>
+<p class='comment'><strong>Remarks</strong> The dashboard is available from the Quiet Static menu and the GameObject creation menu. Creation is registered with Unity&#39;s Undo system, so a user can undo the entire new object in one step. GameObjectUtility.SetParentAndAlign(GameObject, GameObject) also gives context-menu creations the selected parent and the same alignment behavior as native Unity GameObject commands.</p>
 </div></details>
 </section>
   </main>

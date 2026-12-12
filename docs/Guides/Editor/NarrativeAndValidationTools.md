@@ -6,7 +6,7 @@ content during validation.
 
 ## Narrative validation
 
-Open **Tools > Quiet Static > Validate Project**, then select **Problems**.
+Open **Quiet Static > Validation > Validate Project**, then select **Problems**.
 
 The scan checks:
 
@@ -30,7 +30,7 @@ code-generated IDs cannot be discovered.
 
 ## Content Workspace
 
-Open **Tools > Quiet Static > Workspace**. The navigation groups views by task.
+Open **Quiet Static > Authoring > Workspace**. The navigation groups views by task.
 
 | Menu | Views |
 | --- | --- |
@@ -115,7 +115,7 @@ to the same Animator. Expand the component on a row for individual edits.
 
 ## Prop Management
 
-Open **Tools > Quiet Static > Prop Management**. It is also available from the
+Open **Quiet Static > Authoring > Props > Prop Management**. It is also available from the
 Workspace's **Scene Tools** menu.
 
 1. In **Assets**, choose a **Search Folder** or enter a **Folder Path** under
@@ -158,7 +158,7 @@ Undo removes the scene instance and keeps the variant available for reuse.
 
 ### Prop Placement Mode
 
-Enable **Tools > Quiet Static > Prop Placement Mode**, or start from an asset
+Enable **Quiet Static > Authoring > Props > Prop Placement Mode**, or start from an asset
 in **Prop Management > Assets**. Select a prefab or model and hover over a
 surface. Each click places a linked instance and leaves the preview ready for the
 next placement. Undo removes one placement at a time. Drag the panel's title bar
@@ -178,11 +178,34 @@ to move it within the Scene view.
 
 ### Prop Selection Mode
 
-Enable **Tools > Quiet Static > Prop Selection Mode** and hover over props to
+Enable **Quiet Static > Authoring > Props > Prop Selection Mode** and hover over props to
 outline the current target. Press **Page Down** or **Page Up** to cycle through
 objects under the cursor, then click to select the outlined target. Press right
 bracket `]` to grow the selection and left bracket `[` to shrink it in 1.1× steps
 with Undo. Drag the panel's title bar to move it. Press **Esc** to exit.
+
+## Shader & Materials
+
+Open **Quiet Static > Utilities > Shader & Materials**. Choose **Active Scene** to
+find materials used by the active scene, or **Entire Project** to browse project
+materials. Search by material name or asset path, or filter by shader. Select
+materials individually or use **Select Filtered** to select all matches. You can
+keep your selection while switching shader filters to build a mixed-shader batch.
+
+- Choose a replacement shader and apply it to the selected editable materials.
+  The replacement shares one Undo step. Material edits apply wherever the assets
+  are used, including outside the active scene.
+- Use the material inspector to edit properties such as colors, textures, and
+  shader settings. Unity can edit the properties of selected materials together
+  when they share a shader. For a mixed-shader selection, you can set compatible
+  numeric properties such as Color Depth across the selected materials. Editable
+  materials are standalone project assets.
+- To unpack embedded textures from supported sources, select their materials,
+  choose an output folder under `Assets`, and use **Unpack Textures**. The
+  unpacked textures are standalone assets in the chosen folder.
+- To make embedded model materials editable, select their rows or select the
+  imported model assets in the Project window. Use **Extract Embedded Materials…**
+  to queue those models and review the extraction in the existing extractor.
 
 ## Clutter Interactables
 
@@ -237,8 +260,8 @@ paths are recorded so importing the edited JSON updates the same assets and pres
 ## Narrative authoring migration
 
 Export selected flags, objectives, readables, and dialogue trees using the matching
-**Assets > Quiet Static > Export JSON** commands. The Dialogue Workspace and contextual
-Flags/Objectives tab actions also expose **Export JSON**. Dialogue export preserves both its linear fallback and
+**Assets > Quiet Static > Export JSON** commands. The Dialogue Workspace exposes **JSON > Export JSON for In-place Migration…**. The contextual
+Flags and Objectives tab actions also expose **Export JSON**. Dialogue export preserves both its linear fallback and
 conditional choices; missing legacy node IDs receive deterministic authoring IDs without
 changing the source asset.
 
@@ -289,15 +312,33 @@ Choose **End Dialogue** to finish the conversation, and use **Next Node / Fallba
 for the path taken when no choice is available. In the graph you can also connect outputs
 to a node's **In** port. **Path Preview** accepts simulated flags and typed values and
 shows which choices are available without modifying runtime state. Generated JSON trees
-are read-only. Use **Editable Copy** to create a detached local asset.
+support node browsing and path preview. Use **Editable Copy** to author a separate native tree.
 
-The Browse tab replaces the former standalone Dialogue Browser. It searches all dialogue
-assets by text, speaker, and flags, filters validation issues, and reports references without
-adding another nested tool window.
+The graph and Browse tab share validation for missing or duplicate IDs, unreachable
+nodes, invalid targets, malformed choice conditions, and unknown IDs in flag effects
+and conditions. Flag ID checks use the project's `FlagDatabase` assets when any are available.
+
+The **JSON** menu works from Unity with files on disk. **Import Dialogue JSON…**
+opens a version-one file from any folder and selects the resulting `DialogueTree`.
+The default destination is `Assets/Generated/Dialogue/<treeId>.asset`. Imports with
+an explicit `unityAssetPath` update that destination in place. Use **Reimport Source**
+to update the selected generated tree from its recorded source path while retaining
+its asset GUID. If the source is missing, locate it before reimporting. If the source
+names a different Unity asset, update its `unityAssetPath` before reimporting.
+
+Use **Export Portable JSON…** for exchange with another project or tool. Use **Export JSON
+for In-place Migration…** to include the saved Unity asset path. The exported JSON
+preserves ordered nodes and choices, speakers, lines, presentation tags, flags,
+Boolean requirements, typed comparisons, and linear fallback. Project-specific
+scene cues, UnityEvents, and visual layout stay in their owning assets. The Unity
+workspace creates and edits native `DialogueTree` assets without an external application.
+
+The **Browse** tab searches all dialogue assets by text, speaker, and flags. It can
+filter to assets with validation issues and shows their reference counts.
 
 ## Scene setup validation
 
-Open **Tools > Quiet Static > Validate Project**, then select **Problems**.
+Open **Quiet Static > Validation > Validate Project**, then select **Problems**.
 
 The scan checks missing scripts, duplicate Quiet Static manager types, AudioListener
 count, EventSystem presence, game-state database duplicates and references, required

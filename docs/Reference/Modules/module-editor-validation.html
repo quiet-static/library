@@ -84,8 +84,10 @@
   <main>
 <h1>Editor / Validation</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidationBatch'><code>QuietStatic.Toolkit.Editor.Validation.ArchitectureValidationBatch</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Editor/StolenPolishVerification.cs#L106'>Stolen &#183; Assets/Stolen/Scripts/Editor/StolenPolishVerification.cs, line 106</a></figcaption><pre><code>var issues = ArchitectureValidationBatch.ScanAllBuildInputs();</code></pre></figure></section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Editor.Validation.ArchitectureBuildPreflight'><code>QuietStatic.Toolkit.Editor.Validation.ArchitectureBuildPreflight</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ArchitectureBuildPreflightTests.cs'>Tests/EditMode/ArchitectureBuildPreflightTests.cs, lines 17–19</a></figcaption><pre><code>var result = ArchitectureBuildPreflight.EvaluateForBuild(
+    new[] { issue },
+    development: true);</code></pre></figure></section>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Validation.ArchitectureBuildPreflight'><summary><code>ArchitectureBuildPreflight</code> <span class='source'>QuietStatic.Toolkit.Editor.Validation.ArchitectureBuildPreflight</span></summary><div class='entry'>
 <code class='signature'>public sealed class ArchitectureBuildPreflight : IPreprocessBuildWithReport</code>
 <p class='source'><a href='../../../Editor/Validation/ArchitectureBuildPreflight.cs'>Editor/Validation/ArchitectureBuildPreflight.cs, line 9</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ArchitectureBuildPreflight'>Permalink</a></p>
@@ -134,12 +136,12 @@
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidation-Editor-Validation-ArchitectureValidation-cs-40-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; ScanOpenScenes( IEnumerable&lt;Component&gt; components)</code><p class='source'><a href='../../../Editor/Validation/ArchitectureValidation.cs'>Source, line 40</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidation-Editor-Validation-ArchitectureValidation-cs-40-8'>Permalink</a></p>
 <p class='comment'>Scans architecture rules that apply to currently loaded scenes.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ArchitectureValidationTests.cs'>Tests/EditMode/ArchitectureValidationTests.cs, lines 92–93</a></figcaption><pre><code>IReadOnlyList&lt;ValidationIssue&gt; issues =
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ArchitectureValidationTests.cs'>Tests/EditMode/ArchitectureValidationTests.cs, lines 107–108</a></figcaption><pre><code>IReadOnlyList&lt;ValidationIssue&gt; issues =
     ArchitectureValidation.ScanOpenScenes(new Component[] { fixture });</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidation-Editor-Validation-ArchitectureValidation-cs-52-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; ScanProjectConfiguration()</code><p class='source'><a href='../../../Editor/Validation/ArchitectureValidation.cs'>Source, line 52</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidation-Editor-Validation-ArchitectureValidation-cs-52-8'>Permalink</a></p>
 <p class='comment'>Scans project files and build configuration without modifying them.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Editor/Tooling/ContentWorkspaceCatalogTabs.cs'>Editor/Tooling/ContentWorkspaceCatalogTabs.cs, line 396</a></figcaption><pre><code>ArchitectureValidation.ScanProjectConfiguration()</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Tooling/ContentWorkspaceCatalogTabs.cs'>Editor/Tooling/ContentWorkspaceCatalogTabs.cs, line 436</a></figcaption><pre><code>ArchitectureValidation.ScanProjectConfiguration()</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidation-Editor-Validation-ArchitectureValidation-cs-89-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; ValidatePackageManifestText( string manifest, string assetPath = &quot;Packages/manifest.json&quot;)</code><p class='source'><a href='../../../Editor/Validation/ArchitectureValidation.cs'>Source, line 89</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidation-Editor-Validation-ArchitectureValidation-cs-89-8'>Permalink</a></p>
 <p class='comment'>Validates local package paths in a manifest supplied by tests or tools.</p>
@@ -147,7 +149,7 @@
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidation-Editor-Validation-ArchitectureValidation-cs-99-8'><code class='signature'>public static int GetExitCode(IEnumerable&lt;ValidationIssue&gt; issues)</code><p class='source'><a href='../../../Editor/Validation/ArchitectureValidation.cs'>Source, line 99</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidation-Editor-Validation-ArchitectureValidation-cs-99-8'>Permalink</a></p>
 <p class='comment'>Returns the process exit code for a set of issues.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ArchitectureValidationTests.cs'>Tests/EditMode/ArchitectureValidationTests.cs, lines 809–813</a></figcaption><pre><code>Assert.That(ArchitectureValidation.GetExitCode(new[]
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ArchitectureValidationTests.cs'>Tests/EditMode/ArchitectureValidationTests.cs, lines 824–828</a></figcaption><pre><code>Assert.That(ArchitectureValidation.GetExitCode(new[]
 {
     new ValidationIssue(ValidationSeverity.Info, &quot;Test&quot;, &quot;Info&quot;),
     new ValidationIssue(ValidationSeverity.Warning, &quot;Test&quot;, &quot;Warning&quot;)
@@ -168,7 +170,9 @@
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidationBatch-Editor-Validation-ArchitectureValidationBatch-cs-83-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; ScanAllBuildInputs()</code><p class='source'><a href='../../../Editor/Validation/ArchitectureValidationBatch.cs'>Source, line 83</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidationBatch-Editor-Validation-ArchitectureValidationBatch-cs-83-8'>Permalink</a></p>
 <p class='comment'>Returns the shared deterministic issue set used by batch mode and builds.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Editor/StolenPolishVerification.cs#L106'>Stolen &#183; Assets/Stolen/Scripts/Editor/StolenPolishVerification.cs, line 106</a></figcaption><pre><code>var issues = ArchitectureValidationBatch.ScanAllBuildInputs();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Validation/ArchitectureBuildPreflight.cs'>Editor/Validation/ArchitectureBuildPreflight.cs, lines 16–18</a></figcaption><pre><code>IReadOnlyList&lt;ValidationIssue&gt; issues = EvaluateForBuild(
+    ArchitectureValidationBatch.ScanAllBuildInputs(),
+    development);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Validation.ArchitectureValidationWindow'><summary><code>ArchitectureValidationWindow</code> <span class='source'>QuietStatic.Toolkit.Editor.Validation.ArchitectureValidationWindow</span></summary><div class='entry'>
@@ -289,20 +293,25 @@
 <code class='signature'>public static class NarrativeSynchronization</code>
 <p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Editor/Validation/NarrativeSynchronization.cs, line 12</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization'>Permalink</a></p>
 <p class='comment'>Read-only semantic synchronization checks for authoring and generated JSON.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-14-8'><code class='signature'>public const string MissingAuthoringSourceCode = &quot;QS1101&quot;</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 14</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-14-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-18-8'><code class='signature'>public const string MissingAuthoringSourceCode = &quot;QS1101&quot;</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 18</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-18-8'>Permalink</a></p>
+<p class='comment'>Diagnostic emitted when a generated source has no authoring counterpart.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-15-8'><code class='signature'>public const string StaleGeneratedSourceCode = &quot;QS1102&quot;</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 15</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-15-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-20-8'><code class='signature'>public const string StaleGeneratedSourceCode = &quot;QS1102&quot;</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 20</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-20-8'>Permalink</a></p>
+<p class='comment'>Diagnostic emitted when the two copies have different content.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-16-8'><code class='signature'>public const string MissingGeneratedSourceCode = &quot;QS1103&quot;</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 16</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-16-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-22-8'><code class='signature'>public const string MissingGeneratedSourceCode = &quot;QS1103&quot;</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 22</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-22-8'>Permalink</a></p>
+<p class='comment'>Diagnostic emitted when an authoring source is absent from the generated manifest.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-17-8'><code class='signature'>public const string OrphanGeneratedSourceCode = &quot;QS1104&quot;</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 17</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-17-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-24-8'><code class='signature'>public const string OrphanGeneratedSourceCode = &quot;QS1104&quot;</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 24</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-24-8'>Permalink</a></p>
+<p class='comment'>Diagnostic emitted when the generated folder has an undeclared source.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-19-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; ScanProject()</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 19</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-19-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='../../../Editor/Tooling/ContentWorkspaceCatalogTabs.cs'>Editor/Tooling/ContentWorkspaceCatalogTabs.cs, line 394</a></figcaption><pre><code>NarrativeSynchronization.ScanProject()</code></pre></figure>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-27-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; ScanProject()</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 27</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-27-8'>Permalink</a></p>
+<p class='comment'>Checks the configured source mirror. Projects without mirror settings skip this check.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Tooling/ContentWorkspaceCatalogTabs.cs'>Editor/Tooling/ContentWorkspaceCatalogTabs.cs, line 434</a></figcaption><pre><code>NarrativeSynchronization.ScanProject()</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-83-8'><code class='signature'>public static bool SemanticJsonEquals(string left, string right)</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 83</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-83-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-121-8'><code class='signature'>public static bool SemanticJsonEquals(string left, string right)</code><p class='source'><a href='../../../Editor/Validation/NarrativeSynchronization.cs'>Source, line 121</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.NarrativeSynchronization-Editor-Validation-NarrativeSynchronization-cs-121-8'>Permalink</a></p>
 <p class='comment'>Compares JSON while ignoring whitespace outside quoted strings.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NarrativeSynchronizationTests.cs'>Tests/EditMode/NarrativeSynchronizationTests.cs, lines 11–15</a></figcaption><pre><code>Assert.That(
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/NarrativeSynchronizationTests.cs'>Tests/EditMode/NarrativeSynchronizationTests.cs, lines 62–66</a></figcaption><pre><code>Assert.That(
     NarrativeSynchronization.SemanticJsonEquals(
         &quot;{\n  \&quot;id\&quot;: \&quot;a b\&quot;, \&quot;value\&quot;: 2\n}&quot;,
         &quot;{\&quot;id\&quot;:\&quot;a b\&quot;,\&quot;value\&quot;:2}&quot;),
@@ -363,14 +372,14 @@
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-65-8'><code class='signature'>public const string DuplicateSaveParticipantIdCode = &quot;QS1301&quot;</code><p class='source'><a href='../../../Editor/Validation/ToolkitValidation.cs'>Source, line 65</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-65-8'>Permalink</a></p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-67-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; ScanNarrative()</code><p class='source'><a href='../../../Editor/Validation/ToolkitValidation.cs'>Source, line 67</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-67-8'>Permalink</a></p>
-<figure class='example'><figcaption>Usage in <a href='../../../Editor/Tooling/ContentWorkspaceCatalogTabs.cs'>Editor/Tooling/ContentWorkspaceCatalogTabs.cs, line 393</a></figcaption><pre><code>ToolkitValidation.ScanNarrative()</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Editor/Tooling/ContentWorkspaceCatalogTabs.cs'>Editor/Tooling/ContentWorkspaceCatalogTabs.cs, line 433</a></figcaption><pre><code>ToolkitValidation.ScanNarrative()</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-117-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; ScanOpenScenes()</code><p class='source'><a href='../../../Editor/Validation/ToolkitValidation.cs'>Source, line 117</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-117-8'>Permalink</a></p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ToolkitSpawnValidationTests.cs'>Tests/EditMode/ToolkitSpawnValidationTests.cs, line 89</a></figcaption><pre><code>ToolkitValidation.ScanOpenScenes()</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-199-8'><code class='signature'>public static void ValidateSaveParticipants( IEnumerable&lt;Component&gt; components, ICollection&lt;ValidationIssue&gt; issues)</code><p class='source'><a href='../../../Editor/Validation/ToolkitValidation.cs'>Source, line 199</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-199-8'>Permalink</a></p>
 <p class='comment'>Validates stable identities used to match saved participant payloads.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ArchitectureValidationTests.cs'>Tests/EditMode/ArchitectureValidationTests.cs, lines 280–282</a></figcaption><pre><code>ToolkitValidation.ValidateSaveParticipants(
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ArchitectureValidationTests.cs'>Tests/EditMode/ArchitectureValidationTests.cs, lines 295–297</a></figcaption><pre><code>ToolkitValidation.ValidateSaveParticipants(
     new Component[] { empty, first, second },
     issues);</code></pre></figure>
 </div>
@@ -388,7 +397,7 @@
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-550-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; FindFlagReferences(string flagId)</code><p class='source'><a href='../../../Editor/Validation/ToolkitValidation.cs'>Source, line 550</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ToolkitValidation-Editor-Validation-ToolkitValidation-cs-550-8'>Permalink</a></p>
 <p class='comment'>Finds serialized project and open-scene fields likely to store a flag ID.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Editor/Tooling/ContentWorkspaceCatalogTabs.cs'>Editor/Tooling/ContentWorkspaceCatalogTabs.cs, line 235</a></figcaption><pre><code>ToolkitValidation.FindFlagReferences(flag.id)</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = ToolkitValidation.FindFlagReferences(flagId);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Validation.ValidationIssue'><summary><code>ValidationIssue</code> <span class='source'>QuietStatic.Toolkit.Editor.Validation.ValidationIssue</span></summary><div class='entry'>
@@ -426,7 +435,7 @@
 <p class='comment'>Provides one deterministic order for validation UI, tests, and batch output.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Editor.Validation.ValidationIssueOrdering-Editor-Validation-ValidationIssueOrdering-cs-11-8'><code class='signature'>public static IReadOnlyList&lt;ValidationIssue&gt; Sort( IEnumerable&lt;ValidationIssue&gt; issues)</code><p class='source'><a href='../../../Editor/Validation/ValidationIssueOrdering.cs'>Source, line 11</a> · <a href='#api-QuietStatic.Toolkit.Editor.Validation.ValidationIssueOrdering-Editor-Validation-ValidationIssueOrdering-cs-11-8'>Permalink</a></p>
 <p class='comment'>Returns a stable, materialized ordering without modifying the input.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ArchitectureValidationTests.cs'>Tests/EditMode/ArchitectureValidationTests.cs, line 800</a></figcaption><pre><code>IReadOnlyList&lt;ValidationIssue&gt; sorted = ValidationIssueOrdering.Sort(issues);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/ArchitectureValidationTests.cs'>Tests/EditMode/ArchitectureValidationTests.cs, line 815</a></figcaption><pre><code>IReadOnlyList&lt;ValidationIssue&gt; sorted = ValidationIssueOrdering.Sort(issues);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Editor.Validation.ValidationSeverity'><summary><code>ValidationSeverity</code> <span class='source'>QuietStatic.Toolkit.Editor.Validation.ValidationSeverity</span></summary><div class='entry'>

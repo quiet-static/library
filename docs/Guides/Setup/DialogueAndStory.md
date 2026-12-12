@@ -10,18 +10,17 @@
 4. Put `DialogueManager` and `DialogueUIManager` in the systems/UI scenes.
 5. Start dialogue from a `DialogueEventPlayer`, NPC behavior, or interaction event.
 
-Use **Tools > Quiet Static > Workspace**, then **Story > Dialogue** for inline node editing or
+Use **Quiet Static > Authoring > Workspace**, then **Story > Dialogue** for inline node editing or
 **Open Graph** for visual connections and Path Preview. Generated trees can be updated
 through JSON or detached with **Editable Copy**. See the
 [Dialogue Workspace guide](../Editor/NarrativeAndValidationTools.md#dialogue-workspace).
 
 ## Importing one authored dialogue
 
-Save the JSON in the Narrative Authorer, then open **Tools > Quiet Static >
-Workspace** in Unity and choose **Narrative JSON > Import Single Dialogue…**. Select the saved JSON
-directly, including a file in `Authoring/Narrative` outside `Assets`. You can also
-use **Tools > Quiet Static > Importers > Import Dialogue JSON...**. No batch
-manifest or export step is required for this single-dialogue operation.
+In the Dialogue graph, open **JSON > Import Dialogue JSON…** and choose a versioned
+dialogue JSON file. Unity can read files outside `Assets`. The same importer is
+available from **Quiet Static > Utilities > Import Dialogue JSON...** and the
+Workspace's **Narrative JSON > Import Single Dialogue…** command.
 
 The importer uses `unityAssetPath` from the JSON when present. Otherwise it writes
 `Assets/Generated/Dialogue/<treeId>.asset`. Reimporting to the same target updates
@@ -39,8 +38,7 @@ Dialogue**. Authoring source remains the place to edit generated dialogue text.
 
 ## Selecting NPC conversations by story state
 
-To find and edit existing scene selectors together, open **Tools > Quiet Static >
-Workspace**, then choose **Story > Dialogue Resolvers**. Choose one loaded scene or all loaded scenes;
+To find and edit existing scene selectors together, open **Quiet Static > Authoring > Workspace**, then choose **Story > Dialogue Resolvers**. Choose one loaded scene or all loaded scenes;
 inactive objects are included. The workspace search matches hierarchy paths, rule
 labels, and assigned tree names. Expand each resolver to edit its ordered rules,
 flag conditions, and fallback directly, or use **Select** to locate its GameObject.

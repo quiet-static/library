@@ -84,7 +84,7 @@
   <main>
 <h1>Runtime / Interactions</h1>
 <p><a href="../../index.html">All modules</a> · <a href="#api">Public API</a></p>
-<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable'><code>QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable</code></a>.</p><figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/HouseDinnerInteractionPlayModeTests.cs#L84'>Stolen &#183; Assets/Tests/PlayMode/HouseDinnerInteractionPlayModeTests.cs, line 84</a></figcaption><pre><code>Assert.That(microwave.TryActivate(), Is.False);</code></pre></figure></section>
+<section id='example'><h2>Usage example</h2><p>Example for <a href='#api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable'><code>QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable</code></a>.</p><figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InteractorTargetSelectionTests.cs'>Tests/EditMode/InteractorTargetSelectionTests.cs, line 127</a></figcaption><pre><code>Assert.That(progressInteraction.TryActivate(), Is.True);</code></pre></figure></section>
 <section class='guide' id='guide-runtime-interactions-readme-md'><h1 id='guide-runtime-interactions-readme-md-interactions'>Interactions</h1>
 <p>See <a href='../guides.html#guide-docs-guides-runtime-cinematicsandreadablessetup-md'><code>CinematicsAndReadablesSetup.md</code></a>
 for the complete readable-item overlay recipe and example generator.</p>
@@ -118,7 +118,7 @@ prompt, progress-meter, and message methods remain suitable for UnityEvents.</p>
 clutter. It listens to the neighboring <code>Interactable</code> and publishes its text through
 <code>InteractionUIChannel</code> after a successful inspection. It contains no dialogue flow,
 flags, objective state, or progression behavior.</p>
-<p>Open <strong>Tools &gt; Quiet Static &gt; Workspace</strong> and choose <strong>Clutter</strong> to set up selected
+<p>Open <strong>Quiet Static &gt; Authoring &gt; Workspace</strong> and choose <strong>Scene Tools &gt; Clutter Interactables</strong> to set up selected
 scene objects. The tool adds or repairs the interaction target, highlighter, trigger
 collider, interaction layer, UI channel, and flavor component without duplicating
 components. Prompts and flavor text can then be edited in that tool or in the
@@ -279,7 +279,7 @@ when a scene needs custom placement. The player may look or walk away after
 starting it; the object owns its timer and fills its attached 3D meter until
 completion.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable'><summary><code>ActivatedProgressInteractable</code> <span class='source'>QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable</span></summary><div class='entry'>
 <code class='signature'>public class ActivatedProgressInteractable : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Interactions/ActivatedProgressInteractable.cs'>Runtime/Interactions/ActivatedProgressInteractable.cs, line 14</a> · <a href='#api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable'>Permalink</a></p>
@@ -304,11 +304,11 @@ completion.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable-Runtime-Interactions-ActivatedProgressInteractable-cs-117-8'><code class='signature'>public bool TryActivate()</code><p class='source'><a href='../../../Runtime/Interactions/ActivatedProgressInteractable.cs'>Source, line 117</a> · <a href='#api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable-Runtime-Interactions-ActivatedProgressInteractable-cs-117-8'>Permalink</a></p>
 <p class='comment'>Attempts to start the timed process.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/HouseDinnerInteractionPlayModeTests.cs#L84'>Stolen &#183; Assets/Tests/PlayMode/HouseDinnerInteractionPlayModeTests.cs, line 84</a></figcaption><pre><code>Assert.That(microwave.TryActivate(), Is.False);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InteractorTargetSelectionTests.cs'>Tests/EditMode/InteractorTargetSelectionTests.cs, line 127</a></figcaption><pre><code>Assert.That(progressInteraction.TryActivate(), Is.True);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable-Runtime-Interactions-ActivatedProgressInteractable-cs-139-8'><code class='signature'>public void SetProgress(float normalizedProgress)</code><p class='source'><a href='../../../Runtime/Interactions/ActivatedProgressInteractable.cs'>Source, line 139</a> · <a href='#api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable-Runtime-Interactions-ActivatedProgressInteractable-cs-139-8'>Permalink</a></p>
 <p class='comment'>Sets normalized progress, supporting save restoration and tests.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/PlayMode/HouseDinnerInteractionPlayModeTests.cs#L106'>Stolen &#183; Assets/Tests/PlayMode/HouseDinnerInteractionPlayModeTests.cs, line 106</a></figcaption><pre><code>microwave.SetProgress(1f);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InteractorTargetSelectionTests.cs'>Tests/EditMode/InteractorTargetSelectionTests.cs, line 140</a></figcaption><pre><code>progressInteraction.SetProgress(1f);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable-Runtime-Interactions-ActivatedProgressInteractable-cs-157-8'><code class='signature'>public void ResetProgress()</code><p class='source'><a href='../../../Runtime/Interactions/ActivatedProgressInteractable.cs'>Source, line 157</a> · <a href='#api-QuietStatic.Toolkit.Interactions.ActivatedProgressInteractable-Runtime-Interactions-ActivatedProgressInteractable-cs-157-8'>Permalink</a></p>
 <p class='comment'>Returns the interaction and its meter to their initial state.</p>
@@ -405,37 +405,37 @@ completion.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-104-8'><code class='signature'>public bool CanGrab(Transform anchor)</code><p class='source'><a href='../../../Runtime/Interactions/Grabbable.cs'>Source, line 104</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-104-8'>Permalink</a></p>
 <p class='comment'>Checks whether an active hold transform and a dynamic Rigidbody are available for a pickup.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 158</a></figcaption><pre><code>grabbable.CanGrab(holdTransform)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 171</a></figcaption><pre><code>grabbable.CanGrab(holdTransform)</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-118-8'><code class='signature'>public bool TryGrab(Transform anchor, GameObject actor)</code><p class='source'><a href='../../../Runtime/Interactions/Grabbable.cs'>Source, line 118</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-118-8'>Permalink</a></p>
 <p class='comment'>Attaches the object to the supplied hold transform and suspends its physics.</p>
 <p class='comment'><strong>anchor</strong> Player hand or another transform used to carry the object.</p>
 <p class='comment'><strong>actor</strong> The player&#39;s root GameObject used for attribution and collision exclusion.</p>
 <p class='comment'><strong>Returns</strong> True if the object was picked up.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 169</a></figcaption><pre><code>grabbable.TryGrab(holdTransform, ResolveHolderRoot())</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 182</a></figcaption><pre><code>grabbable.TryGrab(holdTransform, ResolveHolderRoot())</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-159-8'><code class='signature'>public bool BeginCharge()</code><p class='source'><a href='../../../Runtime/Interactions/Grabbable.cs'>Source, line 159</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-159-8'>Permalink</a></p>
 <p class='comment'>Starts charging a held object and reports whether a new charge began.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 119</a></figcaption><pre><code>held.BeginCharge()</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 132</a></figcaption><pre><code>held.BeginCharge()</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-169-8'><code class='signature'>public void AdvanceCharge(float deltaTime)</code><p class='source'><a href='../../../Runtime/Interactions/Grabbable.cs'>Source, line 169</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-169-8'>Permalink</a></p>
 <p class='comment'>Advances an active charge by the supplied number of gameplay seconds.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/GrabbablePlayModeTests.cs'>Tests/PlayMode/GrabbablePlayModeTests.cs, line 90</a></figcaption><pre><code>grabbable.AdvanceCharge(0.5f);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/GrabbablePlayModeTests.cs'>Tests/PlayMode/GrabbablePlayModeTests.cs, line 124</a></figcaption><pre><code>grabbable.AdvanceCharge(0.5f);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-186-8'><code class='signature'>public void CancelCharge()</code><p class='source'><a href='../../../Runtime/Interactions/Grabbable.cs'>Source, line 186</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-186-8'>Permalink</a></p>
 <p class='comment'>Clears the pending charge without releasing the object.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 141</a></figcaption><pre><code>HeldGrabbable.CancelCharge();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 154</a></figcaption><pre><code>HeldGrabbable.CancelCharge();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-194-8'><code class='signature'>public bool Drop()</code><p class='source'><a href='../../../Runtime/Interactions/Grabbable.cs'>Source, line 194</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-194-8'>Permalink</a></p>
 <p class='comment'>Releases the held object without applying a throw impulse.</p>
 <p class='comment'><strong>Returns</strong> True if an object was released.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 153</a></figcaption><pre><code>HeldGrabbable.Drop();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 166</a></figcaption><pre><code>HeldGrabbable.Drop();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-199-8'><code class='signature'>public bool Throw(Vector3 forward)</code><p class='source'><a href='../../../Runtime/Interactions/Grabbable.cs'>Source, line 199</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Grabbable-Runtime-Interactions-Grabbable-cs-199-8'>Permalink</a></p>
 <p class='comment'>Releases the held object with a physics impulse based on its current charge settings.</p>
 <p class='comment'><strong>forward</strong> World-space direction from which to apply the configured aim offset.</p>
 <p class='comment'><strong>Returns</strong> True if the object was thrown.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 215</a></figcaption><pre><code>held.Throw(aim.forward)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 230</a></figcaption><pre><code>held.Throw(aim.forward)</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Interactions.HoldActivitySequence'><summary><code>HoldActivitySequence</code> <span class='source'>QuietStatic.Toolkit.Interactions.HoldActivitySequence</span></summary><div class='entry'>
@@ -510,7 +510,7 @@ completion.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.HoldInteractable-Runtime-Interactions-HoldInteractable-cs-96-8'><code class='signature'>public bool CanInteract()</code><p class='source'><a href='../../../Runtime/Interactions/HoldInteractable.cs'>Source, line 96</a> · <a href='#api-QuietStatic.Toolkit.Interactions.HoldInteractable-Runtime-Interactions-HoldInteractable-cs-96-8'>Permalink</a></p>
 <p class='comment'>Checks the runtime enabled state and configured flag requirement.</p>
 <p class='comment'><strong>Returns</strong> True when hold progress may advance.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 357</a></figcaption><pre><code>return CurrentHoldTarget.CanInteract();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 376</a></figcaption><pre><code>return CurrentHoldTarget.CanInteract();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.HoldInteractable-Runtime-Interactions-HoldInteractable-cs-105-8'><code class='signature'>public bool Advance(float deltaTime)</code><p class='source'><a href='../../../Runtime/Interactions/HoldInteractable.cs'>Source, line 105</a> · <a href='#api-QuietStatic.Toolkit.Interactions.HoldInteractable-Runtime-Interactions-HoldInteractable-cs-105-8'>Permalink</a></p>
 <p class='comment'>Advances the meter by elapsed seconds.</p>
@@ -568,60 +568,64 @@ completion.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.IInteractionTarget-Runtime-Interactions-IInteractionTarget-cs-21-8'><code class='signature'>bool IsInteractionAvailable(Interactor interactor)</code><p class='source'><a href='../../../Runtime/Interactions/IInteractionTarget.cs'>Source, line 21</a> · <a href='#api-QuietStatic.Toolkit.Interactions.IInteractionTarget-Runtime-Interactions-IInteractionTarget-cs-21-8'>Permalink</a></p>
 <p class='comment'>Returns whether this target can currently be focused and attempted by the supplied interactor.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 361</a></figcaption><pre><code>CurrentInteractionTarget.IsInteractionAvailable(this)</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/InteractionTargetSelection.cs'>Runtime/Interactions/InteractionTargetSelection.cs, lines 161–162</a></figcaption><pre><code>return interactionTarget != null &amp;&amp;
+       interactionTarget.IsInteractionAvailable(interactor);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.IInteractionTarget-Runtime-Interactions-IInteractionTarget-cs-24-8'><code class='signature'>bool TryInteract(Interactor interactor)</code><p class='source'><a href='../../../Runtime/Interactions/IInteractionTarget.cs'>Source, line 24</a> · <a href='#api-QuietStatic.Toolkit.Interactions.IInteractionTarget-Runtime-Interactions-IInteractionTarget-cs-24-8'>Permalink</a></p>
 <p class='comment'>Attempts the interaction and returns whether it succeeded.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 364</a></figcaption><pre><code>bool succeeded = CurrentInteractionTarget.TryInteract(this);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 383</a></figcaption><pre><code>bool succeeded = CurrentInteractionTarget.TryInteract(this);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Interactions.Interactable'><summary><code>Interactable</code> <span class='source'>QuietStatic.Toolkit.Interactions.Interactable</span></summary><div class='entry'>
 <code class='signature'>public class Interactable : MonoBehaviour, IInteractionTarget</code>
-<p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Runtime/Interactions/Interactable.cs, line 17</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable'>Permalink</a></p>
+<p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Runtime/Interactions/Interactable.cs, line 18</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable'>Permalink</a></p>
 <p class='comment'>Defines a world interaction with optional grabbing, flag requirements, progression effects, and Inspector-configured success or failure callbacks.</p>
 <p class='comment'><strong>Remarks</strong> The component owns interaction rules, not input or UI. An Interactor attempts the action, C# events notify interested listeners, and serialized UnityEvents drive local behavior such as animation or audio.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-21-8'><code class='signature'>public event Action&lt;Interactable, Interactor&gt; InteractionSucceeded</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 21</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-21-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-22-8'><code class='signature'>public event Action&lt;Interactable, Interactor&gt; InteractionSucceeded</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 22</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-22-8'>Permalink</a></p>
 <p class='comment'>Raised after any interactable completes successfully.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-24-8'><code class='signature'>public event Action&lt;Interactable, Interactor&gt; InteractionFailed</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 24</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-24-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-25-8'><code class='signature'>public event Action&lt;Interactable, Interactor&gt; InteractionFailed</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 25</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-25-8'>Permalink</a></p>
 <p class='comment'>Raised after an enabled interactable fails its requirements.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-61-8'><code class='signature'>public string DisplayName { get; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 61</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-61-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-66-8'><code class='signature'>public string DisplayName { get; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 66</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-66-8'>Permalink</a></p>
 <p class='comment'>Gets the player-facing interaction label.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-68-8'><code class='signature'>public bool AllowTargetingThroughOccluders { get; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 68</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-68-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-69-8'><code class='signature'>public NPCDialogueBehaviour DialogueAction { get; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 69</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-69-8'>Permalink</a></p>
+<p class='comment'>Gets the optional dialogue action used by this interaction.</p>
+</div>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-76-8'><code class='signature'>public bool AllowTargetingThroughOccluders { get; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 76</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-76-8'>Permalink</a></p>
 <p class='comment'>Gets whether camera targeting may look past nearer colliders that do not own an interaction. This is intended for deliberately reachable targets behind counters or similar scene geometry, not as a global replacement for interaction occlusion.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-71-8'><code class='signature'>public Transform InteractionTransform { get; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 71</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-71-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-79-8'><code class='signature'>public Transform InteractionTransform { get; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 79</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-79-8'>Permalink</a></p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-74-8'><code class='signature'>public bool IsEnabled { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 74</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-74-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-82-8'><code class='signature'>public bool IsEnabled { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 82</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-82-8'>Permalink</a></p>
 <p class='comment'>Gets whether this component currently accepts interaction attempts.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-80-8'><code class='signature'>public bool IsGrabbable { get; set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 80</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-80-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-88-8'><code class='signature'>public bool IsGrabbable { get; set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 88</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-88-8'>Permalink</a></p>
 <p class='comment'>Gets or sets whether this interaction may pick up the object. Disabling grabbing releases the object and retains its Grabbable settings.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-107-8'><code class='signature'>public bool CanInteract()</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 107</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-107-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-115-8'><code class='signature'>public bool CanInteract()</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 115</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-115-8'>Permalink</a></p>
 <p class='comment'>Checks the runtime enabled state and configured flag requirement.</p>
 <p class='comment'><strong>Returns</strong> True when an interaction attempt would succeed.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/StolenSceneArchitectureTests.cs#L265'>Stolen &#183; Assets/Tests/Editor/StolenSceneArchitectureTests.cs, line 265</a></figcaption><pre><code>Assert.That(interaction.CanInteract(), Is.True, &quot;NPC passage checks must remain allowed.&quot;);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Characters/NPC/NPCPathDoor.cs'>Runtime/Characters/NPC/NPCPathDoor.cs, line 70</a></figcaption><pre><code>interactionRules.CanInteract()</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-113-8'><code class='signature'>public bool IsInteractionAvailable(Interactor interactor)</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 113</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-113-8'>Permalink</a></p>
-<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.IsInteractionAvailable(interactor);</code></pre></figure>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-121-8'><code class='signature'>public bool IsInteractionAvailable(Interactor interactor)</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 121</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-121-8'>Permalink</a></p>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/ContextualDialogueInteractionTests.cs'>Tests/PlayMode/ContextualDialogueInteractionTests.cs, line 68</a></figcaption><pre><code>Assert.That(interaction.IsInteractionAvailable(interactor), Is.False);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-123-8'><code class='signature'>public bool TryInteract(Interactor interactor = null)</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 123</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-123-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-140-8'><code class='signature'>public bool TryInteract(Interactor interactor = null)</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 140</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-140-8'>Permalink</a></p>
 <p class='comment'>Attempts the interaction and invokes the matching event path.</p>
 <p class='comment'><strong>interactor</strong> Optional actor that initiated the attempt.</p>
 <p class='comment'><strong>Returns</strong> True when the success path ran; otherwise false.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/GrabbablePlayModeTests.cs'>Tests/PlayMode/GrabbablePlayModeTests.cs, line 83</a></figcaption><pre><code>Assert.That(interactable.TryInteract(player), Is.True);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/ContextualDialogueInteractionTests.cs'>Tests/PlayMode/ContextualDialogueInteractionTests.cs, line 76</a></figcaption><pre><code>Assert.That(interaction.TryInteract(interactor), Is.False);</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-156-8'><code class='signature'>public void Interact()</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 156</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-156-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-179-8'><code class='signature'>public void Interact()</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 179</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-179-8'>Permalink</a></p>
 <p class='comment'>Attempts this interaction without an actor. This parameterless entry point is suitable for UI Buttons and other Inspector-configured UnityEvents.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InteractableUnityEventTests.cs'>Tests/EditMode/InteractableUnityEventTests.cs, line 25</a></figcaption><pre><code>interactable.Interact();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-163-8'><code class='signature'>public void SetEnabled(bool isEnabled)</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 163</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-163-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-186-8'><code class='signature'>public void SetEnabled(bool isEnabled)</code><p class='source'><a href='../../../Runtime/Interactions/Interactable.cs'>Source, line 186</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactable-Runtime-Interactions-Interactable-cs-186-8'>Permalink</a></p>
 <p class='comment'>Changes whether this object accepts interaction attempts.</p>
 <p class='comment'><strong>isEnabled</strong> New interaction state.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationCleaningTask.cs#L132'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationCleaningTask.cs, line 132</a></figcaption><pre><code>broom.SetEnabled(isActiveAndEnabled &amp;&amp; noticed &amp;&amp; !broomHeld);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InteractorTargetSelectionTests.cs'>Tests/EditMode/InteractorTargetSelectionTests.cs, line 390</a></figcaption><pre><code>disabledInteraction.SetEnabled(false);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Interactions.InteractableUnlock'><summary><code>InteractableUnlock</code> <span class='source'>QuietStatic.Toolkit.Interactions.InteractableUnlock</span></summary><div class='entry'>
@@ -650,7 +654,7 @@ completion.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.InteractableUnlock-Runtime-Interactions-InteractableUnlock-cs-157-8'><code class='signature'>public bool Deactivate()</code><p class='source'><a href='../../../Runtime/Interactions/InteractableUnlock.cs'>Source, line 157</a> · <a href='#api-QuietStatic.Toolkit.Interactions.InteractableUnlock-Runtime-Interactions-InteractableUnlock-cs-157-8'>Permalink</a></p>
 <p class='comment'>Idempotently requests the logical OFF state.</p>
 <p class='comment'><strong>Returns</strong> True when the component is already OFF or the OFF trigger was fired.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationSequenceController.cs#L561'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationSequenceController.cs, line 561</a></figcaption><pre><code>danBackRoomDoor?.Deactivate();</code></pre></figure>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>var result = instance.Deactivate();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.InteractableUnlock-Runtime-Interactions-InteractableUnlock-cs-165-8'><code class='signature'>public bool SetActivated(bool activated)</code><p class='source'><a href='../../../Runtime/Interactions/InteractableUnlock.cs'>Source, line 165</a> · <a href='#api-QuietStatic.Toolkit.Interactions.InteractableUnlock-Runtime-Interactions-InteractableUnlock-cs-165-8'>Permalink</a></p>
 <p class='comment'>Idempotently applies an activated state without toggling it.</p>
@@ -667,7 +671,7 @@ completion.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.InteractionHighlighter-Runtime-Interactions-InteractionHighlighter-cs-65-8'><code class='signature'>public void SetHighlighted(bool highlighted)</code><p class='source'><a href='../../../Runtime/Interactions/InteractionHighlighter.cs'>Source, line 65</a> · <a href='#api-QuietStatic.Toolkit.Interactions.InteractionHighlighter-Runtime-Interactions-InteractionHighlighter-cs-65-8'>Permalink</a></p>
 <p class='comment'>Enables or disables the interaction brightness effect.</p>
 <p class='comment'><strong>highlighted</strong> true to brighten the object; false to clear the shader overrides.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 764</a></figcaption><pre><code>highlighter?.SetHighlighted(highlighted);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 556</a></figcaption><pre><code>highlighter?.SetHighlighted(highlighted);</code></pre></figure>
 </div>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Interactions.InteractionUIChannel'><summary><code>InteractionUIChannel</code> <span class='source'>QuietStatic.Toolkit.Interactions.InteractionUIChannel</span></summary><div class='entry'>
@@ -690,20 +694,21 @@ completion.</p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-90-8'><code class='signature'>public void ShowMessage(string text)</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIChannel.cs'>Source, line 90</a> · <a href='#api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-90-8'>Permalink</a></p>
 <p class='comment'>Requests that listeners display a message using their default duration.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationCleaningTask.cs#L113'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationCleaningTask.cs, line 113</a></figcaption><pre><code>interactionUI?.ShowMessage(&quot;I&#39;ll sweep up these five messes before I do anything else.&quot;);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/ConditionalInteractionMessage.cs'>Runtime/Interactions/ConditionalInteractionMessage.cs, line 90</a></figcaption><pre><code>channel.ShowMessage(message);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-98-8'><code class='signature'>public void ShowMessageForSeconds(string text, float seconds)</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIChannel.cs'>Source, line 98</a> · <a href='#api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-98-8'>Permalink</a></p>
 <p class='comment'>Requests that listeners display a message for a custom duration.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationBackRoomBoundary.cs#L60'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationBackRoomBoundary.cs, line 60</a></figcaption><pre><code>interactionUI?.ShowMessageForSeconds(message, messageDuration);</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/RequestChannelTests.cs'>Tests/EditMode/RequestChannelTests.cs, line 166</a></figcaption><pre><code>interaction.ShowMessageForSeconds(&quot;Locked&quot;, 2.5f);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-107-8'><code class='signature'>public void ShowProgress(string label, float normalizedProgress)</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIChannel.cs'>Source, line 107</a> · <a href='#api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-107-8'>Permalink</a></p>
 <p class='comment'>Requests that listeners display a named, normalized progress meter.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L799-L800'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, lines 799–800</a></figcaption><pre><code>interactionUIChannel?.ShowProgress($&quot;Pepper spray cooldown � {remaining:0.0}s&quot;,
-    1-remaining/Mathf.Max(.25f,sprayCooldown));</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/HoldActivitySequence.cs'>Runtime/Interactions/HoldActivitySequence.cs, lines 141–143</a></figcaption><pre><code>interactionUIChannel?.ShowProgress(
+    holdInteractable.ProgressName,
+    holdInteractable.Progress);</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-117-8'><code class='signature'>public void HideProgress()</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIChannel.cs'>Source, line 117</a> · <a href='#api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-117-8'>Permalink</a></p>
 <p class='comment'>Requests that listeners hide the current progress meter.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs#L807'>Stolen &#183; Assets/Stolen/Scripts/Runtime/StationConfrontationController.cs, line 807</a></figcaption><pre><code>interactionUIChannel?.HideProgress();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/HoldActivitySequence.cs'>Runtime/Interactions/HoldActivitySequence.cs, line 147</a></figcaption><pre><code>interactionUIChannel?.HideProgress();</code></pre></figure>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-124-8'><code class='signature'>public void ShowReadable( ReadableContentDefinition definition, UnityEngine.Object source = null)</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIChannel.cs'>Source, line 124</a> · <a href='#api-QuietStatic.Toolkit.Interactions.InteractionUIChannel-Runtime-Interactions-InteractionUIChannel-cs-124-8'>Permalink</a></p>
 <p class='comment'>Shows a modal long-form readable such as a letter or note.</p>
@@ -771,50 +776,100 @@ completion.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Interactions.InteractionUICommandType-Runtime-Interactions-InteractionUIChannel-cs-16-8'><code class='signature'>HideReadable</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIChannel.cs'>Source, line 16</a> · <a href='#api-QuietStatic.Toolkit.Interactions.InteractionUICommandType-Runtime-Interactions-InteractionUIChannel-cs-16-8'>Permalink</a></p>
 </div>
 </div></details>
+<details data-entry id='api-QuietStatic.InteractionUIManager'><summary><code>InteractionUIManager</code> <span class='source'>QuietStatic.InteractionUIManager</span></summary><div class='entry'>
+<code class='signature'>public class InteractionUIManager : ToolkitSingleton&lt;InteractionUIManager&gt;</code>
+<p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Runtime/Interactions/InteractionUIManager.cs, line 26</a> · <a href='#api-QuietStatic.InteractionUIManager'>Permalink</a></p>
+<p class='comment'>Displays lightweight interaction prompts and temporary gameplay messages.</p>
+<p class='comment'><strong>Remarks</strong> This component is intentionally presentation-only. It does not know about interactables, dialogue trees, flags, characters, item pickups, or project-specific interaction event data. Other systems can call its public methods to show prompts such as: - &quot;Press E to Open Door&quot; - &quot;The door is locked.&quot; - &quot;You picked up the basement key.&quot; - &quot;This switch does nothing.&quot;</p>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-78-8'><code class='signature'>public bool IsMessageVisible { get; }</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 78</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-78-8'>Permalink</a></p>
+<p class='comment'>Gets whether a temporary message is currently visible.</p>
+</div>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-84-8'><code class='signature'>public bool IsPromptVisible { get; }</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 84</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-84-8'>Permalink</a></p>
+<p class='comment'>Gets whether the persistent interaction prompt is currently visible.</p>
+</div>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-108-8'><code class='signature'>public void ShowPrompt(string text)</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 108</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-108-8'>Permalink</a></p>
+<p class='comment'>Shows an interaction prompt until another system hides or replaces it.</p>
+<p class='comment'><strong>text</strong> Prompt text to display.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/InteractionHandler.cs'>Runtime/Handlers/InteractionHandler.cs, line 16</a></figcaption><pre><code>InteractionUIManager.Instance.ShowPrompt(prompt);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-130-8'><code class='signature'>public void HidePrompt()</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 130</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-130-8'>Permalink</a></p>
+<p class='comment'>Hides and clears the persistent interaction prompt.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/InteractionHandler.cs'>Runtime/Handlers/InteractionHandler.cs, line 24</a></figcaption><pre><code>InteractionUIManager.Instance.HidePrompt();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-142-8'><code class='signature'>public void ShowProgress(string label, float normalizedProgress)</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 142</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-142-8'>Permalink</a></p>
+<p class='comment'>Shows a named, normalized interaction progress meter.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/InteractionUIChannelListener.cs'>Runtime/Interactions/InteractionUIChannelListener.cs, lines 77–79</a></figcaption><pre><code>interactionUIManager?.ShowProgress(
+    command.Text,
+    command.Progress);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-163-8'><code class='signature'>public void HideProgress()</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 163</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-163-8'>Permalink</a></p>
+<p class='comment'>Hides the interaction progress meter.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Interactions/InteractionUIChannelListener.cs'>Runtime/Interactions/InteractionUIChannelListener.cs, line 82</a></figcaption><pre><code>interactionUIManager?.HideProgress();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-190-8'><code class='signature'>public void ShowMessage(string text)</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 190</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-190-8'>Permalink</a></p>
+<p class='comment'>Shows a temporary message using the configured default duration.</p>
+<p class='comment'><strong>text</strong> Message text to display.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/InteractionHandler.cs'>Runtime/Handlers/InteractionHandler.cs, line 33</a></figcaption><pre><code>InteractionUIManager.Instance.ShowMessage(text);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-203-8'><code class='signature'>public void ShowMessageForSeconds(string text, float seconds)</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 203</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-203-8'>Permalink</a></p>
+<p class='comment'>Shows a temporary message for a specific duration.</p>
+<p class='comment'><strong>text</strong> Message text to display.</p>
+<p class='comment'><strong>seconds</strong> Number of seconds to show the message. Values less than or equal to zero keep the message visible until HideMessage is called.</p>
+<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Handlers/InteractionHandler.cs'>Runtime/Handlers/InteractionHandler.cs, line 43</a></figcaption><pre><code>InteractionUIManager.Instance.ShowMessageForSeconds(text, seconds);</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-234-8'><code class='signature'>public void HideMessage()</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 234</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-234-8'>Permalink</a></p>
+<p class='comment'>Hides and clears the temporary interaction message.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.HideMessage();</code></pre></figure>
+</div>
+<div class='member' id='api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-250-8'><code class='signature'>public void ClearAll()</code><p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Source, line 250</a> · <a href='#api-QuietStatic.InteractionUIManager-Runtime-Interactions-InteractionUIManager-cs-250-8'>Permalink</a></p>
+<p class='comment'>Hides both the prompt and temporary message.</p>
+<figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.ClearAll();</code></pre></figure>
+</div>
+</div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Interactions.Interactor'><summary><code>Interactor</code> <span class='source'>QuietStatic.Toolkit.Interactions.Interactor</span></summary><div class='entry'>
 <code class='signature'>public class Interactor : MonoBehaviour</code>
 <p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Runtime/Interactions/Interactor.cs, line 10</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor'>Permalink</a></p>
 <p class='comment'>Detects and interacts with nearby interactable objects using a camera-center raycast. Also updates interaction UI and optional highlighting for the current target.</p>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-68-8'><code class='signature'>public Interactable CurrentTarget { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 68</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-68-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-67-8'><code class='signature'>public Interactable CurrentTarget { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 67</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-67-8'>Permalink</a></p>
 <p class='comment'>Gets the interactable currently under the center crosshair.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-73-8'><code class='signature'>public IInteractionTarget CurrentInteractionTarget { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 73</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-73-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-72-8'><code class='signature'>public IInteractionTarget CurrentInteractionTarget { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 72</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-72-8'>Permalink</a></p>
 <p class='comment'>Gets the toolkit or project-owned interaction target under the crosshair.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-76-8'><code class='signature'>public HoldInteractable CurrentHoldTarget { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 76</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-76-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-75-8'><code class='signature'>public HoldInteractable CurrentHoldTarget { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 75</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-75-8'>Permalink</a></p>
 <p class='comment'>Gets the hold interactable currently under the center crosshair.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-79-8'><code class='signature'>public ActivatedProgressInteractable CurrentProgressTarget { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 79</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-79-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-78-8'><code class='signature'>public ActivatedProgressInteractable CurrentProgressTarget { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 78</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-78-8'>Permalink</a></p>
 <p class='comment'>Gets the activated progress target under the crosshair.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-82-8'><code class='signature'>public Grabbable HeldGrabbable { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 82</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-82-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-81-8'><code class='signature'>public Grabbable HeldGrabbable { get; private set; }</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 81</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-81-8'>Permalink</a></p>
 <p class='comment'>Gets the object carried by this interactor, if any.</p>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-99-8'><code class='signature'>public void HandleInteractInput()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 99</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-99-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-112-8'><code class='signature'>public void HandleInteractInput()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 112</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-112-8'>Permalink</a></p>
 <p class='comment'>UnityEvent-friendly entry point for an interact input.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.HandleInteractInput();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-105-8'><code class='signature'>public void HandleThrowPressed()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 105</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-105-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-118-8'><code class='signature'>public void HandleThrowPressed()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 118</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-118-8'>Permalink</a></p>
 <p class='comment'>Starts charging the held object or throws it immediately at fixed strength.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 256</a></figcaption><pre><code>grabbableInteractor.HandleThrowPressed();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-127-8'><code class='signature'>public void HandleThrowReleased()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 127</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-127-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-140-8'><code class='signature'>public void HandleThrowReleased()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 140</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-140-8'>Permalink</a></p>
 <p class='comment'>Throws the held object if a charge is still active.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 261</a></figcaption><pre><code>grabbableInteractor.HandleThrowReleased();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-137-8'><code class='signature'>public void CancelThrowCharge()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 137</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-137-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-150-8'><code class='signature'>public void CancelThrowCharge()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 150</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-150-8'>Permalink</a></p>
 <p class='comment'>Clears the current charge while keeping the object in hand.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 136</a></figcaption><pre><code>grabbableInteractor.CancelThrowCharge();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-148-8'><code class='signature'>public void HandleDropInput()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 148</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-148-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-161-8'><code class='signature'>public void HandleDropInput()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 161</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-161-8'>Permalink</a></p>
 <p class='comment'>Drops the held object and clears any active charge.</p>
-<figure class='example'><figcaption>Usage in <a href='../../../Runtime/Input/PlayerInputReader.cs'>Runtime/Input/PlayerInputReader.cs, line 232</a></figcaption><pre><code>grabbableInteractor.HandleDropInput();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/PlayMode/GrabbablePlayModeTests.cs'>Tests/PlayMode/GrabbablePlayModeTests.cs, line 94</a></figcaption><pre><code>interactor.HandleDropInput();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-270-8'><code class='signature'>public void RefreshTarget()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 270</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-270-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-285-8'><code class='signature'>public void RefreshTarget()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 285</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-285-8'>Permalink</a></p>
 <p class='comment'>Raycasts from the center of the assigned camera and updates target feedback.</p>
-<figure class='example'><figcaption>Usage in <a href='https://github.com/quiet-static/stolen/blob/4b49c421bbe45ff92b0661af011f138d56345fe6/Assets/Tests/Editor/NecklaceTargetingTests.cs#L50'>Stolen &#183; Assets/Tests/Editor/NecklaceTargetingTests.cs, line 50</a></figcaption><pre><code>interactor.RefreshTarget();</code></pre></figure>
+<figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InteractorTargetSelectionTests.cs'>Tests/EditMode/InteractorTargetSelectionTests.cs, line 87</a></figcaption><pre><code>interactor.RefreshTarget();</code></pre></figure>
 </div>
-<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-336-8'><code class='signature'>public bool TryInteract()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 336</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-336-8'>Permalink</a></p>
+<div class='member' id='api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-355-8'><code class='signature'>public bool TryInteract()</code><p class='source'><a href='../../../Runtime/Interactions/Interactor.cs'>Source, line 355</a> · <a href='#api-QuietStatic.Toolkit.Interactions.Interactor-Runtime-Interactions-Interactor-cs-355-8'>Permalink</a></p>
 <p class='comment'>Attempts to interact with the object currently under the crosshair.</p>
 <figure class='example'><figcaption>Usage in <a href='../../../Tests/EditMode/InteractorTargetSelectionTests.cs'>Tests/EditMode/InteractorTargetSelectionTests.cs, line 448</a></figcaption><pre><code>Assert.That(interactor.TryInteract(), Is.True);</code></pre></figure>
 </div>
@@ -945,6 +1000,10 @@ completion.</p>
 <p class='comment'>Closes the overlay. Connect this to the UI close button.</p>
 <figure class='example'><figcaption>Call pattern</figcaption><pre><code>instance.Close();</code></pre></figure>
 </div>
+</div></details>
+<details data-entry id='api-QuietStatic.InteractionUIManager.StringUnityEvent'><summary><code>StringUnityEvent</code> <span class='source'>QuietStatic.InteractionUIManager.StringUnityEvent</span></summary><div class='entry'>
+<code class='signature'>public class StringUnityEvent : UnityEvent&lt;string&gt;</code>
+<p class='source'><a href='../../../Runtime/Interactions/InteractionUIManager.cs'>Runtime/Interactions/InteractionUIManager.cs, line 28</a> · <a href='#api-QuietStatic.InteractionUIManager.StringUnityEvent'>Permalink</a></p>
 </div></details>
 <details data-entry id='api-QuietStatic.Toolkit.Interactions.ThrowImpactEvent'><summary><code>ThrowImpactEvent</code> <span class='source'>QuietStatic.Toolkit.Interactions.ThrowImpactEvent</span></summary><div class='entry'>
 <code class='signature'>public readonly struct ThrowImpactEvent</code>

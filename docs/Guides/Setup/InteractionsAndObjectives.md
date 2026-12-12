@@ -14,7 +14,7 @@ for the Inspector, input, and HUD setup and a throw-impact example.
 
 ## Editing interaction text together
 
-Open **Tools > Quiet Static > Workspace**, then click **Interactions**. Each entry
+Open **Quiet Static > Authoring > Workspace**, then click **Interactions**. Each entry
 lets you edit its prompt, progress label (for hold/progress targets), flavor text,
 conditional rule messages and fallback, and static `InteractionUIChannel.ShowMessage`
 or `ShowPrompt` text in its interaction events. Callback labels show the owning
@@ -43,7 +43,7 @@ Keep objective identity stable after save files exist. Change display text freel
 do not casually rename IDs used by saves, dialogue, or story stages.
 ## Clutter and flavor-text interactions
 
-Open **Tools > Quiet Static > Workspace**, then choose **Scene Tools > Clutter Interactables** for optional environmental observations such as books, cups, photographs, and bedside objects. Select one or more scene objects and choose **Set Up Selected Objects as Clutter Interactables**. The tool adds the standard `Interactable`, `FlavorTextInteraction`, `InteractionHighlighter`, and a trigger collider when needed. It also applies the `Interactables` layer when that layer exists and assigns the first discoverable `InteractionUIChannel` when the component does not already have one.
+Open **Quiet Static > Authoring > Workspace**, then choose **Scene Tools > Clutter Interactables** for optional environmental observations such as books, cups, photographs, and bedside objects. Select one or more scene objects and choose **Set Up Selected Objects as Clutter Interactables**. The tool adds the standard `Interactable`, `FlavorTextInteraction`, `InteractionHighlighter`, and a trigger collider when needed. It also applies the `Interactables` layer when that layer exists and assigns the first discoverable `InteractionUIChannel` when the component does not already have one.
 
 The resulting `FlavorTextInteraction` publishes a temporary message through the interaction UI channel. It does not use dialogue trees, flags, objectives, or story progression. Existing non-flavor interaction targets appear in a separate read-only list so story and gameplay interactions are not modified accidentally.
 

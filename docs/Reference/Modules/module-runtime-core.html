@@ -102,7 +102,7 @@ searchable selector populated from the project's <code>GameStateDatabase</code>.
 values remain ordinary strings. Missing legacy values are retained and shown
 with a warning until an author explicitly changes them.</p>
 </section>
-<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from Stolen, toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
+<section class='catalog' id='api'><h2>Public API</h2><p>Source excerpts show calls from toolkit samples, tests, or library code. In call patterns, supply the named arguments and use an instance of the documented type for <code>instance</code>.</p>
 <details data-entry id='api-QuietStatic.Toolkit.Core.GameStateDatabase'><summary><code>GameStateDatabase</code> <span class='source'>QuietStatic.Toolkit.Core.GameStateDatabase</span></summary><div class='entry'>
 <code class='signature'>public class GameStateDatabase : ScriptableObject</code>
 <p class='source'><a href='../../../Runtime/Core/GameStateDatabase.cs'>Runtime/Core/GameStateDatabase.cs, line 7</a> · <a href='#api-QuietStatic.Toolkit.Core.GameStateDatabase'>Permalink</a></p>
@@ -133,6 +133,17 @@ with a warning until an author explicitly changes them.</p>
 <div class='member' id='api-QuietStatic.Toolkit.Core.GameStateDatabase.StateDefinition-Runtime-Core-GameStateDatabase-cs-14-12'><code class='signature'>/// &lt;summary&gt;Runtime game-state identifier.&lt;/summary&gt; public string state</code><p class='source'><a href='../../../Runtime/Core/GameStateDatabase.cs'>Source, line 14</a> · <a href='#api-QuietStatic.Toolkit.Core.GameStateDatabase.StateDefinition-Runtime-Core-GameStateDatabase-cs-14-12'>Permalink</a></p>
 </div>
 <div class='member' id='api-QuietStatic.Toolkit.Core.GameStateDatabase.StateDefinition-Runtime-Core-GameStateDatabase-cs-18-12'><code class='signature'>/// &lt;summary&gt;Editor-facing documentation for this state.&lt;/summary&gt; public string description</code><p class='source'><a href='../../../Runtime/Core/GameStateDatabase.cs'>Source, line 18</a> · <a href='#api-QuietStatic.Toolkit.Core.GameStateDatabase.StateDefinition-Runtime-Core-GameStateDatabase-cs-18-12'>Permalink</a></p>
+</div>
+</div></details>
+<details data-entry id='api-QuietStatic.Toolkit.Core.ToolkitSingleton-1'><summary><code>ToolkitSingleton</code> <span class='source'>QuietStatic.Toolkit.Core.ToolkitSingleton-1</span></summary><div class='entry'>
+<code class='signature'>public abstract class ToolkitSingleton&lt;T&gt; : MonoBehaviour where T : MonoBehaviour</code>
+<p class='source'><a href='../../../Runtime/Core/ToolkitSingleton.cs'>Runtime/Core/ToolkitSingleton.cs, line 20</a> · <a href='#api-QuietStatic.Toolkit.Core.ToolkitSingleton-1'>Permalink</a></p>
+<p class='comment'>Generic MonoBehaviour-based singleton base class for scene-level or persistent managers.</p>
+<p class='comment'><strong>T</strong> The concrete MonoBehaviour type that should expose a static singleton instance. This is normally the derived class itself, such as GameStateManager.</p>
+<p class='comment'><strong>Remarks</strong> This class provides a simple reusable singleton pattern for manager-style components. It stores the first active instance in Instance. Scene composition owns manager lifetime; persistent managers belong in retained support scenes. Duplicate handling is configurable. When duplicates are allowed, a later instance will not replace the existing Instance, but it also will not be destroyed.</p>
+<div class='member' id='api-QuietStatic.Toolkit.Core.ToolkitSingleton-1-Runtime-Core-ToolkitSingleton-cs-29-8'><code class='signature'>public static T Instance { get; private set; }</code><p class='source'><a href='../../../Runtime/Core/ToolkitSingleton.cs'>Source, line 29</a> · <a href='#api-QuietStatic.Toolkit.Core.ToolkitSingleton-1-Runtime-Core-ToolkitSingleton-cs-29-8'>Permalink</a></p>
+<p class='comment'>Gets the active singleton instance for this component type.</p>
+<p class='comment'><strong>Remarks</strong> This value is assigned during Awake on the first valid instance. It is cleared in OnDestroy when the current singleton instance is destroyed.</p>
 </div>
 </div></details>
 </section>
