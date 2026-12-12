@@ -16,6 +16,9 @@ using UnityEngine.SceneManagement;
 /// </remarks>
 public class GameQuitter : MonoBehaviour
 {
+    // The editor assembly installs the Play Mode exit action when it loads.
+    internal static System.Action ExitEditorPlayMode { private get; set; }
+
     [Header("Shutdown")]
     [Tooltip("Unload scenes and release their resources before closing the player. Useful for gameplay menus with additive scenes.")]
     [SerializeField] private bool unloadScenesBeforeQuit;
@@ -52,12 +55,14 @@ public class GameQuitter : MonoBehaviour
     /// </remarks>
     public void QuitGame()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
+        if (Application.isEditor)
+        {
+            ExitEditorPlayMode?.Invoke();
+            return;
+        }
+
         if (unloadScenesBeforeQuit) GameQuitShutdown.Request();
         else Application.Quit();
-#endif
     }
 }
 

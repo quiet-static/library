@@ -84,6 +84,21 @@ namespace QuietStatic.Tests.EditMode
         }
 
         [Test]
+        public void RuntimeAssembly_DependsOnlyOnRuntimeCode()
+        {
+            string[] references = typeof(SceneBootstrapper).Assembly
+                .GetReferencedAssemblies()
+                .Select(reference => reference.Name)
+                .Where(name => name.StartsWith("UnityEditor", System.StringComparison.Ordinal) ||
+                    name.StartsWith("Stolen", System.StringComparison.Ordinal) ||
+                    name.StartsWith("QS.Utility", System.StringComparison.Ordinal) ||
+                    name == "QuietStatic.Core.Editor")
+                .ToArray();
+
+            Assert.That(references, Is.Empty);
+        }
+
+        [Test]
         public void RequiredCommandChannel_ReportsMissingAssignment()
         {
             RequiredChannelValidationFixture fixture =

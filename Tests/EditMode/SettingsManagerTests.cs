@@ -1,9 +1,9 @@
 using System;
 using System.Reflection;
-using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.TestTools;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace QuietStatic.Tests.EditMode
 {
@@ -109,17 +109,58 @@ namespace QuietStatic.Tests.EditMode
                     manager,
                     Array.Empty<SettingsManager.ResolutionOption>()
                 );
-            LogAssert.Expect(
-                LogType.Warning,
-                new Regex("Could not find any Volume in the scene\\.")
-            );
-            LogAssert.Expect(
-                LogType.Warning,
-                new Regex("Cannot apply brightness because ColorAdjustments is null\\.")
-            );
-
+            bool loaded = false;
+            manager.SettingsLoaded += () => loaded = true;
             Assert.DoesNotThrow(() => InvokeLifecycle("Start"));
             Assert.That(manager.MouseSensitivity, Is.EqualTo(0.65f));
+            Assert.That(loaded, Is.True);
+        }
+
+        [Test]
+        public void Start_AppliesSavedBrightnessToTheUsableProfileAndLeavesSharedAssetsIntact()
+        {
+            const string brightnessKey = "Settings_Brightness";
+            bool hadBrightness = PlayerPrefs.HasKey(brightnessKey);
+            float previousBrightness = PlayerPrefs.GetFloat(brightnessKey);
+            var targetObject = new GameObject("Brightness volume");
+            var unrelatedProfile = ScriptableObject.CreateInstance<VolumeProfile>();
+            var sharedProfile = ScriptableObject.CreateInstance<VolumeProfile>();
+            Volume unrelated = managerObject.AddComponent<Volume>();
+            Volume target = targetObject.AddComponent<Volume>();
+            ColorAdjustments shared = sharedProfile.Add<ColorAdjustments>();
+            shared.postExposure.value = -0.5f;
+            target.isGlobal = true;
+            target.sharedProfile = sharedProfile;
+            unrelated.sharedProfile = unrelatedProfile;
+
+            try
+            {
+                PlayerPrefs.SetFloat(brightnessKey, 0.75f);
+                InvokeLifecycle("Start");
+
+                Assert.That(unrelated.HasInstantiatedProfile(), Is.False);
+                Assert.That(target.HasInstantiatedProfile(), Is.True);
+                Assert.That(target.profile.TryGet(out ColorAdjustments applied), Is.True);
+                Assert.That(applied.postExposure.overrideState, Is.True);
+                Assert.That(applied.postExposure.value, Is.EqualTo(0.75f));
+                Assert.That(shared.postExposure.value, Is.EqualTo(-0.5f));
+            }
+            finally
+            {
+                if (target.HasInstantiatedProfile())
+                {
+                    VolumeProfile runtimeProfile = target.profile;
+                    foreach (VolumeComponent component in runtimeProfile.components)
+                        UnityEngine.Object.DestroyImmediate(component);
+                    UnityEngine.Object.DestroyImmediate(runtimeProfile);
+                }
+                UnityEngine.Object.DestroyImmediate(targetObject);
+                UnityEngine.Object.DestroyImmediate(shared);
+                UnityEngine.Object.DestroyImmediate(sharedProfile);
+                UnityEngine.Object.DestroyImmediate(unrelatedProfile);
+                if (hadBrightness) PlayerPrefs.SetFloat(brightnessKey, previousBrightness);
+                else PlayerPrefs.DeleteKey(brightnessKey);
+            }
         }
 
         private void InvokeLifecycle(string methodName)

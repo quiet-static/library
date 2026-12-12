@@ -5,6 +5,8 @@
     "QuietStatic.Core.Runtime",
     "QuietStatic.Core.Editor",
     "Unity.InputSystem",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime",
     "Unity.TextMeshPro"
   ],
   "optionalUnityReferences": [

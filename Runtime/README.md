@@ -6,7 +6,7 @@ be combined without adopting every toolkit system.
 - [Core](Core/README.md), [Managers](Managers/README.md), [Handlers](Handlers/README.md),
   and [Events](Event/README.md) provide global state and cross-scene communication.
 - [Flags](Flags/README.md), [Objectives](Objectives/README.md), [Dialogue](Dialogue/README.md),
-  [Narrative](Narrative/README.md), and [Deductions](Deductions/Deductions/README.md) provide narrative progression.
+  [Narrative](Narrative/README.md), and [Deductions](Deductions/README.md) provide narrative progression.
 - [Characters](Characters/README.md), [Input](Input/README.md), [Cameras](Cameras/README.md),
   [Interactions](Interactions/README.md), and [Minigames](Minigames/README.md) provide player-facing gameplay.
 - [Scene Flow](SceneFlow/README.md), [Spawning](Spawning/README.md), and

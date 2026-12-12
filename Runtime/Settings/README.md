@@ -25,6 +25,9 @@ replace `SettingsMenuView` when a project needs the manager's additional accessi
 resolution, brightness, ambience, or dialogue settings. The audio mixer may expose
 `AmbienceVolume` and `DialogueVolume` in addition to master, music, and SFX. Missing
 mixer parameters are harmless, allowing projects to adopt controls gradually.
+Brightness is also optional. Add **Color Adjustments** to a Volume on the settings
+manager, or to an active global Volume in the persistent scene, to apply saved
+post-exposure. The manager updates a runtime copy of the selected profile.
 
 Moving the Master, Music, or SFX slider previews the volume on the assigned mixer
 immediately. **Apply** commits pending settings. **Back** discards pending changes and

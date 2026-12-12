@@ -43,7 +43,6 @@ namespace QuietStatic
         [Tooltip("Mixer containing exposed MasterVolume, MusicVolume, and SfxVolume parameters.")]
         [SerializeField] private AudioMixer audioMixer;
 
-        private Volume globalVolume;
         private ColorAdjustments colorAdjustments;
 
         [Header("Resolution Options")]
@@ -150,7 +149,8 @@ namespace QuietStatic
             ApplyResolution(resolutionIndex);
             ApplyVSync(vSync);
             ApplyMouseSensitivity(mouseSensitivity);
-            ApplyBrightness(brightness);
+            if (colorAdjustments != null)
+                ApplyBrightness(brightness);
             ApplyAmbienceVolume(ambienceVolume);
             ApplyDialogueVolume(dialogueVolume);
             ApplySubtitleTextSize((SubtitleTextSize)PlayerPrefs.GetInt(SubtitleTextSizeKey, (int)SubtitleTextSize.Medium));
@@ -188,7 +188,7 @@ namespace QuietStatic
             if (colorAdjustments == null)
             {
                 GameLogger.Warning(nameof(SettingsManager), this,
-                    "Cannot apply brightness because ColorAdjustments is null.");
+                    "Add a Color Adjustments override to a Volume to apply brightness.");
                 return;
             }
 
@@ -200,38 +200,25 @@ namespace QuietStatic
 
         private void SetupBrightnessVolume()
         {
-            globalVolume = GetComponent<Volume>();
-
-            if (globalVolume == null)
-            {
-                globalVolume = FindFirstObjectByType<Volume>();
-            }
-
-            if (globalVolume == null)
-            {
-                GameLogger.Warning(nameof(SettingsManager), this,
-                    "Could not find any Volume in the scene.");
+            if (TryFindBrightnessOverride(GetComponent<Volume>(), out colorAdjustments))
                 return;
-            }
 
-            if (globalVolume.profile == null)
+            foreach (Volume volume in FindObjectsByType<Volume>(FindObjectsSortMode.InstanceID))
             {
-                GameLogger.Warning(nameof(SettingsManager), this,
-                    "Found a Volume, but it has no profile assigned.");
-                return;
+                if (volume.isGlobal && volume.isActiveAndEnabled &&
+                    TryFindBrightnessOverride(volume, out colorAdjustments))
+                    return;
             }
+        }
 
-            if (!globalVolume.profile.TryGet(out colorAdjustments))
-            {
-                GameLogger.Warning(nameof(SettingsManager), this,
-                    "Could not find Color Adjustments on the Volume profile.");
-                return;
-            }
+        private static bool TryFindBrightnessOverride(Volume volume, out ColorAdjustments adjustments)
+        {
+            adjustments = null;
+            if (volume == null) return false;
 
-            colorAdjustments.postExposure.overrideState = true;
-
-            GameLogger.Log(nameof(SettingsManager), this,
-                "Found Color Adjustments successfully.");
+            // Inspect the shared profile before instantiating the writable copy.
+            VolumeProfile available = volume.HasInstantiatedProfile() ? volume.profile : volume.sharedProfile;
+            return available != null && available.Has<ColorAdjustments>() && volume.profile.TryGet(out adjustments);
         }
 
         /// <summary>Applies and saves normalized master volume.</summary>

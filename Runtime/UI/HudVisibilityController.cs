@@ -9,6 +9,7 @@ namespace QuietStatic.Toolkit.UI
     /// <remarks>
     /// This component is generic and can control a crosshair, health bar,
     /// objective panel, interaction prompt, stamina display, or any other HUD object.
+    /// Keep the controller on an object that stays enabled when the target is hidden.
     /// </remarks>
     public class HudVisibilityController : MonoBehaviour
     {
@@ -39,31 +40,20 @@ namespace QuietStatic.Toolkit.UI
 
         private void OnEnable()
         {
-            observedGameState = GameStateManager.Instance;
-            if (observedGameState != null)
-            {
-                observedGameState.StateChanged += HandleGameStateChanged;
-            }
-            RefreshVisibility();
-        }
-
-        private void Update()
-        {
-            // Persistent Player UI can enable before the System scene finishes loading.
-            if (observedGameState == GameStateManager.Instance) return;
-            if (observedGameState != null) observedGameState.StateChanged -= HandleGameStateChanged;
-            observedGameState = GameStateManager.Instance;
-            if (observedGameState != null) observedGameState.StateChanged += HandleGameStateChanged;
-            RefreshVisibility();
+            GameStateManager.ActiveInstanceChanged += HandleStateSourceChanged;
+            HandleStateSourceChanged(GameStateManager.Instance);
         }
 
         private void OnDisable()
         {
-            if (observedGameState != null)
-            {
-                observedGameState.StateChanged -= HandleGameStateChanged;
-                observedGameState = null;
-            }
+            GameStateManager.ActiveInstanceChanged -= HandleStateSourceChanged;
+            GameStateManager.BindStateObserver(ref observedGameState, null, HandleGameStateChanged);
+        }
+
+        private void HandleStateSourceChanged(GameStateManager source)
+        {
+            GameStateManager.BindStateObserver(ref observedGameState, source, HandleGameStateChanged);
+            RefreshVisibility();
         }
 
         /// <summary>

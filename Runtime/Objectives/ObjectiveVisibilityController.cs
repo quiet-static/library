@@ -6,6 +6,7 @@ namespace QuietStatic.Toolkit.Objectives
     /// <summary>
     /// Shows or hides an objective UI object based on configured game states.
     /// </summary>
+    /// <remarks>Keep the controller on an object that stays enabled when the target is hidden.</remarks>
     public class ObjectiveVisibilityController : MonoBehaviour
     {
         [Header("UI Target")]
@@ -30,43 +31,20 @@ namespace QuietStatic.Toolkit.Objectives
 
         private void OnEnable()
         {
-            ObserveActiveGameState();
-            RefreshVisibility();
-        }
-
-        private void Start()
-        {
-            ObserveActiveGameState();
-            RefreshVisibility();
+            GameStateManager.ActiveInstanceChanged += HandleStateSourceChanged;
+            HandleStateSourceChanged(GameStateManager.Instance);
         }
 
         private void OnDisable()
         {
-            if (observedGameState != null)
-            {
-                observedGameState.StateChanged -= HandleGameStateChanged;
-                observedGameState = null;
-            }
+            GameStateManager.ActiveInstanceChanged -= HandleStateSourceChanged;
+            GameStateManager.BindStateObserver(ref observedGameState, null, HandleGameStateChanged);
         }
 
-        private void ObserveActiveGameState()
+        private void HandleStateSourceChanged(GameStateManager source)
         {
-            GameStateManager activeGameState = GameStateManager.Instance;
-            if (observedGameState == activeGameState)
-            {
-                return;
-            }
-
-            if (observedGameState != null)
-            {
-                observedGameState.StateChanged -= HandleGameStateChanged;
-            }
-
-            observedGameState = activeGameState;
-            if (observedGameState != null)
-            {
-                observedGameState.StateChanged += HandleGameStateChanged;
-            }
+            GameStateManager.BindStateObserver(ref observedGameState, source, HandleGameStateChanged);
+            RefreshVisibility();
         }
 
         /// <summary>

@@ -1096,7 +1096,7 @@ namespace QuietStatic.Toolkit.DebugTools
                     report.AppendLine($"{entry.Time:F3}s f{entry.Frame} [{entry.Category}] {entry.Message}");
                 string directory = Path.Combine(Application.persistentDataPath, "Diagnostics");
                 Directory.CreateDirectory(directory);
-                string path = Path.Combine(directory, $"Stolen-{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}.txt");
+                string path = Path.Combine(directory, $"diagnostics-{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}.txt");
                 File.WriteAllText(path, report.ToString());
                 GUIUtility.systemCopyBuffer = path;
                 diagnosticStatus = $"Saved {path} (path copied)";

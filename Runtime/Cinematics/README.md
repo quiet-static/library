@@ -11,7 +11,7 @@ The runner also implements `ICinematicWaitSource`, so a definition-based
 `CinematicScenePlayer` can select and await a complete scene-authored runner as one
 activity. Keep the runner's **Play On Start** disabled when the scene player owns startup.
 
-Use **Scene Tools > Cutscene Explorer** in **Tools > Quiet Static > Workspace** to create a starter runner, browse all
+Use **Scene Tools > Cutscene Explorer** in **Quiet Static > Authoring > Workspace** to create a starter runner, browse all
 cutscenes in loaded scenes, inspect their steps, select their objects, and preview a whole
 sequence or individual step in Play Mode. Scene references remain on the runner so camera
 poses, dialogue runners, and character controllers are explicit and safe to serialize.
@@ -132,7 +132,7 @@ per-beat UnityEvents are all configured there. This keeps reusable content out o
 objects while allowing local props, audio, lighting, and gameplay handlers to remain wired
 with UnityEvents.
 
-Use the **Cinematics** tab in **Tools > Quiet Static > Workspace** to create and search
+Use the **Cinematics** tab in **Quiet Static > Authoring > Workspace** to create and search
 definitions, select assets, and preview stable ID changes. Play definitions through the
 configured scene player. Existing
 `CutsceneSequenceRunner` scenes remain supported and can be migrated incrementally.

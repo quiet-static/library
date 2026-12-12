@@ -1,7 +1,9 @@
 # Managers
 
 Managers coordinate persistent, shared systems. Each manager is focused on one
-concern and most derive from `ToolkitSingleton<T>`.
+concern and most derive from `ToolkitSingleton<T>` in `Runtime/Core`. Manager
+source files live with their owning systems. This folder contains prefab compositions
+that bring several systems together.
 
 Use the provided prefabs:
 

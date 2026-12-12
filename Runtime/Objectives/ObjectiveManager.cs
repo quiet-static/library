@@ -69,6 +69,7 @@ namespace QuietStatic.Toolkit.Objectives
             new(StringComparer.Ordinal);
 
         private bool isRefreshingFromFlags;
+        private bool hasStarted;
         private FlagManager observedFlags;
 
         /// <summary>Raised after any objective lifecycle transition.</summary>
@@ -91,47 +92,56 @@ namespace QuietStatic.Toolkit.Objectives
         {
             if (Instance == this)
             {
-                ObserveActiveFlagManager();
+                FlagManager.ActiveInstanceChanged += HandleFlagSourceChanged;
+                HandleFlagSourceChanged(FlagManager.Instance);
             }
         }
 
         private void OnDisable()
         {
-            if (observedFlags != null)
-            {
-                observedFlags.FlagsChanged -= RefreshObjectivesFromFlags;
-                observedFlags = null;
-            }
+            FlagManager.ActiveInstanceChanged -= HandleFlagSourceChanged;
+            ObserveFlagManager(null);
         }
 
         private void Start()
         {
             if (Instance == this)
             {
-                ObserveActiveFlagManager();
-                RefreshObjectivesFromFlags();
+                hasStarted = true;
+                HandleFlagsChanged();
             }
         }
 
-        private void ObserveActiveFlagManager()
+        private void HandleFlagSourceChanged(FlagManager source)
         {
-            FlagManager activeFlags = FlagManager.Instance;
-            if (observedFlags == activeFlags)
+            ObserveFlagManager(source);
+            if (hasStarted && source != null)
+            {
+                // Catch up after a support scene loads or the objective manager is re-enabled.
+                HandleFlagsChanged();
+            }
+        }
+
+        private void ObserveFlagManager(FlagManager source)
+        {
+            if (ReferenceEquals(observedFlags, source))
             {
                 return;
             }
 
-            if (observedFlags != null)
+            if (observedFlags is not null)
             {
-                observedFlags.FlagsChanged -= RefreshObjectivesFromFlags;
+                observedFlags.FlagsChanged -= HandleFlagsChanged;
             }
 
-            observedFlags = activeFlags;
+            observedFlags = source;
             if (observedFlags != null)
             {
-                observedFlags.FlagsChanged += RefreshObjectivesFromFlags;
+                observedFlags.FlagsChanged += HandleFlagsChanged;
             }
         }
+
+        private void HandleFlagsChanged() => RefreshObjectivesFromFlags(observedFlags);
 
         /// <summary>Returns whether the supplied objective has been completed.</summary>
         public bool HasCompleted(ObjectiveDefinition objective)
@@ -149,7 +159,10 @@ namespace QuietStatic.Toolkit.Objectives
         /// <summary>
         /// Makes a definition active. Completed objectives are rejected unless replay is enabled.
         /// </summary>
-        public bool ActivateObjective(ObjectiveDefinition objective)
+        public bool ActivateObjective(ObjectiveDefinition objective) =>
+            ActivateObjective(objective, FlagManager.Instance);
+
+        private bool ActivateObjective(ObjectiveDefinition objective, FlagManager flagManager)
         {
             if (!CanActivate(objective))
             {
@@ -171,7 +184,7 @@ namespace QuietStatic.Toolkit.Objectives
             ActiveObjective = objective;
             onObjectiveActivated?.Invoke(objective);
             ObjectiveLifecycleChanged?.Invoke();
-            EvaluateActiveObjectiveCompletion();
+            EvaluateActiveObjectiveCompletion(flagManager);
             return true;
         }
 
@@ -303,7 +316,7 @@ namespace QuietStatic.Toolkit.Objectives
 
                 if (selected != null)
                 {
-                    ActivateObjective(selected);
+                    ActivateObjective(selected, flagManager);
                 }
                 else
                 {

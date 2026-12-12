@@ -94,6 +94,16 @@ namespace QuietStatic.Tests.EditMode
         }
 
         [Test]
+        public void EmptyAssignedCatalog_StillRejectsArbitraryFlags()
+        {
+            database = ScriptableObject.CreateInstance<FlagDatabase>();
+            CreateManager(database);
+
+            Assert.That(manager.IsKnownFlag("uncatalogued"), Is.False);
+            Assert.That(manager.TryGetValue("uncatalogued", out _), Is.False);
+        }
+
+        [Test]
         public void Dependencies_CascadeUntilStable()
         {
             FlagManager.FlagDependency second = CreateDependency(

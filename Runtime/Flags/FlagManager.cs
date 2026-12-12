@@ -77,15 +77,13 @@ namespace QuietStatic.Toolkit.Flags
         /// </summary>
         public event Action FlagsChanged;
 
+        /// <summary>Notifies toolkit observers when the initialized flag source is installed or removed.</summary>
+        internal static event Action<FlagManager> ActiveInstanceChanged;
+
         /// <summary>
         /// Stores currently active runtime flag IDs.
         /// </summary>
         private readonly HashSet<string> activeFlags = new();
-
-        /// <summary>
-        /// Cached valid IDs from the assigned database.
-        /// </summary>
-        private readonly HashSet<string> knownFlagIds = new();
 
         /// <summary>
         /// Prevents dependency evaluation from recursively restarting itself.
@@ -122,6 +120,18 @@ namespace QuietStatic.Toolkit.Flags
             }
 
             ApplyDependencies();
+            ActiveInstanceChanged?.Invoke(this);
+        }
+
+        /// <inheritdoc />
+        protected override void OnDestroy()
+        {
+            bool wasActive = Instance == this;
+            base.OnDestroy();
+            if (wasActive)
+            {
+                ActiveInstanceChanged?.Invoke(null);
+            }
         }
 
         /// <summary>
@@ -135,7 +145,30 @@ namespace QuietStatic.Toolkit.Flags
                 return false;
             }
 
-            return !Databases.Any() || knownFlagIds.Contains(flagId.Trim());
+            if (definitions.ContainsKey(flagId.Trim()))
+            {
+                return true;
+            }
+
+            // An assigned catalog restricts flags even when it contains no definitions.
+            // Inspect the configured references without enumerating the LINQ catalog view.
+            if (flagDatabase != null)
+            {
+                return false;
+            }
+
+            if (additionalFlagDatabases != null)
+            {
+                foreach (FlagDatabase database in additionalFlagDatabases)
+                {
+                    if (database != null)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
         }
 
         /// <summary>
@@ -271,19 +304,29 @@ namespace QuietStatic.Toolkit.Flags
         /// </summary>
         private void CacheDatabaseFlags()
         {
-            knownFlagIds.Clear();
-
             definitions.Clear();
             foreach (FlagDatabase database in Databases)
-            foreach (FlagDatabase.FlagDefinition definition in database.Flags ?? Array.Empty<FlagDatabase.FlagDefinition>())
             {
-                if (definition == null || string.IsNullOrWhiteSpace(definition.id)) continue;
-                string normalizedId = definition.id.Trim();
-                if (!knownFlagIds.Add(normalizedId))
-                    throw new InvalidOperationException($"Duplicate flag ID '{normalizedId}' across assigned catalogs.");
-                if (!Enum.IsDefined(typeof(FlagValueType), definition.valueType) || !definition.DefaultValue.IsValid)
-                    throw new InvalidOperationException($"Invalid type or default for flag '{normalizedId}'.");
-                definitions.Add(normalizedId, definition);
+                foreach (FlagDatabase.FlagDefinition definition in database.Flags ?? Array.Empty<FlagDatabase.FlagDefinition>())
+                {
+                    if (definition == null || string.IsNullOrWhiteSpace(definition.id))
+                    {
+                        continue;
+                    }
+
+                    string normalizedId = definition.id.Trim();
+                    if (definitions.ContainsKey(normalizedId))
+                    {
+                        throw new InvalidOperationException($"Duplicate flag ID '{normalizedId}' across assigned catalogs.");
+                    }
+
+                    if (!Enum.IsDefined(typeof(FlagValueType), definition.valueType) || !definition.DefaultValue.IsValid)
+                    {
+                        throw new InvalidOperationException($"Invalid type or default for flag '{normalizedId}'.");
+                    }
+
+                    definitions.Add(normalizedId, definition);
+                }
             }
         }
 

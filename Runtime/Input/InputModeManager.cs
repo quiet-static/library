@@ -11,8 +11,9 @@ namespace QuietStatic
     /// </summary>
     /// <remarks>
     /// Input behaviours register themselves at runtime, which makes this manager safe
-    /// to use with additive scenes. For example, a player input reader can register
-    /// when the Player scene loads and unregister when that scene unloads.
+        /// to use with additive scenes. For example, a player input reader can register
+        /// when the Player scene loads and unregister when that scene unloads. The manager
+        /// follows the active game-state source as supporting scenes load and unload.
     ///
     /// This manager does not read input itself. It only controls whether registered
     /// input readers or other input-handling behaviours are enabled.
@@ -111,11 +112,8 @@ namespace QuietStatic
         /// </summary>
         private void OnEnable()
         {
-            observedGameState = GameStateManager.Instance;
-            if (observedGameState != null)
-            {
-                observedGameState.StateChanged += HandleGameStateChanged;
-            }
+            GameStateManager.ActiveInstanceChanged += HandleStateSourceChanged;
+            GameStateManager.BindStateObserver(ref observedGameState, GameStateManager.Instance, HandleGameStateChanged);
 
             if (refreshOnEnable)
             {
@@ -128,11 +126,14 @@ namespace QuietStatic
         /// </summary>
         private void OnDisable()
         {
-            if (observedGameState != null)
-            {
-                observedGameState.StateChanged -= HandleGameStateChanged;
-                observedGameState = null;
-            }
+            GameStateManager.ActiveInstanceChanged -= HandleStateSourceChanged;
+            GameStateManager.BindStateObserver(ref observedGameState, null, HandleGameStateChanged);
+        }
+
+        private void HandleStateSourceChanged(GameStateManager source)
+        {
+            GameStateManager.BindStateObserver(ref observedGameState, source, HandleGameStateChanged);
+            RefreshForCurrentState();
         }
 
         /// <summary>

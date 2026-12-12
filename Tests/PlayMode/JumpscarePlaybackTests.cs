@@ -71,7 +71,9 @@ namespace QuietStatic.Tests.PlayMode
             Assert.That(secondary.activeSelf, Is.True);
             Assert.That(revealLight.enabled, Is.True);
 
-            for (int frame = 0; frame < 120 && sequence.IsRunning; frame++)
+            // The sequence uses real time. In batch mode many frames can run before its reveal delay elapses.
+            double deadline = Time.realtimeSinceStartupAsDouble + 2;
+            while (sequence.IsRunning && Time.realtimeSinceStartupAsDouble < deadline)
             {
                 yield return null;
             }

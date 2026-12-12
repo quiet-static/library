@@ -42,7 +42,7 @@ clutter. It listens to the neighboring `Interactable` and publishes its text thr
 `InteractionUIChannel` after a successful inspection. It contains no dialogue flow,
 flags, objective state, or progression behavior.
 
-Open **Tools > Quiet Static > Workspace** and choose **Scene Tools > Clutter Interactables** to set up selected
+Open **Quiet Static > Authoring > Workspace** and choose **Scene Tools > Clutter Interactables** to set up selected
 scene objects. The tool adds or repairs the interaction target, highlighter, trigger
 collider, interaction layer, UI channel, and flavor component without duplicating
 components. Prompts and flavor text can then be edited in that tool or in the

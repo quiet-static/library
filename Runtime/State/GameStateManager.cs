@@ -40,6 +40,9 @@ namespace QuietStatic.Toolkit.State
         /// </summary>
         public event Action<string, string> StateChanged;
 
+        /// <summary>Notifies toolkit observers when the active state source is initialized or destroyed.</summary>
+        internal static event Action<GameStateManager> ActiveInstanceChanged;
+
         /// <summary>
         /// Gets the current high-level game state.
         /// </summary>
@@ -58,6 +61,42 @@ namespace QuietStatic.Toolkit.State
                 ? "Starting"
                 : startingState.Trim();
             lastScheduledState = CurrentState;
+            ActiveInstanceChanged?.Invoke(this);
+        }
+
+        /// <inheritdoc />
+        protected override void OnDestroy()
+        {
+            bool wasActive = Instance == this;
+            base.OnDestroy();
+            if (wasActive)
+            {
+                ActiveInstanceChanged?.Invoke(null);
+            }
+        }
+
+        /// <summary>Moves a toolkit listener to the replacement state source, or detaches it.</summary>
+        internal static void BindStateObserver(
+            ref GameStateManager observedSource,
+            GameStateManager replacement,
+            Action<string, string> listener)
+        {
+            if (ReferenceEquals(observedSource, replacement))
+            {
+                return;
+            }
+
+            // A destroyed Unity object can still hold a managed event reference.
+            if (observedSource is not null)
+            {
+                observedSource.StateChanged -= listener;
+            }
+
+            observedSource = replacement;
+            if (observedSource != null)
+            {
+                observedSource.StateChanged += listener;
+            }
         }
 
         /// <summary>
