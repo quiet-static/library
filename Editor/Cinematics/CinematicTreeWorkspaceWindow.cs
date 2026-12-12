@@ -20,8 +20,11 @@ namespace QuietStatic.Toolkit.Editor.Cinematics
         private bool preview;
         private double previewStart;
 
-        [MenuItem("Tools/Quiet Static/Cinematics/Cinematic Trees")]
+        /// <summary>Opens the editor with the selected cinematic tree, if one is selected.</summary>
+        [MenuItem(QuietStaticMenuPaths.CinematicTrees, false, 2)]
         public static void Open() => Open(Selection.activeObject as CinematicTree);
+
+        /// <summary>Opens the editor and focuses <paramref name="value"/> when it is supplied.</summary>
         public static void Open(CinematicTree value)
         {
             var window = GetWindow<CinematicTreeWorkspaceWindow>("Cinematic Trees");
@@ -30,7 +33,7 @@ namespace QuietStatic.Toolkit.Editor.Cinematics
         }
         [OnOpenAsset] private static bool OpenAsset(int id, int line)
         {
-            if (EditorUtility.InstanceIDToObject(id) is not CinematicTree selectedTree) return false;
+            if (EditorUtility.EntityIdToObject(id) is not CinematicTree selectedTree) return false;
             Open(selectedTree);
             return true;
         }

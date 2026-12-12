@@ -9,7 +9,7 @@ namespace QuietStatic.Toolkit.DebugTools.Editor
     /// Provides Unity menu shortcuts for adding debug tooling components to a scene.
     /// </summary>
     /// <remarks>
-    /// Each helper is exposed both in the project Tools menu and in the GameObject creation menu.
+    /// The dashboard is available from the Quiet Static menu and the GameObject creation menu.
     /// Creation is registered with Unity's Undo system, so a user can undo the entire new object
     /// in one step. <see cref="GameObjectUtility.SetParentAndAlign(GameObject, GameObject)"/> also
     /// gives context-menu creations the selected parent and the same alignment behavior as native
@@ -17,14 +17,13 @@ namespace QuietStatic.Toolkit.DebugTools.Editor
     /// </remarks>
     public static class DebugToolsMenu
     {
-        private const string DashboardMenuPath = "Tools/Quiet Static/Debug Dashboard";
         private const string GameObjectDashboardMenuPath = "GameObject/Quiet Static/Debug Tools/Create Dashboard";
         private const string GameObjectTeleportAreaMenuPath = "GameObject/Quiet Static/Debug Tools/Create Teleport Area";
 
         /// <summary>
-        /// Creates a dashboard below the current Hierarchy selection from the global Tools menu.
+        /// Creates a dashboard below the current Hierarchy selection from the Quiet Static menu.
         /// </summary>
-        [MenuItem(DashboardMenuPath)]
+        [MenuItem(QuietStatic.Toolkit.Editor.QuietStaticMenuPaths.CreateDebugDashboard, false, 50)]
         private static void CreateDashboardFromToolsMenu()
         {
             CreateDashboard(Selection.activeGameObject);

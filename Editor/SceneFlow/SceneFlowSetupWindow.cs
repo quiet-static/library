@@ -19,7 +19,7 @@ namespace QuietStatic.Toolkit.Editor.SceneFlow
         private SceneFlowRequestChannel requestChannel;
         private Vector2 scroll;
 
-        [MenuItem(QuietStaticMenuPaths.ProjectSetup, false, 3)]
+        [MenuItem(QuietStaticMenuPaths.ProjectSetup, false, 30)]
         public static void Open()
         {
             GetWindow<SceneFlowSetupWindow>("Scene Flow Setup");

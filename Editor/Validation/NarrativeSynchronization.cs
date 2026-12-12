@@ -11,25 +11,63 @@ namespace QuietStatic.Toolkit.Editor.Validation
     /// <summary>Read-only semantic synchronization checks for authoring and generated JSON.</summary>
     public static class NarrativeSynchronization
     {
+        internal const string SettingsPath = "ProjectSettings/QuietStaticNarrativeSources.json";
+        internal const string InvalidSourceConfigurationCode = "QS1105";
+
+        /// <summary>Diagnostic emitted when a generated source has no authoring counterpart.</summary>
         public const string MissingAuthoringSourceCode = "QS1101";
+        /// <summary>Diagnostic emitted when the two copies have different content.</summary>
         public const string StaleGeneratedSourceCode = "QS1102";
+        /// <summary>Diagnostic emitted when an authoring source is absent from the generated manifest.</summary>
         public const string MissingGeneratedSourceCode = "QS1103";
+        /// <summary>Diagnostic emitted when the generated folder has an undeclared source.</summary>
         public const string OrphanGeneratedSourceCode = "QS1104";
 
-        public static IReadOnlyList<ValidationIssue> ScanProject()
+        /// <summary>Checks the configured source mirror. Projects without mirror settings skip this check.</summary>
+        public static IReadOnlyList<ValidationIssue> ScanProject() =>
+            ScanProject(Path.GetFullPath(Path.Combine(Application.dataPath, "..")));
+
+        internal static IReadOnlyList<ValidationIssue> ScanProject(string projectRoot)
         {
-            string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
-            string authoringRoot = Path.Combine(projectRoot, "Authoring", "Narrative");
-            string generatedRoot = Path.Combine(projectRoot, "Assets", "Generated", "NarrativeSources");
+            string settingsFile = Path.Combine(projectRoot, SettingsPath);
+            if (!File.Exists(settingsFile))
+                return Array.Empty<ValidationIssue>();
+
+            try
+            {
+                SourceSettings settings = JsonUtility.FromJson<SourceSettings>(File.ReadAllText(settingsFile));
+                string authoringRoot = ResolveProjectFolder(projectRoot, settings?.authoringFolder);
+                string generatedRoot = ResolveProjectFolder(projectRoot, settings?.generatedFolder);
+                if (!Directory.Exists(authoringRoot))
+                    throw new DirectoryNotFoundException($"Authoring folder '{settings.authoringFolder}' does not exist.");
+                if (Path.GetRelativePath(authoringRoot, generatedRoot) == ".")
+                    throw new ArgumentException("The authoring and generated folders must be distinct.");
+
+                return ScanSources(authoringRoot, generatedRoot);
+            }
+            catch (Exception exception) when (exception is ArgumentException or IOException or UnauthorizedAccessException)
+            {
+                return new[] { Issue(InvalidSourceConfigurationCode, exception.Message, SettingsPath) };
+            }
+        }
+
+        private static string ResolveProjectFolder(string projectRoot, string configuredPath)
+        {
+            if (string.IsNullOrWhiteSpace(configuredPath) || Path.IsPathRooted(configuredPath))
+                throw new ArgumentException("Set authoringFolder and generatedFolder to folders relative to the project root.");
+            string folder = Path.GetFullPath(Path.Combine(projectRoot, configuredPath));
+            string relative = Normalize(Path.GetRelativePath(projectRoot, folder));
+            if (relative is "." or ".." || relative.StartsWith("../", StringComparison.Ordinal) || Path.IsPathRooted(relative))
+                throw new ArgumentException($"Narrative source folder '{configuredPath}' must be inside the project.");
+            return folder;
+        }
+
+        private static IReadOnlyList<ValidationIssue> ScanSources(string authoringRoot, string generatedRoot)
+        {
             string manifestPath = Path.Combine(
                 generatedRoot,
                 NarrativeBatchJsonImporter.ManifestFileName);
             var issues = new List<ValidationIssue>();
-            if (!File.Exists(manifestPath) || !Directory.Exists(authoringRoot))
-            {
-                return issues;
-            }
-
             NarrativeBatchJsonImporter.Plan plan = NarrativeBatchJsonImporter.Preflight(manifestPath);
             var expected = new HashSet<string>(
                 plan.Documents.Select(document => Normalize(document.RelativePath)),
@@ -114,5 +152,12 @@ namespace QuietStatic.Toolkit.Editor.Validation
 
         private static ValidationIssue Issue(string code, string message, string path) =>
             new(ValidationSeverity.Error, "Narrative Synchronization", message, null, path, code);
+
+        [Serializable]
+        private sealed class SourceSettings
+        {
+            public string authoringFolder = string.Empty;
+            public string generatedFolder = string.Empty;
+        }
     }
 }

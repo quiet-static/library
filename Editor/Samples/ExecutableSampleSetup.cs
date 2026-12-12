@@ -26,11 +26,8 @@ namespace QuietStatic.Toolkit.Editor.Samples
             "QuietStaticSampleContent"
         };
 
-        [MenuItem(
-            QuietStaticMenuPaths.Root +
-            "Samples/Import and Open Executable Example",
-            false,
-            20)]
+        /// <summary>Imports the executable sample, configures its build scenes, and opens its bootstrap scene.</summary>
+        [MenuItem(QuietStaticMenuPaths.ExecutableSample, false, 31)]
         public static void ImportAndOpen()
         {
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())

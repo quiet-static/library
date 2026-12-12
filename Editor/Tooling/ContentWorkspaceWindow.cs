@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 using QuietStatic.Toolkit.Editor.Cinematics;
 using QuietStatic.Toolkit.Editor.Characters.NPC;
 using QuietStatic.Toolkit.Editor.Interactions;
+using QuietStatic.Toolkit.Editor.Materials;
 using QuietStatic.Toolkit.Editor.Validation;
 
 namespace QuietStatic.Toolkit.Editor.Tooling
@@ -40,7 +41,7 @@ namespace QuietStatic.Toolkit.Editor.Tooling
         [MenuItem(QuietStaticMenuPaths.Workspace, false, 1)]
         public static void Open() => GetWindow<ContentWorkspaceWindow>("Content Workspace");
 
-        [MenuItem(QuietStaticMenuPaths.ValidateProject, false, 2)]
+        [MenuItem(QuietStaticMenuPaths.ValidateProject, false, 40)]
         private static void OpenProblems() => Open("problems");
 
         /// <summary>Opens a workspace view and optionally focuses its asset or scene object.</summary>
@@ -85,6 +86,7 @@ namespace QuietStatic.Toolkit.Editor.Tooling
             AddCommands(toolbar, "Scene Tools", "Open dedicated interaction, cinematic, and scene wiring tools.",
                 ("Interaction Explorer", InteractableExplorerWindow.Open),
                 (QuietStaticMenuPaths.PropManagementTitle, ClutterBuilderWindow.Open),
+                (QuietStaticMenuPaths.ShaderAndMaterialsTitle, ShaderMaterialsWindow.Open),
                 ("Clutter Interactables", ClutterInteractableWindow.Open),
                 ("Cutscene Explorer", CutsceneExplorerWindow.Open),
                 ("Cinematic Launch Routes", CinematicLaunchOverview.Open),

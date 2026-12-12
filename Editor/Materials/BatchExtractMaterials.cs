@@ -10,7 +10,7 @@ using QuietStatic.Toolkit.Editor;
 /// </summary>
 /// <remarks>
 /// Open from
-/// <c>Tools &gt; Quiet Static &gt; Asset Utilities &gt; Materials &gt; Batch Extract Materials</c>,
+/// <c>Quiet Static &gt; Utilities &gt; Materials &gt; Batch Extract Materials</c>,
 /// choose an Assets-relative destination, add model assets, review each extraction/remapping
 /// decision, and then apply. Model importer changes are saved and reimported, so use version
 /// control before processing large batches.
@@ -225,13 +225,51 @@ public class BatchExtractMaterials : EditorWindow
 
 	private Vector2 scrollPos;
 
-	[MenuItem( QuietStaticMenuPaths.MaterialUtilities + "Batch Extract Materials" )]
-	private static void Init()
+	[MenuItem(QuietStaticMenuPaths.MaterialUtilities + "Batch Extract Materials", false, 63)]
+	private static void Init() => OpenWindow();
+
+	/// <summary>Opens the extractor and queues project models alongside existing selections.</summary>
+	/// <returns>Whether the extractor is accepting model selections.</returns>
+	internal static bool OpenForModels( IEnumerable<string> modelPaths )
+	{
+		BatchExtractMaterials window = OpenWindow();
+		window.Focus();
+		if( !window.inModelSelectionPhase )
+			return false;
+
+		var queuedModels = new HashSet<GameObject>();
+		foreach( ExtractData data in window.modelData )
+			if( data.model )
+				queuedModels.Add( data.model );
+
+		foreach( string path in modelPaths )
+		{
+			if( string.IsNullOrEmpty( path ) || !path.StartsWith( "Assets/", System.StringComparison.Ordinal ) ||
+			    !( AssetImporter.GetAtPath( path ) is ModelImporter ) )
+				continue;
+
+			GameObject model = AssetDatabase.LoadMainAssetAtPath( path ) as GameObject;
+			if( !model || !queuedModels.Add( model ) )
+				continue;
+
+			int emptyRow = window.modelData.FindIndex( data => !data.model );
+			if( emptyRow >= 0 )
+				window.modelData[emptyRow] = new ExtractData( model );
+			else
+				window.modelData.Add( new ExtractData( model ) );
+		}
+
+		window.Repaint();
+		return true;
+	}
+
+	private static BatchExtractMaterials OpenWindow()
 	{
 		BatchExtractMaterials window = GetWindow<BatchExtractMaterials>();
 		window.titleContent = new GUIContent( "Extract Materials" );
 		window.minSize = new Vector2( 300f, 120f );
 		window.Show();
+		return window;
 	}
 
 	private void OnDestroy()
