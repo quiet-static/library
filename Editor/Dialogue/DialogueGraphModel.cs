@@ -135,8 +135,7 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
                 }
             }
 
-            var reachable = new HashSet<int>();
-            Visit(tree.StartNodeIndex, source, reachable);
+            HashSet<int> reachable = FindReachableNodes(tree.StartNodeIndex, source);
             var unreachable = new List<int>();
             for (int index = 0; index < source.Length; index++)
             {
@@ -173,22 +172,21 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
                 edgeId, source, target, sourceId, targetId, label, choiceIndex, broken));
         }
 
-        private static void Visit(int index, DialogueTree.Node[] nodes, ISet<int> visited)
+        internal static HashSet<int> FindReachableNodes(int start, DialogueTree.Node[] nodes)
         {
-            if (index < 0 || index >= nodes.Length || !visited.Add(index) || nodes[index] == null)
+            var visited = new HashSet<int>();
+            var pending = new Stack<int>();
+            pending.Push(start);
+            while (pending.TryPop(out int index))
             {
-                return;
+                if (index < 0 || index >= nodes.Length || !visited.Add(index) || nodes[index] == null)
+                    continue;
+                DialogueTree.Node node = nodes[index];
+                pending.Push(node.nextNodeIndex);
+                foreach (DialogueTree.Choice choice in node.choices ?? Array.Empty<DialogueTree.Choice>())
+                    if (choice != null) pending.Push(choice.nextNodeIndex);
             }
-
-            DialogueTree.Node node = nodes[index];
-            Visit(node.nextNodeIndex, nodes, visited);
-            foreach (DialogueTree.Choice choice in node.choices ?? Array.Empty<DialogueTree.Choice>())
-            {
-                if (choice != null)
-                {
-                    Visit(choice.nextNodeIndex, nodes, visited);
-                }
-            }
+            return visited;
         }
     }
 }

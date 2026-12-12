@@ -16,25 +16,25 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             "__QUIET_STATIC_JSON_NULL_TARGET_C8D7B38E__";
 
         [Serializable]
-        private sealed class Document
+        private class Document
         {
             public int schemaVersion = 1;
             public string treeId;
-            public string unityAssetPath;
             public string startNode;
             public Node[] nodes;
         }
 
         [Serializable]
-        private sealed class LinkedDocument
+        private class LinkedDocument : Document
         {
-            public int schemaVersion = 1;
-            public string treeId;
-            public string unityAssetPath;
             public string flagCatalog;
-            public string startNode;
-            public Node[] nodes;
         }
+
+        [Serializable]
+        private sealed class ProjectDocument : Document { public string unityAssetPath; }
+
+        [Serializable]
+        private sealed class LinkedProjectDocument : LinkedDocument { public string unityAssetPath; }
 
         [Serializable]
         private sealed class Node
@@ -65,7 +65,7 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             public FlagComparison[] comparisons;
         }
 
-        /// <summary>Validates a tree for a lossless authorer migration.</summary>
+        /// <summary>Validates a tree for lossless JSON export.</summary>
         public static IReadOnlyList<string> Validate(
             DialogueTree tree,
             string treeId = null,
@@ -80,8 +80,6 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
 
             string resolvedTreeId = NarrativeJsonPathUtility.ResolveAssetIdentity(tree, treeId);
             NarrativeJsonPathUtility.ValidateIdentity(resolvedTreeId, "treeId", errors);
-            if (NarrativeJsonPathUtility.GetUnityAssetPath(tree) == null)
-                errors.Add("The DialogueTree must be saved as an asset below Assets.");
             if (flagCatalog != null)
                 ValidateFlagCatalogPath(flagCatalog, errors);
 
@@ -137,12 +135,20 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
 
         /// <summary>
         /// Builds version-one authorer JSON while preserving both linear flow and choices.
-        /// Every source node must have an explicit stable ID.
+        /// Every source node must have an explicit stable ID. A saved project asset includes its migration path.
         /// </summary>
-        public static string BuildJson(
-            DialogueTree tree,
-            string treeId = null,
-            string flagCatalog = null)
+        public static string BuildJson(DialogueTree tree, string treeId = null, string flagCatalog = null) =>
+            BuildJson(tree, treeId, flagCatalog, NarrativeJsonPathUtility.GetUnityAssetPath(tree));
+
+        /// <summary>Builds version-one JSON that can be imported into another project without a Unity asset destination.</summary>
+        /// <param name="tree">Editable, generated, or in-memory dialogue with stable node IDs.</param>
+        /// <param name="treeId">Optional interchange identity. Falls back to the asset or object name.</param>
+        /// <param name="flagCatalog">Optional relative path to a JSON flag catalog.</param>
+        /// <returns>The validated JSON document.</returns>
+        public static string BuildPortableJson(DialogueTree tree, string treeId = null, string flagCatalog = null) =>
+            BuildJson(tree, treeId, flagCatalog, null);
+
+        private static string BuildJson(DialogueTree tree, string treeId, string flagCatalog, string assetPath)
         {
             IReadOnlyList<string> errors = Validate(tree, treeId, flagCatalog);
             if (errors.Count > 0)
@@ -150,43 +156,40 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
 
             DialogueTree.Node[] sourceNodes = tree.Nodes;
             string[] ids = BuildNodeIds(sourceNodes, new List<string>());
+            // JsonUtility writes a null string as an empty string. Reserve a marker outside this tree's IDs
+            // and replace it only in destination properties so authored text remains untouched.
+            var uniqueIds = new HashSet<string>(ids, StringComparer.Ordinal);
+            string endMarker = NullTargetSentinel;
+            while (uniqueIds.Contains(endMarker)) endMarker += "_";
             Node[] nodes = sourceNodes.Select((node, index) => new Node
             {
                 id = ids[index],
                 speaker = node.speaker ?? string.Empty,
                 text = node.line ?? string.Empty,
                 presentationTags = node.presentationTags ?? Array.Empty<string>(),
-                next = ResolveTargetId(node.nextNodeIndex, ids),
+                next = ResolveTargetId(node.nextNodeIndex, ids, endMarker),
                 flagsToSetOnEnter = node.flagsToSetOnEnter ?? Array.Empty<string>(),
                 choices = (node.choices ?? Array.Empty<DialogueTree.Choice>())
                     .Select(choice => new Choice
                     {
                         text = choice.text,
-                        next = ResolveTargetId(choice.nextNodeIndex, ids),
+                        next = ResolveTargetId(choice.nextNodeIndex, ids, endMarker),
                         flagsToSet = choice.flagsToSet ?? Array.Empty<string>(),
                         condition = BuildCondition(choice.availabilityRequirement),
                     }).ToArray(),
             }).ToArray();
-            string resolvedTreeId = NarrativeJsonPathUtility.ResolveAssetIdentity(tree, treeId);
-            string unityAssetPath = NarrativeJsonPathUtility.GetUnityAssetPath(tree);
-            object document = flagCatalog == null
-                ? new Document
-                {
-                    treeId = resolvedTreeId,
-                    unityAssetPath = unityAssetPath,
-                    startNode = ids[tree.StartNodeIndex],
-                    nodes = nodes,
-                }
-                : new LinkedDocument
-                {
-                    treeId = resolvedTreeId,
-                    unityAssetPath = unityAssetPath,
-                    flagCatalog = flagCatalog,
-                    startNode = ids[tree.StartNodeIndex],
-                    nodes = nodes,
-                };
+            Document document = (assetPath, flagCatalog) switch
+            {
+                (null, null) => new Document(),
+                (null, _) => new LinkedDocument { flagCatalog = flagCatalog },
+                (_, null) => new ProjectDocument { unityAssetPath = assetPath },
+                _ => new LinkedProjectDocument { flagCatalog = flagCatalog, unityAssetPath = assetPath },
+            };
+            document.treeId = NarrativeJsonPathUtility.ResolveAssetIdentity(tree, treeId);
+            document.startNode = ids[tree.StartNodeIndex];
+            document.nodes = nodes;
             string json = JsonUtility.ToJson(document, true)
-                .Replace("\"" + NullTargetSentinel + "\"", "null") +
+                .Replace($"\"next\": \"{endMarker}\"", "\"next\": null") +
                 Environment.NewLine;
             DialogueJsonImporter.ValidateJson(json, "exported dialogue");
             return json;
@@ -203,7 +206,9 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
                 BuildJson(tree, treeId, flagCatalog));
 
         /// <summary>Prompts for a destination and exports one DialogueTree.</summary>
-        public static string ExportWithSavePanel(DialogueTree tree)
+        public static string ExportWithSavePanel(DialogueTree tree) => ExportWithSavePanel(tree, false);
+
+        internal static string ExportWithSavePanel(DialogueTree tree, bool portable)
         {
             if (tree == null)
                 throw new ArgumentNullException(nameof(tree));
@@ -213,7 +218,8 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
                 NarrativeJsonPathUtility.GetInitialFolder(tree),
                 id + ".json",
                 "json");
-            return string.IsNullOrEmpty(path) ? null : Export(tree, path);
+            if (string.IsNullOrEmpty(path)) return null;
+            return portable ? NarrativeJsonPathUtility.WriteJson(path, BuildPortableJson(tree)) : Export(tree, path);
         }
 
         [MenuItem(QuietStaticMenuPaths.AssetExport + "Dialogue Tree...")]
@@ -262,8 +268,8 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             return ids;
         }
 
-        private static string ResolveTargetId(int index, IReadOnlyList<string> ids) =>
-            index < 0 ? NullTargetSentinel : ids[index];
+        private static string ResolveTargetId(int index, IReadOnlyList<string> ids, string endMarker) =>
+            index < 0 ? endMarker : ids[index];
 
         private static Condition BuildCondition(FlagRequirement requirement) => new()
         {

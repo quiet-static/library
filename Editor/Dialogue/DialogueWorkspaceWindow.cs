@@ -30,18 +30,21 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
         private string speakerFilter = string.Empty;
         private string flagFilter = string.Empty;
         private bool issuesOnly;
+        private DialogueAssetReport activeReport;
         private Vector2 browserScroll;
         private string simulatedFlags = string.Empty;
         [SerializeField, Tooltip("Explicit typed values for path simulation. Missing non-Boolean values fail their comparisons.")]
         private List<QuietStatic.Toolkit.Flags.FlagValueEntry> simulatedValues = new();
         private string graphSearch = string.Empty;
 
+        /// <summary>Opens the workspace and loads the selected dialogue tree, if any.</summary>
         public static void Open()
         {
             DialogueWorkspaceWindow window = GetWindow<DialogueWorkspaceWindow>("Dialogue");
             if (Selection.activeObject is DialogueTree selected) window.SetTree(selected);
         }
 
+        /// <summary>Opens the workspace for the supplied dialogue tree.</summary>
         public static void Open(DialogueTree selected)
         {
             DialogueWorkspaceWindow window = GetWindow<DialogueWorkspaceWindow>("Dialogue");
@@ -58,6 +61,7 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             window.SetTree(Selection.activeObject as DialogueTree);
         }
 
+        /// <summary>Builds the graph and browser when Unity initializes the window.</summary>
         public void CreateGUI()
         {
             var toolbar = new Toolbar();
@@ -78,7 +82,14 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             toolbar.Add(search);
             toolbar.Add(new ToolbarButton(() => { if (tree != null) AssetDatabase.SaveAssetIfDirty(tree); }) { text = "Save" });
             toolbar.Add(new ToolbarButton(Revert) { text = "Revert" });
-            toolbar.Add(new ToolbarButton(Export) { text = "Export JSON" });
+            var json = new ToolbarMenu { text = "JSON" };
+            json.menu.AppendAction("Import Dialogue JSON…", _ => OpenJsonSource(reimport: false));
+            json.menu.AppendAction("Reimport Source", _ => OpenJsonSource(reimport: true), _ =>
+                tree != null && tree.GeneratedFromJson && !string.IsNullOrWhiteSpace(tree.SourceJsonPath)
+                    ? DropdownMenuAction.Status.Normal : DropdownMenuAction.Status.Disabled);
+            json.menu.AppendAction("Export Portable JSON…", _ => Export(portable: true), ExportStatus);
+            json.menu.AppendAction("Export JSON for In-place Migration…", _ => Export(portable: false), ExportStatus);
+            toolbar.Add(json);
             toolbar.Add(new ToolbarButton(CreateEditableCopy) { text = "Editable Copy" });
             var graphTab = graphToggle = new ToolbarToggle { text = "Graph", value = true };
             var browseTab = browserToggle = new ToolbarToggle { text = "Browse" };
@@ -123,10 +134,18 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
         }
 
         private void OnEnable() => Undo.undoRedoPerformed += Refresh;
-        private void OnDisable() => Undo.undoRedoPerformed -= Refresh;
+        private void OnDisable()
+        {
+            Undo.undoRedoPerformed -= Refresh;
+            EditorApplication.delayCall -= Refresh;
+        }
         private void OnFocus() => Refresh();
 
-        private void QueueRefresh() => EditorApplication.delayCall += () => { if (this != null) Refresh(); };
+        private void QueueRefresh()
+        {
+            EditorApplication.delayCall -= Refresh;
+            EditorApplication.delayCall += Refresh;
+        }
 
         private void SetTree(DialogueTree value)
         {
@@ -141,6 +160,7 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
         {
             if (canvas == null) return;
             model = tree == null ? null : DialogueGraphModelBuilder.Build(tree);
+            activeReport = tree == null ? null : DialogueAnalysis.Analyze(tree);
             canvas.Populate(tree, model);
             status.text = tree == null ? "Select a DialogueTree" :
                 $"{model.Nodes.Count} nodes • {model.Edges.Count} links • " +
@@ -157,9 +177,8 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             }
             if (tree.GeneratedFromJson)
             {
-                EditorGUILayout.HelpBox("This tree is generated and intentionally read-only. Reimport its source or create an editable copy.", MessageType.Warning);
+                EditorGUILayout.HelpBox("This tree is generated. Use JSON > Reimport Source to refresh it, or Editable Copy to author a separate tree here.", MessageType.Info);
                 EditorGUILayout.LabelField("Source", string.IsNullOrWhiteSpace(tree.SourceJsonPath) ? "<Missing source path>" : tree.SourceJsonPath);
-                if (GUILayout.Button("Create Editable Copy")) CreateEditableCopy();
             }
 
             scroll = EditorGUILayout.BeginScrollView(scroll);
@@ -175,22 +194,23 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
                 .ToDictionary(group => group.Key, group => group.First().value, StringComparer.Ordinal);
             using var serialized = new SerializedObject(tree);
             serialized.Update();
-            using (new EditorGUI.DisabledScope(tree.GeneratedFromJson))
+            SerializedProperty nodes = serialized.FindProperty("nodes");
+            int index = Array.FindIndex(tree.Nodes ?? Array.Empty<DialogueTree.Node>(), node => node?.id == selectedNodeId);
+            index = DrawNodePicker(tree, index);
+            if (index >= 0 && index < nodes.arraySize)
             {
-                SerializedProperty nodes = serialized.FindProperty("nodes");
-                int index = Array.FindIndex(tree.Nodes ?? Array.Empty<DialogueTree.Node>(), node => node?.id == selectedNodeId);
-                index = DrawNodePicker(tree, index);
-                if (index >= 0 && index < nodes.arraySize)
-                {
-                    SerializedProperty node = nodes.GetArrayElementAtIndex(index);
-                    selectedNodeId = node.FindPropertyRelative("id").stringValue;
+                SerializedProperty node = nodes.GetArrayElementAtIndex(index);
+                selectedNodeId = node.FindPropertyRelative("id").stringValue;
+                using (new EditorGUI.DisabledScope(tree.GeneratedFromJson))
                     DrawNodeFields(tree, node, index);
-                    int[] available = DialoguePathPreview.AvailableChoiceIndexes(tree.Nodes[index], previewFlags, previewValues);
-                    if ((tree.Nodes[index].choices?.Length ?? 0) > 0)
-                        EditorGUILayout.LabelField("Preview Available", available.Length == 0 ? "<None>" : string.Join(", ", available.Select(choice => (choice + 1).ToString())));
-                    using (new EditorGUILayout.HorizontalScope())
+                int[] available = DialoguePathPreview.AvailableChoiceIndexes(tree.Nodes[index], previewFlags, previewValues);
+                if ((tree.Nodes[index]?.choices?.Length ?? 0) > 0)
+                    EditorGUILayout.LabelField("Preview Available", available.Length == 0 ? "<None>" : string.Join(", ", available.Select(choice => (choice + 1).ToString())));
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    if (GUILayout.Button("Frame Node")) canvas?.FrameNode(selectedNodeId);
+                    using (new EditorGUI.DisabledScope(tree.GeneratedFromJson))
                     {
-                        if (GUILayout.Button("Frame Node")) canvas?.FrameNode(selectedNodeId);
                         if (GUILayout.Button("Set Entry"))
                         {
                             serialized.ApplyModifiedProperties();
@@ -205,18 +225,16 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
                         }
                     }
                 }
-                if (serialized.ApplyModifiedProperties())
-                {
-                    EditorUtility.SetDirty(tree);
-                    QueueRefresh();
-                }
+            }
+            if (serialized.ApplyModifiedProperties())
+            {
+                EditorUtility.SetDirty(tree);
+                QueueRefresh();
             }
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Validation", EditorStyles.boldLabel);
-            foreach (int index in model?.UnreachableNodeIndexes ?? Array.Empty<int>())
-                EditorGUILayout.HelpBox($"Node '{model.Nodes[index].StableId}' is unreachable from the entry node.", MessageType.Warning);
-            foreach (string id in model?.DuplicateStableIds ?? Array.Empty<string>())
-                EditorGUILayout.HelpBox($"Stable node ID '{id}' is duplicated.", MessageType.Error);
+            foreach (ValidationIssue issue in activeReport?.Issues ?? Array.Empty<ValidationIssue>())
+                EditorGUILayout.HelpBox(issue.Message, issue.Severity == ValidationSeverity.Error ? MessageType.Error : MessageType.Warning);
             EditorGUILayout.EndScrollView();
         }
 
@@ -333,8 +351,11 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             if (issuesOnly && report.Issues.Count == 0) return false;
             bool Contains(string source, string value) => string.IsNullOrWhiteSpace(value) ||
                 (!string.IsNullOrWhiteSpace(source) && source.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0);
-            return Contains(report.Tree.name, browserSearch) || report.Nodes.Any(node =>
-                (Contains(node.Node?.speaker, browserSearch) || Contains(node.Node?.line, browserSearch) || node.Flags.Any(flag => Contains(flag, browserSearch))) &&
+            bool treeMatches = Contains(report.Tree.name, browserSearch);
+            if (treeMatches && string.IsNullOrWhiteSpace(speakerFilter) && string.IsNullOrWhiteSpace(flagFilter)) return true;
+            return report.Nodes.Any(node =>
+                (treeMatches || Contains(node.Node?.speaker, browserSearch) || Contains(node.Node?.line, browserSearch) ||
+                 node.Flags.Any(flag => Contains(flag, browserSearch))) &&
                 Contains(node.Node?.speaker, speakerFilter) &&
                 (string.IsNullOrWhiteSpace(flagFilter) || node.Flags.Any(flag => Contains(flag, flagFilter))));
         }
@@ -392,10 +413,28 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             SetTree(copy);
         }
 
-        private void Export()
+        private void OpenJsonSource(bool reimport)
+        {
+            try
+            {
+                DialogueTree imported = reimport ? DialogueJsonImporter.ReimportSource(tree) : DialogueJsonImporter.ChooseAndImport();
+                if (imported == null) return;
+                Selection.activeObject = imported;
+                SetTree(imported);
+            }
+            catch (Exception exception)
+            {
+                EditorUtility.DisplayDialog("Dialogue Import Failed", exception.Message, "OK");
+            }
+        }
+
+        private DropdownMenuAction.Status ExportStatus(DropdownMenuAction _) =>
+            tree == null ? DropdownMenuAction.Status.Disabled : DropdownMenuAction.Status.Normal;
+
+        private void Export(bool portable)
         {
             if (tree == null) return;
-            try { DialogueJsonExporter.ExportWithSavePanel(tree); }
+            try { DialogueJsonExporter.ExportWithSavePanel(tree, portable); }
             catch (Exception exception) { EditorUtility.DisplayDialog("Dialogue Export Failed", exception.Message, "OK"); }
         }
 

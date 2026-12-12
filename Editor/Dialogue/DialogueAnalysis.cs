@@ -28,38 +28,24 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
         public bool Reachable { get; }
         public IReadOnlyList<ValidationIssue> Issues { get; }
 
+        /// <summary>Gets stable flag IDs assigned or tested by this node and its choices.</summary>
         public IEnumerable<string> Flags
         {
             get
             {
                 if (Node == null)
                 {
-                    yield break;
+                    return Array.Empty<string>();
                 }
 
-                foreach (string flag in Node.flagsToSetOnEnter ?? Array.Empty<string>())
-                {
-                    if (!string.IsNullOrWhiteSpace(flag))
-                    {
-                        yield return flag.Trim();
-                    }
-                }
-
-                foreach (DialogueTree.Choice choice in Node.choices ?? Array.Empty<DialogueTree.Choice>())
-                {
-                    if (choice == null)
-                    {
-                        continue;
-                    }
-
-                    foreach (string flag in choice.flagsToSet ?? Array.Empty<string>())
-                    {
-                        if (!string.IsNullOrWhiteSpace(flag))
-                        {
-                            yield return flag.Trim();
-                        }
-                    }
-                }
+                return (Node.flagsToSetOnEnter ?? Array.Empty<string>())
+                    .Concat((Node.choices ?? Array.Empty<DialogueTree.Choice>())
+                        .Where(choice => choice != null)
+                        .SelectMany(choice => (choice.flagsToSet ?? Array.Empty<string>())
+                            .Concat(DialogueAnalysis.ConditionFlags(choice.availabilityRequirement))))
+                    .Where(flag => !string.IsNullOrWhiteSpace(flag))
+                    .Select(flag => flag.Trim())
+                    .Distinct(StringComparer.Ordinal);
             }
         }
     }
@@ -96,19 +82,19 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
     /// </summary>
     public static class DialogueAnalysis
     {
+        /// <summary>Checks one tree against the project flag catalogs without scanning asset dependencies.</summary>
+        /// <param name="tree">Tree to inspect, including its unsaved serialized changes.</param>
+        /// <returns>Structural, reachability, and flag diagnostics for the tree.</returns>
+        public static DialogueAssetReport Analyze(DialogueTree tree)
+        {
+            if (tree == null) throw new ArgumentNullException(nameof(tree));
+            return CreateReport(tree, AssetDatabase.GetAssetPath(tree), LoadKnownFlags(), Array.Empty<string>());
+        }
+
+        /// <summary>Checks all project trees and lists project assets with direct references to them.</summary>
         public static IReadOnlyList<DialogueAssetReport> ScanProject()
         {
-            var knownFlags = new HashSet<string>(
-                AssetDatabase.FindAssets("t:FlagDatabase")
-                    .Select(AssetDatabase.GUIDToAssetPath)
-                    .Select(AssetDatabase.LoadAssetAtPath<FlagDatabase>)
-                    .Where(database => database != null)
-                    .SelectMany(database => database.Flags ?? Array.Empty<FlagDatabase.FlagDefinition>())
-                    .Where(definition => definition != null && !string.IsNullOrWhiteSpace(definition.id))
-                    .Select(definition => definition.id.Trim()),
-                StringComparer.Ordinal);
-
-            bool validateFlags = AssetDatabase.FindAssets("t:FlagDatabase").Length > 0;
+            HashSet<string> knownFlags = LoadKnownFlags();
             string[] dialoguePaths = AssetDatabase.FindAssets("t:DialogueTree")
                 .Select(AssetDatabase.GUIDToAssetPath)
                 .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
@@ -138,17 +124,32 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
                     AssetDatabase.LoadAssetAtPath<DialogueTree>(path),
                     path,
                     knownFlags,
-                    validateFlags,
                     referencesByDialogue[path]))
                 .Where(report => report != null)
                 .ToArray();
+        }
+
+        internal static IEnumerable<string> ConditionFlags(FlagRequirement requirement) =>
+            requirement == null ? Array.Empty<string>() : requirement.Flags.Concat(
+                requirement.Comparisons.Where(comparison => comparison != null).Select(comparison => comparison.flagId));
+
+        private static HashSet<string> LoadKnownFlags()
+        {
+            FlagDatabase[] catalogs = AssetDatabase.FindAssets("t:FlagDatabase")
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<FlagDatabase>)
+                .Where(database => database != null)
+                .ToArray();
+            return catalogs.Length == 0 ? null : new HashSet<string>(catalogs
+                .SelectMany(database => database.Flags ?? Array.Empty<FlagDatabase.FlagDefinition>())
+                .Where(definition => definition != null && !string.IsNullOrWhiteSpace(definition.id))
+                .Select(definition => definition.id.Trim()), StringComparer.Ordinal);
         }
 
         private static DialogueAssetReport CreateReport(
             DialogueTree tree,
             string path,
             HashSet<string> knownFlags,
-            bool validateFlags,
             IEnumerable<string> referencePaths)
         {
             if (tree == null)
@@ -157,8 +158,8 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             }
 
             DialogueTree.Node[] nodes = tree.Nodes ?? Array.Empty<DialogueTree.Node>();
-            var reachable = new HashSet<int>();
-            Visit(tree.StartNodeIndex, nodes, reachable);
+            HashSet<int> reachable = DialogueGraphModelBuilder.FindReachableNodes(tree.StartNodeIndex, nodes);
+            var stableIds = new HashSet<string>(StringComparer.Ordinal);
             var assetIssues = new List<ValidationIssue>();
             var nodeReports = new List<DialogueNodeReport>();
 
@@ -187,8 +188,13 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
                 }
                 else
                 {
-                    ValidateNode(index, node, nodes.Length, reachable.Contains(index),
-                        knownFlags, validateFlags, tree, path, nodeIssues);
+                    if (string.IsNullOrWhiteSpace(node.id))
+                        nodeIssues.Add(Issue(ValidationSeverity.Warning,
+                            $"Node {index} needs a stable ID for JSON exchange.", tree, path));
+                    else if (!stableIds.Add(node.id.Trim()))
+                        nodeIssues.Add(Issue(ValidationSeverity.Error,
+                            $"Stable node ID '{node.id.Trim()}' is duplicated.", tree, path));
+                    ValidateNode(index, node, nodes.Length, reachable.Contains(index), knownFlags, tree, path, nodeIssues);
                 }
 
                 assetIssues.AddRange(nodeIssues);
@@ -210,7 +216,6 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             int nodeCount,
             bool reachable,
             HashSet<string> knownFlags,
-            bool validateFlags,
             DialogueTree tree,
             string path,
             ICollection<ValidationIssue> issues)
@@ -238,7 +243,7 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             }
 
             ValidateTarget(node.nextNodeIndex, nodeCount, $"Node {index}", tree, path, issues);
-            ValidateFlags(node.flagsToSetOnEnter, knownFlags, validateFlags,
+            ValidateFlags(node.flagsToSetOnEnter, knownFlags,
                 $"Node {index}", tree, path, issues);
 
             DialogueTree.Choice[] choices = node.choices ?? Array.Empty<DialogueTree.Choice>();
@@ -264,9 +269,26 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
 
                 ValidateTarget(choice.nextNodeIndex, nodeCount,
                     $"Node {index}, choice {choiceIndex}", tree, path, issues);
-                ValidateFlags(choice.flagsToSet, knownFlags, validateFlags,
-                    $"Node {index}, choice {choiceIndex}", tree, path, issues);
+                string owner = $"Node {index}, choice {choiceIndex}";
+                ValidateFlags(choice.flagsToSet, knownFlags, owner, tree, path, issues);
+                ValidateRequirement(choice.availabilityRequirement, knownFlags, owner, tree, path, issues);
             }
+        }
+
+        private static void ValidateRequirement(FlagRequirement requirement, HashSet<string> knownFlags,
+            string owner, DialogueTree tree, string path, ICollection<ValidationIssue> issues)
+        {
+            if (requirement == null) return;
+            if (!Enum.IsDefined(typeof(FlagRequirementMode), requirement.Mode) ||
+                (requirement.Mode != FlagRequirementMode.None && requirement.Flags.Count == 0))
+                issues.Add(Issue(ValidationSeverity.Error,
+                    $"{owner} has an invalid Boolean condition. A non-None mode needs at least one flag.", tree, path));
+
+            var comparisonErrors = new List<string>();
+            FlagComparisonSerialization.Validate(requirement.Comparisons, owner, comparisonErrors);
+            foreach (string error in comparisonErrors)
+                issues.Add(Issue(ValidationSeverity.Error, error, tree, path));
+            ValidateFlags(ConditionFlags(requirement), knownFlags, owner + " condition", tree, path, issues);
         }
 
         private static void ValidateTarget(
@@ -289,13 +311,12 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
         private static void ValidateFlags(
             IEnumerable<string> flags,
             HashSet<string> knownFlags,
-            bool validateFlags,
             string owner,
             DialogueTree tree,
             string path,
             ICollection<ValidationIssue> issues)
         {
-            if (!validateFlags || flags == null)
+            if (knownFlags == null || flags == null)
             {
                 return;
             }
@@ -308,24 +329,6 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
                         ValidationSeverity.Error,
                         $"{owner} references unknown flag '{flag}'.",
                         tree, path));
-                }
-            }
-        }
-
-        private static void Visit(int index, DialogueTree.Node[] nodes, ISet<int> visited)
-        {
-            if (index < 0 || index >= nodes.Length || !visited.Add(index) || nodes[index] == null)
-            {
-                return;
-            }
-
-            DialogueTree.Node node = nodes[index];
-            Visit(node.nextNodeIndex, nodes, visited);
-            foreach (DialogueTree.Choice choice in node.choices ?? Array.Empty<DialogueTree.Choice>())
-            {
-                if (choice != null)
-                {
-                    Visit(choice.nextNodeIndex, nodes, visited);
                 }
             }
         }

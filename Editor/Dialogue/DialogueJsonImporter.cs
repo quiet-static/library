@@ -82,14 +82,13 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
         }
 
         /// <summary>Chooses and imports one dialogue JSON, including sources outside Assets.</summary>
-        [MenuItem("Tools/Quiet Static/Importers/Import Dialogue JSON...")]
+        [MenuItem(QuietStaticMenuPaths.ImportDialogue, false, 60)]
         public static void ImportWithFilePanel()
         {
-            string path = EditorUtility.OpenFilePanel("Import Dialogue JSON", "", "json");
-            if (string.IsNullOrEmpty(path)) return;
             try
             {
-                DialogueTree tree = ImportFile(path);
+                DialogueTree tree = ChooseAndImport();
+                if (tree == null) return;
                 Selection.activeObject = tree;
                 EditorGUIUtility.PingObject(tree);
             }
@@ -97,6 +96,12 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             {
                 Debug.LogError($"Dialogue import failed: {exception.Message}");
             }
+        }
+
+        internal static DialogueTree ChooseAndImport()
+        {
+            string path = EditorUtility.OpenFilePanel("Import Dialogue JSON", "", "json");
+            return string.IsNullOrEmpty(path) ? null : ImportFile(path);
         }
 
         /// <summary>
@@ -126,7 +131,31 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             return ImportJson(source.text, AssetDatabase.GetAssetPath(source), outputFolder);
         }
 
-        private static DialogueTree ImportJson(string json, string sourcePath, string outputFolder)
+        /// <summary>Reimports the recorded source into the same generated asset, including after an asset move.</summary>
+        /// <param name="tree">A saved tree created by a JSON import.</param>
+        /// <returns>The updated tree with its existing asset GUID.</returns>
+        /// <exception cref="ArgumentException">Thrown when the tree or source is invalid or the source targets a different asset.</exception>
+        /// <exception cref="FileNotFoundException">Thrown when the recorded source cannot be found.</exception>
+        public static DialogueTree ReimportSource(DialogueTree tree)
+        {
+            string assetPath = NarrativeJsonPathUtility.GetUnityAssetPath(tree);
+            if (string.IsNullOrEmpty(assetPath) || !tree.GeneratedFromJson ||
+                AssetDatabase.LoadMainAssetAtPath(assetPath) != tree || string.IsNullOrWhiteSpace(tree.SourceJsonPath))
+                throw new ArgumentException("A saved, generated DialogueTree with a recorded source is required.", nameof(tree));
+
+            string sourcePath = tree.SourceJsonPath;
+            string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+            string fullPath = Path.GetFullPath(sourcePath, projectRoot);
+            // Package-relative TextAsset paths can be virtual. Resolve those through Unity if they have no file at the project path.
+            string json = File.Exists(fullPath) ? File.ReadAllText(fullPath) : null;
+            if (json == null && sourcePath.StartsWith("Packages/", StringComparison.Ordinal))
+                json = AssetDatabase.LoadAssetAtPath<TextAsset>(sourcePath)?.text;
+            if (json == null)
+                throw new FileNotFoundException($"The dialogue source could not be found: {sourcePath}", fullPath);
+            return ImportJson(json, sourcePath, DefaultOutputFolder, assetPath);
+        }
+
+        private static DialogueTree ImportJson(string json, string sourcePath, string outputFolder, string reimportPath = null)
         {
             if (!NarrativeJsonPathUtility.IsCanonicalAssetFolder(outputFolder))
                 throw new ArgumentException("Output folder must be a project-relative path under Assets.", nameof(outputFolder));
@@ -154,7 +183,10 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
             }).ToArray();
 
             string safeName = MakeSafeFileName(document.treeId);
-            string assetPath = document.unityAssetPath ??
+            if (reimportPath != null && document.unityAssetPath != null &&
+                !string.Equals(reimportPath, document.unityAssetPath, StringComparison.Ordinal))
+                throw new ArgumentException($"Source '{sourcePath}' targets '{document.unityAssetPath}', not this tree at '{reimportPath}'.");
+            string assetPath = reimportPath ?? document.unityAssetPath ??
                                $"{outputFolder.TrimEnd('/')}/{safeName}.asset";
             var targetErrors = new List<string>();
             NarrativeJsonPathUtility.ValidateUnityAssetPath(
@@ -183,7 +215,7 @@ namespace QuietStatic.Toolkit.Editor.Dialogue
 
             try
             {
-                SerializedObject serialized = new SerializedObject(tree);
+                using var serialized = new SerializedObject(tree);
                 serialized.FindProperty("nodes").arraySize = nodes.Length;
                 for (int i = 0; i < nodes.Length; i++)
                     WriteNode(serialized.FindProperty("nodes").GetArrayElementAtIndex(i), nodes[i]);
